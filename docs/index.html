@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>X-Check AI Portal — HK CPA Partner Cross-Checking Test Run</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; font-src 'self' data:; form-action 'none';" />
+<title>X-Check AI Portal — HK CPA Local Partner Workspace</title>
 <style>
 :root {
   --bg-canvas: #f4f6f9;
@@ -588,7 +589,117 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 }
 .opt-details[open] summary { margin-bottom: 10px; }
 
+/* Local Partner Login Gate & Clean Per-Client Datasets Home */
+.login-shell {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #0b1b29 0%, #0f2537 55%, #134e4a 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px 16px;
+}
+.login-card {
+  width: 100%; max-width: 1020px; background: #fff; border-radius: 16px;
+  overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+}
+.login-left {
+  background: linear-gradient(155deg, #0f2537 0%, #16334c 65%, #115e59 100%);
+  color: #f8fafc; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px;
+}
+.login-brand { display: flex; align-items: center; gap: 12px; }
+.login-brand .brand-logo { width: 42px; height: 42px; font-size: 16px; }
+.login-brand h1 { margin: 0; font-size: 20px; font-weight: 800; color: #fff; }
+.login-brand p { margin: 2px 0 0; font-size: 12px; color: #99f6e4; }
+.local-guarantee-box {
+  background: rgba(15, 118, 110, 0.25); border: 1px solid rgba(94, 234, 212, 0.45);
+  border-radius: 11px; padding: 14px 16px;
+}
+.local-guarantee-title { font-weight: 800; font-size: 13.5px; color: #5eead4; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.local-guarantee-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 12.2px; color: #e2e8f0; line-height: 1.55; }
+.csp-proof-pill {
+  margin-top: auto; padding: 9px 12px; border-radius: 8px;
+  background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(148, 163, 184, 0.25);
+  font-family: var(--font-mono); font-size: 11px; color: #99f6e4;
+}
+.login-right {
+  padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 14px; background: #fff;
+}
+.login-right-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.login-right h2 { margin: 0; font-size: 18px; color: var(--navy); }
+.login-right-sub { margin: 2px 0 0; font-size: 12.2px; color: var(--muted); }
+.login-form { display: flex; flex-direction: column; gap: 10px; }
+.login-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--text-2); }
+.saved-users-box { display: flex; flex-direction: column; gap: 7px; }
+.saved-user-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px;
+  background: var(--bg-subtle); cursor: pointer; transition: all 0.14s;
+}
+.saved-user-row:hover { border-color: var(--teal); background: #f0fdfa; }
+.login-err {
+  background: var(--crimson-bg); border: 1px solid var(--crimson-border); color: var(--crimson);
+  padding: 8px 11px; border-radius: 7px; font-size: 12px; font-weight: 600;
+}
+.login-divider {
+  display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11.5px; margin: 2px 0;
+}
+.login-divider::before, .login-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* User Pill & Local Storage Assurance Bar */
+.user-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24);
+  color: #fff; padding: 4px 11px; border-radius: 99px; font-size: 11.8px; font-weight: 700;
+}
+.storage-bar {
+  background: #ffffff; border: 1px solid var(--teal-border); border-left: 4px solid var(--teal);
+  border-radius: 10px; padding: 11px 15px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.storage-stats { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); }
+.storage-stats strong { color: var(--navy); }
+.storage-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border);
+  padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 11.2px;
+}
+.storage-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+/* Clean Per-Client Datasets Home */
+.clean-empty-hero {
+  background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 36px 24px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.clean-empty-ico {
+  width: 56px; height: 56px; border-radius: 14px; background: var(--teal-bg); color: var(--teal);
+  display: flex; align-items: center; justify-content: center; font-size: 28px;
+}
+.clean-empty-hero h2 { margin: 4px 0 0; font-size: 19px; color: var(--navy); }
+.clean-empty-hero p { margin: 0; font-size: 13px; color: var(--text-2); max-width: 620px; }
+.clean-empty-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+
+.dataset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.dataset-card {
+  background: #fff; border: 1px solid var(--border); border-top: 3.5px solid var(--navy);
+  border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  transition: box-shadow 0.15s;
+}
+.dataset-card:hover { box-shadow: 0 6px 20px rgba(15, 37, 55, 0.08); }
+.dataset-card.locked { border-top-color: var(--teal); }
+.dataset-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.dataset-name { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy); }
+.dataset-sub { font-size: 11.8px; color: var(--muted); margin-top: 2px; }
+.dataset-metrics {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+}
+.dm-cell { display: flex; flex-direction: column; }
+.dm-cell span { font-size: 10.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+.dm-cell strong { font-size: 13.5px; color: var(--navy); font-family: var(--font-mono); }
+.dataset-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+
 @media (max-width: 1020px) {
+  .login-card, .dataset-grid { grid-template-columns: 1fr; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .step-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-2, .split-panes, .outputs-grid, .lock-form, .form-row-3, .form-row-2, .ver-create-form, .cov-grid, .tab-mapper-grid, .extra-inputs, .meta-grid {
@@ -1496,31 +1607,193 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   }
 
   // =========================================================================
-  // 3. STATE PERSISTENCE (localStorage with safe fallback)
+  // 3. MULTI-USER LOCAL ACCOUNT & PER-CLIENT ISOLATED STORAGE ENGINE
   // =========================================================================
-  const STORAGE_KEY = 'xcheck_ai_public_pages_v2';
-  let state = loadState();
+  const USERS_REGISTRY_KEY = 'xcheck_ai_local_users_v3';
+  const SESSION_USER_KEY = 'xcheck_ai_session_user_v3';
+  const WS_PREFIX = 'xcheck_ai_ws_v3::';
+  const LANG_PREF_KEY = 'xcheck_ai_lang_pref_v3';
+
+  let currentUser = null; // { userId, displayName, firmName, isGuest }
+  let loginError = '';
   let uiModal = null; // null | 'newEntity' | 'newSubsidiary' | 'memory' | 'guide' | 'teachMissed' | 'feedbackPreview'
   let uiDrafts = {}; // per-finding radio/input draft selections before Save
   let toastTimer = null;
 
-  function loadState() {
+  function getSavedLang() {
+    try { return localStorage.getItem(LANG_PREF_KEY) === 'en' ? 'en' : 'zh'; } catch (_) { return 'zh'; }
+  }
+  function setSavedLang(l) {
+    try { localStorage.setItem(LANG_PREF_KEY, l); } catch (_) {}
+  }
+
+  function buildBlankUserState(user) {
+    return {
+      lang: getSavedLang(),
+      outputLang: 'bi',
+      activeView: 'home', // 'home' (Clean My Client Datasets) | 'workspace'
+      activeTab: 'dropzone',
+      activeEngagementId: null,
+      selectedFindingId: null,
+      redlineMode: 'redline',
+      filters: { severity: 'ALL', layer: 'ALL', status: 'ALL' },
+      missedErrors: [],
+      findingFeedback: {},
+      learningMemory: [],
+      clients: [],
+      engagements: []
+    };
+  }
+
+  function loadUserRegistry() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(USERS_REGISTRY_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr;
+      }
+    } catch (_) {}
+    return [];
+  }
+  function saveUserRegistry(users) {
+    try { localStorage.setItem(USERS_REGISTRY_KEY, JSON.stringify(users)); } catch (_) {}
+  }
+
+  function normalizeUserId(raw) {
+    return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9._@-]+/g, '').slice(0, 48);
+  }
+
+  function loadWorkspaceForUser(userId, isGuest) {
+    if (isGuest) {
+      const demo = buildSeedState();
+      demo.lang = getSavedLang();
+      demo.activeView = 'home';
+      return demo;
+    }
+    try {
+      const raw = localStorage.getItem(WS_PREFIX + userId);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.clients) && Array.isArray(parsed.engagements)) {
           if (!Array.isArray(parsed.missedErrors)) parsed.missedErrors = [];
           if (!parsed.findingFeedback || typeof parsed.findingFeedback !== 'object') parsed.findingFeedback = {};
+          if (!parsed.activeView) parsed.activeView = parsed.clients.length ? 'home' : 'home';
           return parsed;
         }
       }
     } catch (_) {}
-    return buildSeedState();
+    return buildBlankUserState({ userId });
   }
+
+  // Strip raw uploaded file text before saving to disk (RAM-only raw document hygiene)
+  function serializeStateForDisk(st) {
+    const cleanEngs = (st.engagements || []).map(e => ({
+      ...e,
+      files: (e.files || []).map(f => {
+        const copy = { ...f };
+        delete copy.raw_text;
+        return copy;
+      })
+    }));
+    return JSON.stringify({ ...st, engagements: cleanEngs });
+  }
+
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    if (!currentUser || currentUser.isGuest) return;
+    try {
+      localStorage.setItem(WS_PREFIX + currentUser.userId, serializeStateForDisk(state));
+    } catch (_) {}
   }
+
+  function getUserStorageBytes(userId) {
+    if (!userId || (currentUser && currentUser.isGuest)) return 0;
+    try {
+      const raw = localStorage.getItem(WS_PREFIX + userId) || '';
+      return new Blob([raw]).size;
+    } catch (_) { return 0; }
+  }
+
+  function getClientDatasetBytes(clientId) {
+    const c = state.clients.find(x => x.id === clientId);
+    const engs = state.engagements.filter(e => e.client_id === clientId);
+    try {
+      return new Blob([serializeStateForDisk({ clients: [c], engagements: engs })]).size;
+    } catch (_) { return 0; }
+  }
+
+  function signInLocalUser(rawId, displayName, firmName, pin) {
+    const uid = normalizeUserId(rawId);
+    if (!uid) {
+      loginError = state.lang === 'zh' ? '請輸入有效用戶編號（例如 dicky.chan 或電郵）' : 'Please enter a valid User ID (e.g. dicky.chan or email).';
+      return false;
+    }
+    const users = loadUserRegistry();
+    const existing = users.find(u => u.userId === uid);
+    const pinHash = pin ? sha256Hex(uid + '::xcheck::' + pin) : '';
+    const now = new Date().toISOString();
+
+    if (existing) {
+      if (existing.pinHash && existing.pinHash !== pinHash) {
+        loginError = state.lang === 'zh' ? '本機密碼 PIN 不正確，請重試。' : 'Incorrect local PIN for this profile.';
+        return false;
+      }
+      if (displayName && displayName.trim()) existing.displayName = displayName.trim();
+      if (firmName && firmName.trim()) existing.firmName = firmName.trim();
+      if (!existing.pinHash && pinHash) existing.pinHash = pinHash;
+      existing.lastLoginAt = now;
+      saveUserRegistry(users);
+      currentUser = { userId: existing.userId, displayName: existing.displayName, firmName: existing.firmName, isGuest: false };
+    } else {
+      const prof = {
+        userId: uid,
+        displayName: (displayName || '').trim() || uid,
+        firmName: (firmName || '').trim() || 'HK CPA Practice (Local)',
+        pinHash,
+        createdAt: now,
+        lastLoginAt: now
+      };
+      users.unshift(prof);
+      saveUserRegistry(users);
+      currentUser = { userId: prof.userId, displayName: prof.displayName, firmName: prof.firmName, isGuest: false };
+    }
+    loginError = '';
+    try { sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(currentUser)); } catch (_) {}
+    state = loadWorkspaceForUser(currentUser.userId, false);
+    state.activeView = 'home';
+    saveState();
+    return true;
+  }
+
+  function signInGuestDemo() {
+    loginError = '';
+    currentUser = { userId: 'guest-demo', displayName: state.lang === 'zh' ? '訪客示範模式' : 'Guest Demo Mode', firmName: 'Sample HK CPA Practice', isGuest: true };
+    try { sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(currentUser)); } catch (_) {}
+    state = loadWorkspaceForUser('guest-demo', true);
+    state.activeView = 'home';
+  }
+
+  function signOutUser() {
+    saveState();
+    currentUser = null;
+    uiModal = null;
+    uiDrafts = {};
+    loginError = '';
+    try { sessionStorage.removeItem(SESSION_USER_KEY); } catch (_) {}
+    state = buildBlankUserState(null);
+  }
+
+  // Restore active browser-tab session if page refreshed
+  let state = buildBlankUserState(null);
+  try {
+    const sess = sessionStorage.getItem(SESSION_USER_KEY);
+    if (sess) {
+      const parsedUser = JSON.parse(sess);
+      if (parsedUser && parsedUser.userId) {
+        currentUser = parsedUser;
+        state = loadWorkspaceForUser(currentUser.userId, !!currentUser.isGuest);
+      }
+    }
+  } catch (_) {}
 
   // =========================================================================
   // 4. PURE-JS CRYPTO (SHA-256) & STANDARD ZIP WRITER / READER (ZERO CDN!)
@@ -2119,13 +2392,14 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     return (b / 1048576).toFixed(2) + ' MB';
   }
   function getActiveEng() {
-    return state.engagements.find(e => e.id === state.activeEngagementId) || state.engagements[0];
+    return (state.engagements || []).find(e => e.id === state.activeEngagementId) || (state.engagements || [])[0] || null;
   }
   function getClientById(id) {
-    return state.clients.find(c => c.id === id) || state.clients[0];
+    return (state.clients || []).find(c => c.id === id) || (state.clients || [])[0] || null;
   }
   function getPriorYearVault(eng) {
-    return state.engagements.find(e =>
+    if (!eng) return null;
+    return (state.engagements || []).find(e =>
       e.client_id === eng.client_id &&
       e.fiscal_year_end < eng.fiscal_year_end &&
       e.status === 'LOCKED'
@@ -2584,15 +2858,277 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   }
 
   // =========================================================================
-  // 8. RENDERING FUNCTIONS
+  // 8. RENDERING FUNCTIONS (Login Gate -> Clean Client Datasets Home -> Workspace)
   // =========================================================================
+  function renderLoginScreen() {
+    const zh = state.lang === 'zh';
+    const savedUsers = loadUserRegistry();
+    const savedHtml = savedUsers.length ? `
+      <div class="saved-users-box">
+        <div class="section-lbl">${zh ? '此電腦已建立之本機帳戶（點擊快速切換）' : 'Saved Local Profiles on This Browser (Click to Resume)'}</div>
+        ${savedUsers.map(u => {
+          const bytes = getUserStorageBytes(u.userId);
+          return `<div class="saved-user-row" data-action="pickSavedUser" data-val="${esc(u.userId)}">
+            <div>
+              <strong style="color:var(--navy);">👤 ${esc(u.displayName)}</strong>
+              <div style="font-size:11.5px;color:var(--muted);">${esc(u.userId)} · ${esc(u.firmName)} ${u.pinHash ? '· 🔐 PIN' : ''}</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="storage-chip">💾 ${fmtBytes(bytes)}</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>` : '';
+
+    return `
+      <div class="login-shell">
+        <div class="login-card">
+          <div class="login-left">
+            <div class="login-brand">
+              <div class="brand-logo">XC</div>
+              <div>
+                <h1>X-Check AI <span class="brand-tag">LOCAL VAULT</span></h1>
+                <p>${zh ? 'AI_Audit Pro 創始夥伴見面禮 · 香港執業會計師本機覆核工作台' : 'AI_Audit Pro Entry Gift · Hong Kong CPA Local Partner Workspace'}</p>
+              </div>
+            </div>
+
+            <div class="local-guarantee-box">
+              <div class="local-guarantee-title">🛡️ ${zh ? '100% 本機瀏覽器儲存保證（絕非雲端 · 符合私隱條例第486章）' : '100% Local Browser Storage Guarantee (Zero Cloud · PDPO Cap. 486)'}</div>
+              <ul class="local-guarantee-list">
+                <li><strong>${zh ? '獨立用戶本機空間：' : 'Per-User Local Isolation:'}</strong> ${zh ? '閣下的登入帳戶及所有客戶數據僅儲存於這部電腦的瀏覽器 Local Storage，絕不上傳任何伺服器或 GitHub。' : 'Your login profile and client datasets live strictly inside this computer\'s Local Storage — never sent to any cloud server or GitHub.'}</li>
+                <li><strong>${zh ? '按客戶分拆獨立數據集：' : 'Isolated Per-Client Datasets:'}</strong> ${zh ? '每間客戶公司均為獨立數據集，支援個別備份 (.json) 或一鍵徹底刪除，絕不混雜。' : 'Each client company is stored as a separate dataset with individual .json backup and 1-click permanent wipe.'}</li>
+                <li><strong>${zh ? '空白潔淨開局：' : 'Clean Slate for Your New Companies:'}</strong> ${zh ? '登入閣下個人帳戶即進入專屬空白客戶目錄，隨時建立新公司或直接拖入 .docx/.xlsx 即時核數。' : 'Signing in opens a clean portfolio page ready for your own new companies (optional sample cases can be loaded anytime).'}</li>
+                <li><strong>${zh ? '原始文件純記憶體運行：' : 'RAM-Only Raw File Hygiene:'}</strong> ${zh ? '拖放的文件原文只於記憶體運算、不寫入硬碟，關閉瀏覽器分頁即自動鎖定並清除。' : 'Uploaded raw document text stays in volatile RAM only — closing the tab auto-locks and clears raw text.'}</li>
+              </ul>
+            </div>
+
+            <div class="csp-proof-pill">
+              🔒 Browser Security Lock Active: Content-Security-Policy connect-src 'none' (0 Bytes Cloud Egress)
+            </div>
+          </div>
+
+          <div class="login-right">
+            <div class="login-right-top">
+              <div>
+                <h2>${zh ? '登入本機專屬執業帳戶' : 'Local Partner Workspace Sign-In'}</h2>
+                <p class="login-right-sub">${zh ? '首次輸入用戶編號即自動於本機建立專屬空白工作台' : 'First-time User ID automatically creates your clean local workspace'}</p>
+              </div>
+              <div class="lang-switch" style="background:var(--bg-muted);border-color:var(--border-mid);">
+                <button class="lang-btn ${state.lang === 'en' ? 'active' : ''}" style="${state.lang !== 'en' ? 'color:var(--text-2);' : ''}" data-action="setLang" data-val="en">EN</button>
+                <button class="lang-btn ${state.lang === 'zh' ? 'active' : ''}" style="${state.lang !== 'zh' ? 'color:var(--text-2);' : ''}" data-action="setLang" data-val="zh">繁體中文</button>
+              </div>
+            </div>
+
+            ${loginError ? `<div class="login-err">⚠ ${esc(loginError)}</div>` : ''}
+            ${savedHtml}
+
+            <form id="localLoginForm" class="login-form">
+              <label>${zh ? '用戶編號／電郵（用作區分本機數據空間）*' : 'User ID / Email (Isolates Your Local Storage) *'}
+                <input class="xc-input" id="loginUserId" name="user_id" required placeholder="${zh ? '例如：dicky.chan 或 partner@firm.hk' : 'e.g. dicky.chan or partner@firm.hk'}" />
+              </label>
+              <div class="form-row-2">
+                <label>${zh ? '合夥人／經理名稱' : 'Partner / Manager Name'}
+                  <input class="xc-input" id="loginDisplayName" name="display_name" placeholder="${zh ? '例如：陳大文執業會計師' : 'e.g. Chan Tai Man, CPA'}" />
+                </label>
+                <label>${zh ? '事務所名稱（選填）' : 'Firm Name (Optional)'}
+                  <input class="xc-input" id="loginFirmName" name="firm_name" placeholder="${zh ? '例如：陳氏會計師事務所' : 'e.g. Chan & Co. CPA'}" />
+                </label>
+              </div>
+              <label>${zh ? '本機鎖定密碼 PIN（選填，防共用電腦查閱）' : 'Local Lock PIN (Optional — Protects Shared Office PCs)'}
+                <input class="xc-input" id="loginPin" name="pin" type="password" autocomplete="off" placeholder="${zh ? '留空則免密碼，或設定 4-8 位本機 PIN' : 'Leave blank or set a 4–8 digit local PIN'}" />
+              </label>
+              <button type="submit" class="btn btn-teal btn-lg" style="margin-top:4px;">
+                🔓 ${zh ? '登入我的本機工作台（開啟空白客戶目錄）' : 'Sign In to My Local Workspace (Open Clean Client Page)'}
+              </button>
+            </form>
+
+            <div class="login-divider">${zh ? '或先免登入瀏覽模擬案例' : 'OR TRY SAMPLE CASES FIRST'}</div>
+
+            <button class="btn btn-ghost" data-action="guestDemo">
+              👀 ${zh ? '訪客快速體驗模式（預載 2 個香港模擬案例，不儲存資料）' : 'Guest Demo Mode (Explore 2 Fictional HK CPA Cases — No Data Saved)'}
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderStorageBar() {
+    const zh = state.lang === 'zh';
+    const usedBytes = getUserStorageBytes(currentUser.userId);
+    const modeTxt = currentUser.isGuest
+      ? (zh ? '訪客暫存（不寫入磁碟）' : 'Guest Ephemeral (0 B on disk)')
+      : `${zh ? '僅存於此電腦本機瀏覽器 Local Storage' : 'This Computer\'s Browser Local Storage Only'} (${fmtBytes(usedBytes)})`;
+    return `
+      <section class="storage-bar">
+        <div class="storage-stats">
+          <span class="storage-chip">💾 ${esc(modeTxt)}</span>
+          <span>🛡️ <strong>${zh ? '雲端上傳：' : 'Cloud Upload:'}</strong> 0 Bytes (CSP <code>connect-src 'none'</code>)</span>
+          <span>⚡ <strong>${zh ? '原始檔案：' : 'Raw Files:'}</strong> ${zh ? '純記憶體運行，關頁即清' : 'RAM-only, cleared on close'}</span>
+        </div>
+        <div class="storage-actions">
+          <input type="file" id="importBackupInput" accept=".json" class="hidden" />
+          <button class="btn btn-ghost btn-sm" data-action="exportUserBackup">💾 ${zh ? '備份本帳戶 (.json)' : 'Backup Account (.json)'}</button>
+          <button class="btn btn-ghost btn-sm" data-action="triggerImportBackup">📂 ${zh ? '還原本地備份' : 'Restore Backup'}</button>
+          ${!currentUser.isGuest ? `<button class="btn btn-ghost btn-sm" style="color:var(--crimson);border-color:var(--crimson-border);" data-action="wipeUserData">🧹 ${zh ? '清空本機數據' : 'Wipe Local Data'}</button>` : ''}
+        </div>
+      </section>`;
+  }
+
+  function renderHomeScreen() {
+    const zh = state.lang === 'zh';
+    const hasDemos = state.clients.some(c => c.id === 'client-harbour-hk' || c.id === 'client-apex-hk');
+
+    const datasetCards = (state.clients || []).map(c => {
+      const cEngs = (state.engagements || []).filter(e => e.client_id === c.id);
+      const primaryEng = cEngs.find(e => e.status !== 'LOCKED') || cEngs[0];
+      if (!primaryEng) return '';
+      const sum = computeSummary(primaryEng.findings || []);
+      const bytes = getClientDatasetBytes(c.id);
+      const lockedCount = cEngs.filter(e => e.status === 'LOCKED').length;
+      return `
+        <article class="dataset-card ${primaryEng.status === 'LOCKED' ? 'locked' : ''}">
+          <div class="dataset-top">
+            <div>
+              <h3 class="dataset-name">${esc(zh && c.name_zh ? c.name_zh : c.name_en)}</h3>
+              <div class="dataset-sub">
+                ${esc(c.name_en)} · ${esc(c.accounting_framework)} · ${esc(zh ? primaryEng.fy_label_zh : primaryEng.fy_label_en)}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+              <span class="storage-chip">💾 ${fmtBytes(bytes)}</span>
+              ${lockedCount > 0 ? `<span class="chip chip-locked" style="font-size:10px;">🔒 ${lockedCount} ${zh ? '年庫存' : 'Locked FY'}</span>` : ''}
+            </div>
+          </div>
+          <div class="dataset-metrics">
+            <div class="dm-cell"><span>${zh ? '上載文件' : 'Files'}</span><strong>${(primaryEng.files || []).length}</strong></div>
+            <div class="dm-cell"><span>${zh ? '待處理 / 總差異' : 'Open / Total'}</span><strong style="color:${sum.openCounts.CRITICAL > 0 ? 'var(--crimson)' : 'var(--teal)'}">${sum.total - sum.resolved} / ${sum.total}</strong></div>
+            <div class="dm-cell"><span>${zh ? '就緒評分' : 'Readiness'}</span><strong>${sum.score}%</strong></div>
+          </div>
+          <div class="dataset-footer">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-ghost btn-sm" data-action="exportClientDataset" data-id="${esc(c.id)}">💾 ${zh ? '備份此客戶' : 'Backup Dataset'}</button>
+              <button class="btn btn-ghost btn-sm" style="color:var(--crimson);" data-action="deleteClientDataset" data-id="${esc(c.id)}">🗑 ${zh ? '刪除' : 'Delete'}</button>
+            </div>
+            <button class="btn btn-teal btn-sm" data-action="openClientDataset" data-id="${esc(primaryEng.id)}">
+              ${zh ? '進入覆核工作台 →' : 'Open Dataset →'}
+            </button>
+          </div>
+        </article>`;
+    }).join('');
+
+    return `
+      <!-- Honest Entry-Gift & Co-Creation Banner -->
+      <div class="pilot-banner">
+        <div>🎁 <strong>${zh ? 'AI_Audit Pro 創始夥伴見面禮' : 'AI_Audit Pro Entry Gift'}:</strong> ${esc(t('pilotText'))}</div>
+        <div class="pilot-banner-actions">
+          <button class="pilot-banner-btn primary" data-action="openFeedbackPreview">📤 ${esc(t('pilotFeedbackBtn'))} (${(state.missedErrors || []).length + Object.keys(state.findingFeedback || {}).length})</button>
+          <button class="pilot-banner-btn" data-action="openGuide">📖 ${esc(t('pilotGuideBtn'))}</button>
+        </div>
+      </div>
+
+      <!-- Top Executive Nav (Home View) -->
+      <header class="top-nav">
+        <div class="brand-block">
+          <div class="brand-logo">XC</div>
+          <div>
+            <div class="brand-name">X-Check AI <span class="brand-tag">LOCAL VAULT</span></div>
+            <div class="brand-sub">${esc(currentUser.firmName)} · ${esc(t('brandSub'))}</div>
+          </div>
+        </div>
+        <div class="nav-center">
+          <span class="user-pill">👤 ${esc(currentUser.displayName)} (${esc(currentUser.userId)})</span>
+          <button class="btn btn-teal btn-sm" data-action="openNewEntity">${esc(t('newClientBtn'))}</button>
+          <button class="btn btn-nav-ghost btn-sm" data-action="openMemory">🧠 ${esc(t('firmMemoryPill'))}: ${state.learningMemory.length}</button>
+        </div>
+        <div class="nav-right">
+          <div class="lang-switch">
+            <button class="lang-btn ${state.lang === 'en' ? 'active' : ''}" data-action="setLang" data-val="en">EN</button>
+            <button class="lang-btn ${state.lang === 'zh' ? 'active' : ''}" data-action="setLang" data-val="zh">繁體中文</button>
+          </div>
+          <button class="btn btn-nav-ghost btn-sm" data-action="signOut">🔒 ${zh ? '鎖定登出' : 'Lock & Sign Out'}</button>
+        </div>
+      </header>
+
+      <main class="main-wrap">
+        ${renderStorageBar()}
+
+        <!-- Zero-Form 30-Second Express Drop (Creates New Isolated Client Dataset Automatically) -->
+        <section class="express-bar" id="expressDropBar">
+          <input type="file" id="expressFileInput" multiple accept=".docx,.xlsx,.csv,.txt,.json,.pdf" class="hidden" />
+          <div class="express-left">
+            <div class="express-ico">⚡</div>
+            <div>
+              <div class="express-title">${esc(t('expressTitle'))}</div>
+              <div class="express-sub">${esc(t('expressSub'))}</div>
+            </div>
+          </div>
+          <div class="express-right">
+            <button class="btn btn-teal btn-sm" type="button" data-action="triggerExpressFile">📂 ${esc(t('expressBtn'))}</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="openTeachMissed">🎓 ${esc(t('teachBtn'))}</button>
+          </div>
+        </section>
+
+        <!-- My Client Datasets Directory -->
+        <section class="panel">
+          <div class="panel-hdr split-hdr">
+            <div>
+              <h3>🗂️ ${zh ? `我的獨立客戶數據集（${currentUser.displayName} 名下共 ${state.clients.length} 間公司）` : `My Isolated Client Datasets (${state.clients.length} Companies under ${currentUser.displayName})`}</h3>
+              <p>${zh ? '每間客戶公司各自獨立分開儲存於閣下本機瀏覽器，絕不與其他用戶或雲端共享。' : 'Each client company is isolated in your local browser storage — never shared with other users or any cloud server.'}</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${!hasDemos ? `<button class="btn btn-ghost btn-sm" data-action="loadDemoCases">📂 ${zh ? '載入 2 個香港模擬示範案例' : 'Load 2 HK Sample Cases'}</button>` : ''}
+              <button class="btn btn-teal btn-sm" data-action="openNewEntity">${esc(t('newClientBtn'))}</button>
+            </div>
+          </div>
+
+          ${state.clients.length === 0 ? `
+            <div class="clean-empty-hero">
+              <div class="clean-empty-ico">🏢</div>
+              <h2>${zh ? `歡迎，${currentUser.displayName}！這是閣下專屬的空白客戶工作台` : `Welcome, ${currentUser.displayName}! Your Clean Client Workspace is Ready`}</h2>
+              <p>${zh ? '目前未有任何客戶紀錄。請點擊下方建立您的第一間公司數據集，或直接將草擬財務報表 (.docx / .xlsx / .csv) 拖入上方綠色極速欄——所有資料僅保留於閣下這部電腦的本機瀏覽器。' : 'No client datasets yet. Create your first company below or drop a draft .docx / .xlsx / .csv into the Express Bar above — everything stays strictly in this computer\'s local browser storage.'}</p>
+              <div class="clean-empty-actions">
+                <button class="btn btn-teal btn-lg" data-action="openNewEntity">➕ ${zh ? '建立第一間新公司數據集' : 'Create My First Client Dataset'}</button>
+                <button class="btn btn-primary btn-lg" data-action="triggerExpressFile">⚡ ${zh ? '直接拖入檔案免填表測試' : 'Instant Drop File (Zero Form)'}</button>
+                <button class="btn btn-ghost btn-lg" data-action="loadDemoCases">📂 ${zh ? '或先載入 2 個香港模擬案例體驗' : 'Or Load 2 HK Sample Cases'}</button>
+              </div>
+            </div>` : `
+            <div class="dataset-grid">${datasetCards}</div>`}
+        </section>
+      </main>
+
+      ${uiModal === 'newEntity' ? renderNewEntityModal(false) : ''}
+      ${uiModal === 'newSubsidiary' ? renderNewEntityModal(true) : ''}
+      ${uiModal === 'memory' ? renderMemoryModal() : ''}
+      ${uiModal === 'guide' ? renderGuideModal() : ''}
+      ${uiModal === 'teachMissed' ? renderTeachMissedModal() : ''}
+      ${uiModal === 'feedbackPreview' ? renderFeedbackPreviewModal() : ''}
+    `;
+  }
+
   function render() {
     const app = document.getElementById('app');
+    const zh = state.lang === 'zh';
+
+    // View 0: Local Partner Sign-In Gate
+    if (!currentUser) {
+      app.innerHTML = renderLoginScreen();
+      bindEvents(null, null);
+      return;
+    }
+
     const eng = getActiveEng();
-    const client = getClientById(eng.client_id);
+    const client = eng ? getClientById(eng.client_id) : null;
+
+    // View 1: Clean "My Client Datasets" Home Dashboard
+    if (state.activeView === 'home' || !eng || !client) {
+      state.activeView = 'home';
+      app.innerHTML = renderHomeScreen();
+      bindEvents(eng, client);
+      return;
+    }
+
     const pyVault = getPriorYearVault(eng);
     const sum = computeSummary(eng.findings || []);
-    const zh = state.lang === 'zh';
 
     // Keep selectedFindingId valid
     if (!eng.findings.some(f => f.id === state.selectedFindingId)) {
@@ -2637,10 +3173,11 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       <!-- Top Executive Nav -->
       <header class="top-nav">
         <div class="brand-block">
+          <button class="btn btn-nav-ghost btn-sm" data-action="goHome">← ${zh ? '我的客戶目錄' : 'My Clients'}</button>
           <div class="brand-logo">XC</div>
           <div>
-            <div class="brand-name">X-Check AI <span class="brand-tag">ENTRY GIFT</span></div>
-            <div class="brand-sub">${esc(t('brandSub'))}</div>
+            <div class="brand-name">X-Check AI <span class="brand-tag">LOCAL VAULT</span></div>
+            <div class="brand-sub">${esc(currentUser.displayName)} (${esc(currentUser.userId)})</div>
           </div>
         </div>
         <div class="nav-center">
@@ -2649,7 +3186,6 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             <select class="entity-select" id="entitySelect">${selectorHtml}</select>
           </div>
           <button class="btn btn-teal btn-sm" data-action="openNewEntity">${esc(t('newClientBtn'))}</button>
-          <button class="btn btn-nav-ghost btn-sm" data-action="resetDemo">↺ ${esc(t('resetDemo'))}</button>
         </div>
         <div class="nav-right">
           <div class="security-pill">🔒 ${esc(t('securityBadge'))}</div>
@@ -2657,10 +3193,13 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             <button class="lang-btn ${state.lang === 'en' ? 'active' : ''}" data-action="setLang" data-val="en">EN</button>
             <button class="lang-btn ${state.lang === 'zh' ? 'active' : ''}" data-action="setLang" data-val="zh">繁體中文</button>
           </div>
+          <button class="btn btn-nav-ghost btn-sm" data-action="signOut">🔒 ${zh ? '登出' : 'Sign Out'}</button>
         </div>
       </header>
 
       <main class="main-wrap">
+        ${renderStorageBar()}
+
         <!-- P0-2: Zero-Form 30-Second Express Drop Bar -->
         <section class="express-bar" id="expressDropBar">
           <input type="file" id="expressFileInput" multiple accept=".docx,.xlsx,.csv,.txt,.json,.pdf" class="hidden" />
@@ -3290,9 +3829,10 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   }
 
   function renderNewEntityModal(isSub) {
-    const activeClient = getClientById(getActiveEng().client_id);
+    const activeEng = getActiveEng();
+    const activeClient = activeEng ? getClientById(activeEng.client_id) : null;
     const parentOpts = state.clients.map(c =>
-      `<option value="${esc(c.id)}" ${isSub && c.id === activeClient.id ? 'selected' : ''}>${esc(c.name_en)}${c.name_zh ? ' · ' + esc(c.name_zh) : ''}</option>`
+      `<option value="${esc(c.id)}" ${isSub && activeClient && c.id === activeClient.id ? 'selected' : ''}>${esc(c.name_en)}${c.name_zh ? ' · ' + esc(c.name_zh) : ''}</option>`
     ).join('');
     return `
       <div class="modal-backdrop" data-action="closeModalBg">
@@ -3340,8 +3880,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
                   </label>
                 </div>
                 <div class="form-row-3">
-                  <label>${esc(t('fldGroupEn'))}<input class="xc-input" name="group_name" value="${isSub ? esc(activeClient.group_name) : ''}" placeholder="e.g. Harbour Group" /></label>
-                  <label>${esc(t('fldGroupZh'))}<input class="xc-input" name="group_name_zh" value="${isSub ? esc(activeClient.group_name_zh) : ''}" placeholder="例：海港集團" /></label>
+                  <label>${esc(t('fldGroupEn'))}<input class="xc-input" name="group_name" value="${isSub && activeClient ? esc(activeClient.group_name) : ''}" placeholder="e.g. Harbour Group" /></label>
+                  <label>${esc(t('fldGroupZh'))}<input class="xc-input" name="group_name_zh" value="${isSub && activeClient ? esc(activeClient.group_name_zh) : ''}" placeholder="例：海港集團" /></label>
                   <label>${esc(t('fldOwnership'))}<input class="xc-input" type="number" name="ownership_pct" value="100" min="1" max="100" /></label>
                 </div>
                 <div class="form-row-3">
@@ -3517,10 +4057,62 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   // 9. EVENT BINDING & INTERACTIONS
   // =========================================================================
   function bindEvents(eng, client) {
+    // View 0: Local Partner Sign-In Form
+    const loginForm = document.getElementById('localLoginForm');
+    if (loginForm) {
+      loginForm.onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(loginForm);
+        const ok = signInLocalUser(fd.get('user_id'), fd.get('display_name'), fd.get('firm_name'), fd.get('pin'));
+        render();
+        if (ok) {
+          showToast(state.lang === 'zh'
+            ? `歡迎登入 ${currentUser.displayName}！所有數據僅儲存於閣下本機瀏覽器。`
+            : `Signed in as ${currentUser.displayName} — 100% Local Browser Storage active.`);
+        }
+      };
+    }
+
+    // Account Local Backup Restore Input
+    const impInp = document.getElementById('importBackupInput');
+    if (impInp) {
+      impInp.onchange = async (e) => {
+        const file = e.target.files?.[0];
+        impInp.value = '';
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (parsed && parsed.schema === 'XCheck-AI-Client-Dataset-v1' && parsed.client && Array.isArray(parsed.engagements)) {
+            if (!state.clients.some(c => c.id === parsed.client.id)) state.clients.unshift(parsed.client);
+            for (const pe of parsed.engagements) {
+              if (!state.engagements.some(x => x.id === pe.id)) state.engagements.unshift(pe);
+            }
+            saveState();
+            render();
+            showToast(state.lang === 'zh' ? `已還原客戶數據集：${parsed.client.name_en}` : `Restored client dataset: ${parsed.client.name_en}`);
+          } else if (parsed && Array.isArray(parsed.clients) && Array.isArray(parsed.engagements)) {
+            state.clients = parsed.clients;
+            state.engagements = parsed.engagements;
+            if (Array.isArray(parsed.learningMemory)) state.learningMemory = parsed.learningMemory;
+            if (Array.isArray(parsed.missedErrors)) state.missedErrors = parsed.missedErrors;
+            state.activeView = 'home';
+            saveState();
+            render();
+            showToast(state.lang === 'zh' ? `已還原完整本地帳戶備份（共 ${state.clients.length} 間公司）！` : `Restored full local account backup (${state.clients.length} companies)!`);
+          } else {
+            showToast(state.lang === 'zh' ? '備份檔案格式不正確。' : 'Invalid backup JSON format.');
+          }
+        } catch (_) {
+          showToast(state.lang === 'zh' ? '無法讀取此 JSON 備份檔案。' : 'Failed to read JSON backup file.');
+        }
+      };
+    }
+
     const entitySel = document.getElementById('entitySelect');
     if (entitySel) {
       entitySel.onchange = (e) => {
         state.activeEngagementId = e.target.value;
+        state.activeView = 'workspace';
         state.filters = { severity: 'ALL', layer: 'ALL', status: 'ALL' };
         saveState();
         render();
@@ -3535,31 +4127,33 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     if (evSel) evSel.onchange = (e) => { state.selectedFindingId = e.target.value; render(); };
 
     // Finding radio buttons & text inputs
-    document.querySelectorAll('[data-finding-opt]').forEach(radio => {
-      radio.onchange = (e) => {
-        const fid = e.target.getAttribute('data-finding-opt');
-        const f = eng.findings.find(x => x.id === fid);
-        const cur = uiDrafts[fid] || { opt: 'A', custom: f?.custom_value || '', note: f?.partner_note || '', assignee: f?.assigned_to || '' };
-        cur.opt = e.target.value;
-        uiDrafts[fid] = cur;
-        render();
-      };
-    });
-    document.querySelectorAll('[data-field]').forEach(inp => {
-      inp.oninput = (e) => {
-        const fid = e.target.getAttribute('data-fid');
-        const field = e.target.getAttribute('data-field');
-        const f = eng.findings.find(x => x.id === fid);
-        const cur = uiDrafts[fid] || { opt: f?.selected_option_id || 'A', custom: f?.custom_value || '', note: f?.partner_note || '', assignee: f?.assigned_to || '' };
-        cur[field] = e.target.value;
-        uiDrafts[fid] = cur;
-      };
-    });
+    if (eng) {
+      document.querySelectorAll('[data-finding-opt]').forEach(radio => {
+        radio.onchange = (e) => {
+          const fid = e.target.getAttribute('data-finding-opt');
+          const f = eng.findings.find(x => x.id === fid);
+          const cur = uiDrafts[fid] || { opt: 'A', custom: f?.custom_value || '', note: f?.partner_note || '', assignee: f?.assigned_to || '' };
+          cur.opt = e.target.value;
+          uiDrafts[fid] = cur;
+          render();
+        };
+      });
+      document.querySelectorAll('[data-field]').forEach(inp => {
+        inp.oninput = (e) => {
+          const fid = e.target.getAttribute('data-fid');
+          const field = e.target.getAttribute('data-field');
+          const f = eng.findings.find(x => x.id === fid);
+          const cur = uiDrafts[fid] || { opt: f?.selected_option_id || 'A', custom: f?.custom_value || '', note: f?.partner_note || '', assignee: f?.assigned_to || '' };
+          cur[field] = e.target.value;
+          uiDrafts[fid] = cur;
+        };
+      });
+    }
 
     // Dropzone drag & drop + click
     const dz = document.getElementById('dropzone');
     const fi = document.getElementById('fileInput');
-    if (dz && fi) {
+    if (dz && fi && eng) {
       dz.onclick = (e) => { if (!e.target.closest('button')) fi.click(); };
       dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('dragover'); };
       dz.ondragleave = () => dz.classList.remove('dragover');
@@ -3617,7 +4211,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           whitelist_token: '',
           partner_note: desc,
           approval_count: 1,
-          last_resolved_by: `${eng.signing_partner_name} [${eng.signing_partner_pc}]`,
+          last_resolved_by: eng ? `${eng.signing_partner_name} [${eng.signing_partner_pc}]` : (currentUser?.displayName || 'Partner'),
           updated_at: now
         });
         uiModal = null;
@@ -3640,7 +4234,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         const fye = fd.get('fiscal_year_end') || '2026-03-31';
         const yr = fye.slice(0, 4);
         const dirs = String(fd.get('directors') || 'Director A').split(',').map(s => s.trim()).filter(Boolean);
-        state.clients.push({
+        state.clients.unshift({
           id: cid,
           group_name: String(fd.get('group_name') || '').trim() || 'Standalone Clients',
           group_name_zh: String(fd.get('group_name_zh') || '').trim() || '獨立客戶',
@@ -3661,7 +4255,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           principal_activity_en: String(fd.get('principal_activity_en') || '').trim(),
           principal_activity_zh: String(fd.get('principal_activity_zh') || '').trim(),
         });
-        state.engagements.push({
+        state.engagements.unshift({
           id: eid,
           client_id: cid,
           fiscal_year_end: fye,
@@ -3669,9 +4263,9 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           fy_label_zh: `${yr}財政年度（截至 ${fye}）`,
           status: 'DRAFT',
           overall_materiality: 0,
-          signing_partner_name: 'Chan Tai Man, CPA (Practising)',
+          signing_partner_name: currentUser?.displayName || 'Chan Tai Man, CPA (Practising)',
           signing_partner_pc: 'P05520',
-          report_date: '2026-08-25',
+          report_date: new Date().toISOString().slice(0, 10),
           locked_at: null,
           files: [],
           balances: [],
@@ -3680,11 +4274,12 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           output_versions: []
         });
         state.activeEngagementId = eid;
+        state.activeView = 'workspace';
         state.activeTab = 'dropzone';
         uiModal = null;
         saveState();
         render();
-        showToast(state.lang === 'zh' ? '已成功建立新實體，現可拖放檔案測試！' : 'New entity created — drop files now to test X-Check!');
+        showToast(state.lang === 'zh' ? '已建立專屬客戶獨立數據集（僅存於本機），現可拖放檔案！' : 'Isolated local client dataset created — drop files now to test X-Check!');
       };
     }
 
@@ -3700,7 +4295,121 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         }
         e.stopPropagation();
 
-        if (act === 'setLang') { state.lang = val; saveState(); render(); }
+        if (act === 'setLang') { state.lang = val; setSavedLang(val); saveState(); render(); }
+        else if (act === 'pickSavedUser') {
+          const u = loadUserRegistry().find(x => x.userId === val);
+          if (!u) return;
+          const uidEl = document.getElementById('loginUserId');
+          const dnEl = document.getElementById('loginDisplayName');
+          const fnEl = document.getElementById('loginFirmName');
+          if (uidEl) uidEl.value = u.userId;
+          if (dnEl) dnEl.value = u.displayName;
+          if (fnEl) fnEl.value = u.firmName;
+          if (!u.pinHash) {
+            signInLocalUser(u.userId, u.displayName, u.firmName, '');
+            render();
+            showToast(state.lang === 'zh' ? `已切換至本機帳戶：${u.displayName}` : `Resumed local profile: ${u.displayName}`);
+          } else {
+            document.getElementById('loginPin')?.focus();
+            showToast(state.lang === 'zh' ? '此本機帳戶已啟用 PIN 鎖定，請輸入密碼登入。' : 'Local PIN enabled for this profile — enter PIN to unlock.');
+          }
+        }
+        else if (act === 'guestDemo') {
+          signInGuestDemo();
+          render();
+          showToast(state.lang === 'zh' ? '已開啟訪客示範模式（預載 2 個模擬香港案例，不寫入硬碟）' : 'Guest Demo Mode active (2 fictional HK CPA cases loaded — 0 bytes written to disk)');
+        }
+        else if (act === 'signOut') {
+          signOutUser();
+          render();
+          showToast(state.lang === 'zh' ? '已安全鎖定並登出本機帳戶。' : 'Local workspace locked & signed out.');
+        }
+        else if (act === 'goHome') {
+          state.activeView = 'home';
+          saveState();
+          render();
+        }
+        else if (act === 'openClientDataset') {
+          state.activeEngagementId = id;
+          state.activeView = 'workspace';
+          const targetEng = state.engagements.find(x => x.id === id);
+          state.activeTab = (targetEng && targetEng.findings.length > 0) ? 'checklist' : 'dropzone';
+          state.filters = { severity: 'ALL', layer: 'ALL', status: 'ALL' };
+          saveState();
+          render();
+        }
+        else if (act === 'loadDemoCases') {
+          const seed = buildSeedState();
+          let addedC = 0;
+          for (const sc of seed.clients) {
+            if (!state.clients.some(c => c.id === sc.id)) {
+              state.clients.push(sc);
+              addedC++;
+            }
+          }
+          for (const se of seed.engagements) {
+            if (!state.engagements.some(x => x.id === se.id)) {
+              state.engagements.push(se);
+            }
+          }
+          for (const sm of seed.learningMemory) {
+            if (!state.learningMemory.some(m => m.pattern_key === sm.pattern_key)) {
+              state.learningMemory.push(sm);
+            }
+          }
+          saveState();
+          render();
+          showToast(state.lang === 'zh' ? `已載入 ${addedC} 個香港模擬示範案例（隨時可個別刪除）。` : `Loaded ${addedC} fictional HK CPA sample datasets (can be deleted anytime).`);
+        }
+        else if (act === 'exportClientDataset') {
+          const c = state.clients.find(x => x.id === id);
+          if (!c) return;
+          const engs = state.engagements.filter(x => x.client_id === id);
+          const payload = {
+            schema: 'XCheck-AI-Client-Dataset-v1',
+            exported_at: new Date().toISOString(),
+            owner_user_id: currentUser.userId,
+            client: c,
+            engagements: JSON.parse(serializeStateForDisk({ engagements: engs })).engagements
+          };
+          triggerDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), `XCheck_LocalDataset_${slugify(c.name_en)}.json`);
+          showToast(state.lang === 'zh' ? `已匯出獨立客戶本地備份：${c.name_en}` : `Exported local dataset backup: ${c.name_en}`);
+        }
+        else if (act === 'deleteClientDataset') {
+          const c = state.clients.find(x => x.id === id);
+          if (!c) return;
+          const ok = window.confirm(state.lang === 'zh'
+            ? `確定要從本機瀏覽器永久刪除「${c.name_zh || c.name_en}」的獨立數據集嗎？`
+            : `Permanently delete local dataset for "${c.name_en}" from this browser?`);
+          if (!ok) return;
+          state.clients = state.clients.filter(x => x.id !== id);
+          state.engagements = state.engagements.filter(x => x.client_id !== id);
+          if (state.activeEngagementId && !state.engagements.some(x => x.id === state.activeEngagementId)) {
+            state.activeEngagementId = state.engagements[0]?.id || null;
+          }
+          saveState();
+          render();
+          showToast(state.lang === 'zh' ? `已從本機徹底刪除客戶數據集：${c.name_en}` : `Permanently deleted local dataset: ${c.name_en}`);
+        }
+        else if (act === 'exportUserBackup') {
+          const diskJson = serializeStateForDisk(state);
+          const dateTag = new Date().toISOString().slice(0, 10);
+          triggerDownload(new Blob([diskJson], { type: 'application/json' }), `XCheck_LocalAccount_${slugify(currentUser.userId)}_${dateTag}.json`);
+          showToast(state.lang === 'zh' ? '已匯出本機帳戶完整備份 (.json)' : 'Exported full local account backup (.json)');
+        }
+        else if (act === 'triggerImportBackup') {
+          document.getElementById('importBackupInput')?.click();
+        }
+        else if (act === 'wipeUserData') {
+          const ok = window.confirm(state.lang === 'zh'
+            ? `確定要徹底清空帳戶「${currentUser.userId}」在此電腦瀏覽器的所有客戶數據與學習紀錄嗎？（無法復原，建議先按備份）`
+            : `Permanently wipe ALL local client datasets for "${currentUser.userId}" from this browser?`);
+          if (!ok) return;
+          state = buildBlankUserState(currentUser);
+          saveState();
+          render();
+          showToast(state.lang === 'zh' ? '已徹底清空此帳戶所有本機儲存數據！' : 'All local browser data for this account wiped cleanly.');
+        }
         else if (act === 'setTab') { state.activeTab = val; saveState(); render(); }
         else if (act === 'setOutLang') { state.outputLang = val; saveState(); render(); }
         else if (act === 'setRedlineMode') { state.redlineMode = val; render(); }
@@ -3954,7 +4663,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       fy_label_zh: `${yr}財政年度（極速免填表掃描）`,
       status: 'XCHECK_REVIEW',
       overall_materiality: 0,
-      signing_partner_name: 'Chan Tai Man, CPA (Practising)',
+      signing_partner_name: currentUser?.displayName || 'Chan Tai Man, CPA (Practising)',
       signing_partner_pc: 'P05520',
       report_date: new Date().toISOString().slice(0, 10),
       locked_at: null,
@@ -3967,14 +4676,15 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     state.clients.unshift(newClient);
     state.engagements.unshift(newEng);
     state.activeEngagementId = eid;
+    state.activeView = 'workspace';
     state.filters = { severity: 'ALL', layer: 'ALL', status: 'ALL' };
     const res = runClientSideXCheck(newEng, newClient);
     state.activeTab = 'checklist';
     saveState();
     render();
     showToast(state.lang === 'zh'
-      ? `⚡ 零填表極速體檢完成（${inferred.nameEn}）：檢出 ${res.added} 項差異！`
-      : `⚡ Express scan complete (${inferred.nameEn}): ${res.added} discrepancy(ies) found!`);
+      ? `⚡ 已建立獨立客戶數據集（${inferred.nameEn}）並完成體檢：檢出 ${res.added} 項差異！`
+      : `⚡ Created isolated local dataset (${inferred.nameEn}): ${res.added} discrepancy(ies) found!`);
   }
 
   // Initial Boot
