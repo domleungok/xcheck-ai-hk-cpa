@@ -1171,7 +1171,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           whitelist_token: '',
           partner_note: 'Always enforce Cap. 622 s.135 no-par wording across all HK SME clients.',
           approval_count: 6,
-          last_resolved_by: 'Chan Tai Man, CPA (Practising) [P05520]',
+          last_resolved_by: 'Chan Tai Man, CPA (Practising) [P08888]',
           updated_at: '2026-08-18T09:30:00Z'
         }
       ],
@@ -1229,7 +1229,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           status: 'XCHECK_REVIEW',
           overall_materiality: 2315000,
           signing_partner_name: 'Chan Tai Man, CPA (Practising)',
-          signing_partner_pc: 'P05520',
+          signing_partner_pc: 'P08888',
           report_date: '2026-08-20',
           locked_at: null,
           files: [
@@ -1410,7 +1410,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           status: 'LOCKED',
           overall_materiality: 32000,
           signing_partner_name: 'Chan Tai Man, CPA (Practising)',
-          signing_partner_pc: 'P05520',
+          signing_partner_pc: 'P08888',
           report_date: '2025-08-18',
           locked_at: '2025-08-18T09:30:00Z',
           files: [],
@@ -1437,7 +1437,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           status: 'XCHECK_REVIEW',
           overall_materiality: 27500,
           signing_partner_name: 'Chan Tai Man, CPA (Practising)',
-          signing_partner_pc: 'P05520',
+          signing_partner_pc: 'P08888',
           report_date: '2026-08-22',
           locked_at: null,
           files: [
@@ -1956,26 +1956,37 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   // 5. CLIENT-SIDE DOCUMENT PARSER & 6-LAYER DETERMINISTIC X-CHECK ENGINE
   // =========================================================================
   function classifyFile(filename, textSample) {
-    const low = (filename + ' ' + (textSample || '').slice(0, 400)).toLowerCase();
-    if (/apm|working|binder|lead|a4|c3|c8/.test(low) || filename.toLowerCase().endsWith('.xlsx')) {
-      return { en: 'Audit Package (APM)', zh: '審計工作底稿 (APM)', conf: 0.96 };
+    const fn = String(filename || '').toLowerCase();
+    const txt = String(textSample || '').slice(0, 600).toLowerCase();
+    // 1. Prior-year signed archive (check first so PY_Signed_FS isn't misread as CY FS)
+    if (/\b(?:prior|py[_\-\s]|prev[_\-\s]?year|signed[_\-\s]?fs|vault)\b|(?:2024|2025).*signed|prior[_\-\s]?year/.test(fn) || /prior[\s-]?year\s+signed\s+(?:audited\s+)?financial\s+statements/.test(txt)) {
+      return { en: 'Prior-Year Archive (Roll-Forward)', zh: '上年度已簽署庫存（承前核對）', conf: 0.95 };
     }
-    if (/nar1|nnc1|nd2a|nr1|co-?sec|annual return/.test(low)) {
+    // 2. Co-Sec filings
+    if (/\b(?:nar1|nnc1|nd2a|nd2b|nr1|co-?sec|annual.?return)\b/.test(fn) || /\b(?:nar1|nd2a|nnc1)\b|annual\s+return/.test(txt)) {
       return { en: 'Company Secretarial (Co-Sec)', zh: '公司秘書紀錄 (Co-Sec)', conf: 0.96 };
     }
-    if (/tax|bir51|ixbrl|etax|profits tax/.test(low)) {
-      return { en: 'Tax Compliance & eTAX', zh: '利得稅計算表及 eTAX', conf: 0.95 };
-    }
-    if (/debit|invoice|dn |fee|billing/.test(low)) {
+    // 3. Billing / Debit Notes
+    if (/\b(?:debit|invoice|dn[\s_-]|fee|billing)\b/.test(fn) || /\bdebit\s+note\b|\binvoice\s+no\b/.test(txt)) {
       return { en: 'Billing & Administration', zh: '收費單及行政文件', conf: 0.94 };
     }
-    if (/prior|2025|2024|signed.*fs|vault/.test(low)) {
-      return { en: 'Prior-Year Archive (Roll-Forward)', zh: '上年度已簽署庫存（承前核對）', conf: 0.93 };
+    // 4. Tax Compliance & eTAX (strict: filename mentions tax/bir51/ixbrl OR body explicitly says profits tax computation / assessable profit)
+    if (/\b(?:tax|bir51|ixbrl|etax)\b|tax[_\-\s]?comp/.test(fn) || /profits?\s+tax\s+computation|assessable\s+profit|\bbir51\b|\bixbrl\b/.test(txt)) {
+      return { en: 'Tax Compliance & eTAX', zh: '利得稅計算表及 eTAX', conf: 0.96 };
     }
-    if (/tb|trial|ledger|xero|myob/.test(low) || filename.toLowerCase().endsWith('.csv')) {
+    // 5. Draft Statutory Financial Statements (check before generic APM/CSV fallback)
+    if (/\b(?:draft[_\-\s]?fs|audit[_\-\s]?report|financial[_\-\s]?statements?)\b|[_\-\s]fs[_\-\s.]/.test(fn) || /reports?\s+and\s+financial\s+statements|independent\s+auditor'?s?\s+report|statement\s+of\s+financial\s+position/.test(txt)) {
+      return { en: 'Draft Statutory Financial Statements', zh: '草擬法定財務報表', conf: 0.96 };
+    }
+    // 6. Audit Package (APM)
+    if (/\b(?:apm|working|binder|lead|a4|c3|c8)\b/.test(fn) || fn.endsWith('.xlsx')) {
+      return { en: 'Audit Package (APM)', zh: '審計工作底稿 (APM)', conf: 0.96 };
+    }
+    // 7. Trial Balance / GL
+    if (/\b(?:tb|trial|ledger|xero|myob)\b/.test(fn) || fn.endsWith('.csv')) {
       return { en: 'Accounting & Trial Balance', zh: '會計賬冊及試算表', conf: 0.92 };
     }
-    return { en: 'Draft Statutory Financial Statements', zh: '草擬法定財務報表', conf: 0.95 };
+    return { en: 'Draft Statutory Financial Statements', zh: '草擬法定財務報表', conf: 0.92 };
   }
 
   function autoDetectSheetMapping(sheetNames) {
@@ -1988,6 +1999,226 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       if (!map.tax && (toks.includes('a2') || toks.includes('tax') || low.includes('profits tax'))) map.tax = s;
     }
     return map;
+  }
+
+  function decodeXmlEntities(s) {
+    return String(s || '')
+      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#160;/g, ' ');
+  }
+
+  function splitCsvLine(line) {
+    const out = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if (ch === ',' && !inQ) {
+        out.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur.trim());
+    return out;
+  }
+
+  // Canonical Hong Kong CPA financial line-item definitions for Cross-Document Alignment
+  const CANONICAL_DEFS = [
+    { code: 'PL_REVENUE', stmt: 'PL', absCompare: false, label_en: 'Revenue / Turnover', label_zh: '營業額／收入',
+      rx: /^(?:revenue|turnover|sales|sale\s+of\s+goods|consultancy\s+fees?|service\s+income|營業額|收入)\b/i },
+    { code: 'PL_COS', stmt: 'PL', absCompare: true, label_en: 'Cost of Sales / Services', label_zh: '銷售／服務成本',
+      rx: /^(?:cost\s+of\s+sales|cost\s+of\s+goods\s+sold|cost\s+of\s+services?|direct\s+costs?|銷售成本|服務成本)\b/i },
+    { code: 'PL_GROSS_PROFIT', stmt: 'PL', absCompare: false, label_en: 'Gross Profit', label_zh: '毛利',
+      rx: /^(?:gross\s+profit|gross\s+loss|毛利|毛損)\b/i },
+    { code: 'PL_PBT', stmt: 'PL', absCompare: false, label_en: 'Profit / (Loss) Before Taxation', label_zh: '除稅前溢利／（虧損）',
+      rx: /^(?:(?:profit|loss)\s*(?:\/\s*\(loss\)\s*)?before\s+tax(?:ation)?|assessable\s+profit|profit\s+per\s+accounts|除稅前溢利|除稅前虧損)\b/i },
+    { code: 'PL_TAX', stmt: 'PL', absCompare: true, label_en: 'Income Tax Expense (HK Profits Tax)', label_zh: '香港利得稅開支',
+      rx: /^(?:income\s+tax(?:\s+expense)?|taxation|profits?\s+tax(?!\s+payable\b)(?:\s+provision|\s+expense|\s+charge)?|net\s+tax\s+payable|current\s+tax(?:\s+expense)?|hong\s+kong\s+profits?\s+tax|所得稅開支|利得稅開支|應繳利得稅)\b/i },
+    { code: 'PL_NET_PROFIT', stmt: 'PL', absCompare: false, label_en: 'Profit / (Loss) for the Year', label_zh: '本年度溢利／（虧損）',
+      rx: /^(?:(?:profit|loss)\s*(?:\/\s*\(loss\)\s*)?for\s+the\s+year|net\s+(?:profit|loss)|profit\s+after\s+tax(?:ation)?|本年度溢利|本年度虧損)\b/i },
+    { code: 'BS_CASH', stmt: 'BS', absCompare: false, label_en: 'Cash and Cash Equivalents', label_zh: '現金及現金等價物',
+      rx: /^(?:cash\s+and\s+(?:cash\s+equivalents?|bank\s+balances?)|cash\s+at\s+bank|bank\s+balances?\s+and\s+cash|現金及現金等價物|銀行結餘及現金)\b/i },
+    { code: 'BS_TOTAL_ASSETS', stmt: 'BS', absCompare: false, label_en: 'Total Assets', label_zh: '總資產',
+      rx: /^(?:total\s+assets|總資產)\b/i },
+    { code: 'BS_TOTAL_LIAB', stmt: 'BS', absCompare: true, label_en: 'Total Liabilities', label_zh: '總負債',
+      rx: /^(?:total\s+liabilities|總負債)\b/i },
+    { code: 'BS_NET_ASSETS', stmt: 'BS', absCompare: false, label_en: 'Net Assets / (Liabilities) · Total Equity', label_zh: '淨資產／（負債）· 總權益',
+      rx: /^(?:net\s+assets|net\s+liabilities|net\s*\(?liabilities\)?\s*\/?\s*assets|total\s+equity|capital\s+and\s+reserves|淨資產|淨負債|總權益)\b/i },
+    { code: 'BS_TAX_PAYABLE', stmt: 'BS', absCompare: true, label_en: 'Profits Tax Payable', label_zh: '應付利得稅',
+      rx: /^(?:(?:profits?\s+)?tax\s+payable|current\s+tax\s+liabilities?|provision\s+for\s+tax(?:ation)?|應付利得稅|應付稅項)\b/i },
+    { code: 'EQ_SHARE_CAP', stmt: 'EQUITY', absCompare: false, label_en: 'Share Capital', label_zh: '已發行股本',
+      rx: /^(?:(?:issued\s+)?share\s+capital|股本|已發行股本)\b/i },
+    { code: 'EQ_RETAINED', stmt: 'EQUITY', absCompare: false, label_en: 'Retained Profits / (Accumulated Losses)', label_zh: '保留溢利／（累計虧損）',
+      rx: /^(?:retained\s+(?:profits?|earnings)|accumulated\s+losses?|保留溢利|累計虧損)\b/i },
+  ];
+
+  function parseMonetaryToken(tok) {
+    let s = String(tok || '').trim();
+    if (!s) return null;
+    if (/^(?:19\d\d|20[0-3]\d)$/.test(s)) return null; // ignore year headers
+    if (/^\d{1,2}$/.test(s)) return null; // ignore Note ref numbers (1..99)
+    // Skip dates like 2026-03-31 or 31/03/2026
+    if (/\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4}/.test(s)) return null;
+    // Skip BR/IRD formatted IDs
+    if (/^\d{8}-\d{3}$|^\d{2}\/\d{6,9}$/.test(s)) return null;
+    // Handle bracketed negative (1,234.56)
+    let neg = false;
+    if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1).trim(); }
+    s = s.replace(/^(?:HK\$|US\$|RMB|CNY|\$)/i, '').trim();
+    if (s.startsWith('-')) { neg = true; s = s.slice(1).trim(); }
+    if (!/^\d+(?:,\d{3})*(?:\.\d{1,2})?$/.test(s)) return null;
+    const val = parseFloat(s.replace(/,/g, ''));
+    if (!Number.isFinite(val)) return null;
+    return neg ? -val : val;
+  }
+
+  function extractLineNumbers(line) {
+    // Prefer tab-delimited cells if present
+    const parts = line.includes('\t') ? line.split('\t') : line.split(/\s{2,}|\s*\|\s*|:\s+/);
+    const nums = [];
+    for (let i = 1; i < parts.length; i++) {
+      const p = parts[i].trim();
+      if (!p) continue;
+      const direct = parseMonetaryToken(p);
+      if (direct !== null) { nums.push(direct); continue; }
+      const matches = p.match(/(?:\(\s*(?:HK\$|\$)?\s*\d[\d,]*(?:\.\d{1,2})?\s*\)|-?(?:HK\$|\$)?\s*\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|-?(?:HK\$|\$)\s*\d+(?:\.\d{1,2})?)/g);
+      if (matches) {
+        for (const m of matches) {
+          const v = parseMonetaryToken(m);
+          if (v !== null) nums.push(v);
+        }
+      }
+    }
+    if (nums.length === 0) {
+      // Fallback: scan single-spaced line after label for currency-formatted figures (>= 1,000 or HK$ or .00 or bracketed)
+      const tail = line.replace(/^[^0-9($-]+/, '');
+      const matches = tail.match(/(?:\(\s*(?:HK\$|\$)?\s*\d[\d,]*(?:\.\d{1,2})?\s*\)|-?(?:HK\$|\$)?\s*\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|-?(?:HK\$|\$)\s*\d+(?:\.\d{1,2})?|-?\d+\.\d{2}\b)/g);
+      if (matches) {
+        for (const m of matches) {
+          const v = parseMonetaryToken(m);
+          if (v !== null) nums.push(v);
+        }
+      }
+    }
+    return nums;
+  }
+
+  function normalizeDateIso(raw) {
+    const s = String(raw || '').trim();
+    const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+    if (iso) return `${iso[1]}-${iso[2].padStart(2,'0')}-${iso[3].padStart(2,'0')}`;
+    const months = { jan:'01',feb:'02',mar:'03',apr:'04',may:'05',jun:'06',jul:'07',aug:'08',sep:'09',oct:'10',nov:'11',dec:'12' };
+    const dmy = s.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})$/);
+    if (dmy) {
+      const mm = months[dmy[2].slice(0,3).toLowerCase()];
+      if (mm) return `${dmy[3]}-${mm}-${dmy[1].padStart(2,'0')}`;
+    }
+    return s;
+  }
+
+  function determineFileBucket(categoryEn, filename) {
+    const cat = String(categoryEn || '').toLowerCase();
+    const fn = String(filename || '').toLowerCase();
+    if (cat.includes('prior-year') || cat.includes('roll-forward')) return 'PY';
+    if (cat.includes('tax compliance') || cat.includes('etax')) return 'TAX';
+    if (cat.includes('secretarial') || cat.includes('co-sec')) return 'COSEC';
+    if (cat.includes('statutory financial statements')) return 'FS';
+    if (cat.includes('audit package') || cat.includes('trial balance')) return 'APM';
+    if (fn.includes('prior') || fn.includes('py_') || fn.includes('2025_signed')) return 'PY';
+    if (fn.includes('tax') || fn.includes('bir51') || fn.includes('ixbrl')) return 'TAX';
+    if (fn.includes('nar1') || fn.includes('nd2a') || fn.includes('cosec')) return 'COSEC';
+    if (fn.includes('apm') || fn.includes('trial') || fn.includes('working')) return 'APM';
+    if (fn.includes('draft_fs') || fn.includes('audit_report') || fn.includes('_fs_')) return 'FS';
+    return 'OTHER';
+  }
+
+  function extractCanonicalDocProfile(rawText, filename, categoryEn, sheetMapping) {
+    const bucket = determineFileBucket(categoryEn, filename);
+    const metrics = {};
+    const lines = String(rawText || '').split(/\r?\n/);
+    let currentSheet = '';
+
+    // Priority sheets if Excel Tab Mapper is set
+    const mappedSheets = new Set(Object.values(sheetMapping || {}).filter(Boolean));
+
+    for (let idx = 0; idx < lines.length; idx++) {
+      const rawLine = lines[idx].trim();
+      if (!rawLine) continue;
+      const shM = rawLine.match(/^\[Sheet:\s*(.+?)\]$/);
+      if (shM) { currentSheet = shM[1].trim(); continue; }
+
+      // Extract label portion (first cell or leading text)
+      const labelCell = (rawLine.includes('\t') ? rawLine.split('\t')[0] : rawLine.split(/\s{2,}|\s*\|\s*|:\s+/)[0]).trim();
+      const cleanLabel = labelCell.replace(/^[•\-\d.)\s]+/, '').trim();
+      if (!cleanLabel || cleanLabel.length > 72) continue;
+
+      for (const def of CANONICAL_DEFS) {
+        if (!def.rx.test(cleanLabel)) continue;
+        // Guard: "Profit before taxation" must NEVER match PL_TAX
+        if (def.code === 'PL_TAX' && /before\s+tax/i.test(cleanLabel)) continue;
+        const nums = extractLineNumbers(rawLine);
+        if (nums.length === 0) continue;
+
+        const isMappedSheet = currentSheet && mappedSheets.has(currentSheet);
+        const existing = metrics[def.code];
+        // Prefer mapped sheet over unmapped sheet; otherwise first clean match
+        if (!existing || (isMappedSheet && !existing.fromMapped)) {
+          let curVal = nums[0];
+          const compVal = nums.length >= 2 ? nums[1] : null;
+          // For explicit "Net liabilities" line printed as positive, preserve raw sign so equation check can flag sign inversion!
+          metrics[def.code] = {
+            code: def.code,
+            current: curVal,
+            comparative: compVal,
+            label: cleanLabel,
+            rawLine: rawLine.replace(/\t+/g, '   ').slice(0, 140),
+            location: currentSheet ? `Sheet ${currentSheet} (Line ${idx + 1})` : `Line ${idx + 1}`,
+            fromMapped: !!isMappedSheet
+          };
+        }
+        break;
+      }
+    }
+
+    // Extract cross-document metadata
+    const brSet = new Set([...String(rawText || '').matchAll(/\b(\d{8}-\d{3})\b/g)].map(m => m[1]));
+    const irdSet = new Set([...String(rawText || '').matchAll(/\b(\d{2}\/\d{6,9})\b/g)].map(m => m[1]));
+    const crSet = new Set([...String(rawText || '').matchAll(/(?:CR\s*(?:No\.?|Number)?|公司註冊編號)\s*[:#：]?\s*(\d{6,8})/gi)].map(m => m[1]));
+    const brUsedAsIrd = /(?:IRD\s*File\s*No\.?|稅務(?:局)?檔案編號)\s*[:#：]?\s*(\d{8}-\d{3})/i.exec(rawText || '');
+
+    const reportDates = [];
+    for (const line of lines) {
+      if (/(?:report\s+date|date\s+of\s+(?:approval|report)|approved\s+on|sign-?off\s+date|signed\s+on|報告日期|簽署日期)/i.test(line)) {
+        const dm = line.match(/(\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4})/i);
+        if (dm) {
+          reportDates.push({ raw: dm[1], iso: normalizeDateIso(dm[1]), line: line.trim().slice(0, 120) });
+        }
+      }
+    }
+
+    const metadata = {
+      br_numbers: [...brSet],
+      ird_file_nos: [...irdSet],
+      cr_numbers: [...crSet],
+      br_used_as_ird: brUsedAsIrd ? brUsedAsIrd[1] : null,
+      report_dates: reportDates,
+      claims_dormant: /\bdormant\b|不活動/i.test(rawText || ''),
+      has_going_concern_support: /continuing\s+financial\s+support|letter\s+of\s+(?:continuing\s+)?(?:financial\s+)?support|財務支持/i.test(rawText || ''),
+      has_sole_director: /sole\s+director|唯一董事/i.test(rawText || ''),
+      has_plural_directors: /\bdirectors\s+are\b|board\s+of\s+directors/i.test(rawText || ''),
+    };
+
+    return {
+      bucket,
+      filename,
+      metrics,
+      metric_count: Object.keys(metrics).length,
+      metadata
+    };
   }
 
   async function parseUploadedFile(file) {
@@ -2004,10 +2235,19 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       const entries = await unzipEntries(buf);
       const xmlKeys = Object.keys(entries).filter(k => /^word\/(document|header\d+|footer\d+)\.xml$/.test(k));
       for (const k of xmlKeys) {
-        const xml = entries[k] || '';
+        let xml = entries[k] || '';
         const oleMatches = xml.match(/EMBED\s+Excel\.Sheet/gi);
         if (oleMatches) oleCount += oleMatches.length;
-        const clean = xml.replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, ' ').replace(/[ \t]+/g, ' ');
+        // Preserve table rows (<w:tr>) as tab-delimited single lines for financial tables!
+        xml = xml.replace(/<w:tr\b[^>]*>([\s\S]*?)<\/w:tr>/g, (_, trBody) => {
+          const cells = [...trBody.matchAll(/<w:tc\b[^>]*>([\s\S]*?)<\/w:tc>/g)].map(cm =>
+            decodeXmlEntities(cm[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
+          );
+          return '\n' + cells.join('\t') + '\n';
+        });
+        const clean = decodeXmlEntities(xml.replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, ' '))
+          .replace(/[ ]{2,}/g, ' ')
+          .replace(/\n{3,}/g, '\n\n');
         rawText += clean + '\n';
       }
     } else if (ext === 'xlsx') {
@@ -2015,13 +2255,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       const entries = await unzipEntries(buf);
       const wbXml = entries['xl/workbook.xml'] || '';
       const sMatches = [...wbXml.matchAll(/<sheet[^>]*name="([^"]+)"/g)];
-      sheets = sMatches.map(m => m[1]);
+      sheets = sMatches.map(m => decodeXmlEntities(m[1]));
       sheetMapping = autoDetectSheetMapping(sheets);
       const ssXml = entries['xl/sharedStrings.xml'] || '';
       const sharedStrings = [...ssXml.matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m =>
-        m[1].replace(/<[^>]+>/g, '').trim()
+        decodeXmlEntities(m[1].replace(/<[^>]+>/g, '')).trim()
       );
-      const sheetKeys = Object.keys(entries).filter(k => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort();
+      const sheetKeys = Object.keys(entries)
+        .filter(k => /^xl\/worksheets\/sheet\d+\.xml$/.test(k))
+        .sort((a, b) => parseInt(a.match(/sheet(\d+)/)[1], 10) - parseInt(b.match(/sheet(\d+)/)[1], 10));
+
       sheetKeys.forEach((sk, idx) => {
         const sName = sheets[idx] || sk;
         const xml = entries[sk] || '';
@@ -2029,26 +2272,41 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         for (const em of errMatches) {
           excelErrors.push({ sheet: sName, cell: em[1], code: em[2] });
         }
-        const vals = [...xml.matchAll(/<c([^>]*)>([\s\S]*?)<\/c>/g)].slice(0, 600).map(m => {
-          const isStr = /t="s"/.test(m[1]);
-          const vm = m[2].match(/<v>([^<]+)<\/v>/);
-          if (!vm) return '';
-          if (isStr) return sharedStrings[parseInt(vm[1], 10)] || '';
-          return vm[1];
-        }).filter(Boolean);
-        rawText += `\n[Sheet: ${sName}]\n` + vals.join(' | ') + '\n';
+        const rowLines = [];
+        const rows = [...xml.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)].slice(0, 400);
+        for (const rm of rows) {
+          const cells = [...rm[1].matchAll(/<c([^>]*)>([\s\S]*?)<\/c>/g)].map(cm => {
+            const attrs = cm[1];
+            const body = cm[2];
+            if (/t="inlineStr"/.test(attrs)) {
+              const tm = body.match(/<t[^>]*>([\s\S]*?)<\/t>/);
+              return tm ? decodeXmlEntities(tm[1]).trim() : '';
+            }
+            const vm = body.match(/<v>([^<]+)<\/v>/);
+            if (!vm) return '';
+            if (/t="s"/.test(attrs)) return sharedStrings[parseInt(vm[1], 10)] || '';
+            return decodeXmlEntities(vm[1]).trim();
+          }).filter(Boolean);
+          if (cells.length) rowLines.push(cells.join('\t'));
+        }
+        rawText += `\n[Sheet: ${sName}]\n` + rowLines.join('\n') + '\n';
       });
+    } else if (ext === 'csv') {
+      const txt = await file.text();
+      rawText = txt.split(/\r?\n/).map(l => splitCsvLine(l).join('\t')).join('\n');
     } else if (ext === 'pdf') {
       const buf = await file.arrayBuffer();
       const dec = new TextDecoder('latin1').decode(new Uint8Array(buf));
-      const parts = [...dec.matchAll(/\(([^()\\]{3,120})\)/g)].map(m => m[1]).filter(s => /[A-Za-z0-9]/.test(s));
-      rawText = parts.join(' ');
+      const parts = [...dec.matchAll(/\(([^()\\]{2,120})\)/g)].map(m => m[1]).filter(s => /[A-Za-z0-9]/.test(s));
+      rawText = parts.join('\n');
       if (rawText.trim().length < 120) pdfLowText = true;
     } else {
       rawText = await file.text();
     }
 
     const cat = classifyFile(file.name, rawText);
+    const docProfile = extractCanonicalDocProfile(rawText, file.name, cat.en, sheetMapping);
+
     return {
       id: 'f-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
       category_en: cat.en,
@@ -2059,12 +2317,14 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       status: pdfLowText ? 'SCANNED_PDF' : 'PARSED',
       extracted_summary: {
         chars: rawText.length,
+        metrics_extracted: docProfile.metric_count,
         sheets: sheets.length ? sheets : undefined,
         ole_objects: oleCount || undefined,
         excel_errors: excelErrors.length || undefined,
         pdf_low_text: pdfLowText || undefined,
       },
       raw_text: rawText.slice(0, 80000),
+      doc_profile: docProfile,
       sheets,
       sheet_mapping: sheetMapping,
       excel_errors: excelErrors,
@@ -2077,7 +2337,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     const low = (f.title_en || '').toLowerCase();
     if (low.includes('ghost client')) return 'L4:GHOST_CLIENT';
     if (low.includes('#ref') || low.includes('formula')) return 'L1:EXCEL_FORMULA_LINK';
-    if (low.includes('net assets') || low.includes('net liabilities') || low.includes('sign inversion')) return 'L1:NET_ASSETS_SIGN';
+    if (low.includes('cross-document') || low.includes('tie-out')) return 'L2:CROSS_DOC_TIE_OUT';
+    if (low.includes('accounting equation') || low.includes('net assets') || low.includes('net liabilities') || low.includes('sign inversion')) return 'L1:NET_ASSETS_SIGN';
     if (low.includes('going concern') || low.includes('hksa 570')) return 'L5:HKSA570_GOING_CONCERN';
     if (low.includes('principal activity') || low.includes('dormant')) return 'L4:PRINCIPAL_ACTIVITY_SYNC';
     if (low.includes('par-value') || low.includes('cap. 32')) return 'L4:CAP622_NO_PAR_VALUE';
@@ -2089,10 +2350,17 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   }
 
   function runClientSideXCheck(eng, client) {
-    const uploaded = (eng.files || []).filter(f => f.raw_text || (f.excel_errors && f.excel_errors.length) || f.ole_objects || f.pdf_low_text);
-    // If this is one of the pre-seeded demos with no newly uploaded user files, keep seeded findings intact and re-verify
+    const uploaded = (eng.files || []).filter(f => f.raw_text || f.doc_profile || (f.excel_errors && f.excel_errors.length) || f.ole_objects || f.pdf_low_text);
     if (uploaded.length === 0) {
       return { added: 0, message: state.lang === 'zh' ? '已完成 6 層確定性重跑覆核。' : 'Completed fresh 6-Layer deterministic re-verification.' };
+    }
+
+    // Recompute doc_profile if raw_text is present in RAM (e.g. after sheet mapping change)
+    for (const f of uploaded) {
+      if (f.raw_text) {
+        f.doc_profile = extractCanonicalDocProfile(f.raw_text, f.filename, f.category_en, f.sheet_mapping);
+        if (f.extracted_summary) f.extracted_summary.metrics_extracted = f.doc_profile.metric_count;
+      }
     }
 
     const whitelisted = new Set(
@@ -2124,11 +2392,20 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     const clientUpper = (client.name_en || '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').trim();
     const clientFirstWord = clientUpper.split(/\s+/)[0] || '';
     let anyExcelErr = false, anyGhost = false, anyDecTrap = false, anyTypo = false, anyCompliance = false, anyOle = false, anyScanned = false;
+    let eqChecked = 0, eqFailed = 0;
+    let xdocPairsChecked = 0, xdocVariances = 0;
+    let metaChecked = 0, metaFailed = 0;
+    let rollChecked = 0, rollFailed = 0;
 
+    // -----------------------------------------------------------------------
+    // PASS A: Single-Document Structural, Casting, Ghost-Client & Proofing
+    // -----------------------------------------------------------------------
     for (const f of uploaded) {
       const text = f.raw_text || '';
+      const prof = f.doc_profile || { bucket: 'OTHER', metrics: {}, metadata: {} };
+      const m = prof.metrics || {};
 
-      // 1. Excel Formula Errors (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!)
+      // A1. Excel Formula Errors (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!)
       if (f.excel_errors && f.excel_errors.length) {
         anyExcelErr = true;
         const sample = f.excel_errors.slice(0, 6).map(e => `${e.sheet}!${e.cell} (${e.code})`).join(', ');
@@ -2152,7 +2429,145 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         });
       }
 
-      // 2. Scanned / Compressed PDF Warning
+      // A2. Intra-Document Accounting Equations (Layer 1 Deterministic Math)
+      if (m.BS_TOTAL_ASSETS && m.BS_TOTAL_LIAB && m.BS_NET_ASSETS) {
+        eqChecked++;
+        const expectedNet = m.BS_TOTAL_ASSETS.current - Math.abs(m.BS_TOTAL_LIAB.current);
+        const reportedNet = m.BS_NET_ASSETS.current;
+        const diff = Math.abs(expectedNet - reportedNet);
+        if (diff > 1.0) {
+          eqFailed++;
+          const isSignFlip = Math.abs(expectedNet + reportedNet) <= 1.0 && expectedNet < 0;
+          pushFinding({
+            rule_layer: 1, severity: 'CRITICAL', category: 'CASTING',
+            doc_ref_en: `${f.filename} (${m.BS_NET_ASSETS.location})`, doc_ref_zh: `${f.filename}（${m.BS_NET_ASSETS.location}）`,
+            title_en: isSignFlip
+              ? `Balance Sheet Sign Inversion in ${f.filename}: Net Liabilities Printed Positive (${fmtNum(reportedNet)})`
+              : `Balance Sheet Accounting Equation Failure in ${f.filename}: Variance HK$${fmtNum(diff)}`,
+            title_zh: isSignFlip
+              ? `資產負債表正負號顛倒（${f.filename}）：淨負債誤以正數呈列（${fmtNum(reportedNet)}）`
+              : `資產負債表會計恒等式不平（${f.filename}）：相差 HK$${fmtNum(diff)}`,
+            explanation_en: `Total Assets (${fmtNum(m.BS_TOTAL_ASSETS.current)}) minus Total Liabilities (${fmtNum(Math.abs(m.BS_TOTAL_LIAB.current))}) = ${fmtNum(expectedNet)}, but document reports ${fmtNum(reportedNet)} (variance HK$${fmtNum(diff)}).`,
+            explanation_zh: `總資產（${fmtNum(m.BS_TOTAL_ASSETS.current)}）減總負債（${fmtNum(Math.abs(m.BS_TOTAL_LIAB.current))}）應等於 ${fmtNum(expectedNet)}，但文件列示 ${fmtNum(reportedNet)}（差額 HK$${fmtNum(diff)}）。`,
+            why_it_matters_en: 'Violates the fundamental accounting equation (Assets − Liabilities = Equity) and SME-FRS Sec. 4.',
+            why_it_matters_zh: '直接違反會計基本恒等式（總資產 − 總負債 ＝ 淨資產／總權益），屬嚴重呈列錯誤。',
+            source_a_ref: { doc: 'Layer 1 Deterministic Equation', location: f.filename, excerpt: `Total Assets:      HK$${fmtNum(m.BS_TOTAL_ASSETS.current)}\nLess Liabilities: (HK$${fmtNum(Math.abs(m.BS_TOTAL_LIAB.current))})\n= Expected Net:    HK$${fmtNum(expectedNet)}`, highlight: `HK$${fmtNum(expectedNet)}` },
+            source_b_ref: { doc: f.filename, location: m.BS_NET_ASSETS.location, excerpt: m.BS_NET_ASSETS.rawLine, highlight: fmtNum(reportedNet) },
+            redline_before: `${m.BS_NET_ASSETS.label}: ${fmtNum(reportedNet)}`,
+            redline_after: `${m.BS_NET_ASSETS.label}: ${fmtNum(expectedNet)}`,
+            options: [
+              { id: 'A', recommended: true, label_en: `Correct Net Assets/Liabilities to HK$${fmtNum(expectedNet)}`, label_zh: `更正淨資產／負債為 HK$${fmtNum(expectedNet)}`, impact_en: 'Restores Assets − Liabilities = Equity.', impact_zh: '恢復會計恒等式平衡。' },
+              { id: 'B', recommended: false, label_en: 'Assign Audit Senior to re-cast Balance Sheet', label_zh: '退回審計主任重算資產負債表', impact_en: 'Defers repair pending revised TB.', impact_zh: '待審計主任核實試算表後再改。' },
+            ]
+          });
+        }
+      }
+
+      if (m.PL_REVENUE && m.PL_COS && m.PL_GROSS_PROFIT) {
+        eqChecked++;
+        const expGp = m.PL_REVENUE.current - Math.abs(m.PL_COS.current);
+        const diff = Math.abs(expGp - m.PL_GROSS_PROFIT.current);
+        if (diff > 1.0) {
+          eqFailed++;
+          pushFinding({
+            rule_layer: 1, severity: 'HIGH', category: 'CASTING',
+            doc_ref_en: `${f.filename} (${m.PL_GROSS_PROFIT.location})`, doc_ref_zh: `${f.filename}（${m.PL_GROSS_PROFIT.location}）`,
+            title_en: `P&L Gross Profit Casting Error in ${f.filename}: Variance HK$${fmtNum(diff)}`,
+            title_zh: `損益表毛利加總錯誤（${f.filename}）：相差 HK$${fmtNum(diff)}`,
+            explanation_en: `Revenue (${fmtNum(m.PL_REVENUE.current)}) minus Cost of Sales (${fmtNum(Math.abs(m.PL_COS.current))}) = ${fmtNum(expGp)}, but Gross Profit prints ${fmtNum(m.PL_GROSS_PROFIT.current)}.`,
+            explanation_zh: `營業額（${fmtNum(m.PL_REVENUE.current)}）減銷售成本（${fmtNum(Math.abs(m.PL_COS.current))}）應為 ${fmtNum(expGp)}，但報表印出 ${fmtNum(m.PL_GROSS_PROFIT.current)}。`,
+            why_it_matters_en: 'Primary Income Statement arithmetic casting error.',
+            why_it_matters_zh: '主表損益表算術加總不平，極易被銀行及客戶發現。',
+            source_a_ref: { doc: 'Layer 1 P&L Casting', location: f.filename, excerpt: `Revenue: ${fmtNum(m.PL_REVENUE.current)}\nLess COS: (${fmtNum(Math.abs(m.PL_COS.current))})\n= Expected GP: ${fmtNum(expGp)}`, highlight: fmtNum(expGp) },
+            source_b_ref: { doc: f.filename, location: m.PL_GROSS_PROFIT.location, excerpt: m.PL_GROSS_PROFIT.rawLine, highlight: fmtNum(m.PL_GROSS_PROFIT.current) },
+            redline_before: `Gross Profit: ${fmtNum(m.PL_GROSS_PROFIT.current)}`,
+            redline_after: `Gross Profit: ${fmtNum(expGp)}`,
+            options: [
+              { id: 'A', recommended: true, label_en: `Fix Gross Profit to HK$${fmtNum(expGp)}`, label_zh: `將毛利更正為 HK$${fmtNum(expGp)}`, impact_en: 'Restores P&L casting.', impact_zh: '恢復損益表加總平衡。' },
+              { id: 'B', recommended: false, label_en: 'Check if Other Direct Income was netted in GP', label_zh: '核查是否包含其他直接收入抵銷項', impact_en: 'Flags for senior review.', impact_zh: '交審計主任覆核。' },
+            ]
+          });
+        }
+      }
+
+      if (m.PL_PBT && m.PL_TAX && m.PL_NET_PROFIT) {
+        eqChecked++;
+        const expNp = m.PL_PBT.current - Math.abs(m.PL_TAX.current);
+        const diff = Math.abs(expNp - m.PL_NET_PROFIT.current);
+        if (diff > 1.0) {
+          eqFailed++;
+          pushFinding({
+            rule_layer: 1, severity: 'HIGH', category: 'CASTING',
+            doc_ref_en: `${f.filename} (${m.PL_NET_PROFIT.location})`, doc_ref_zh: `${f.filename}（${m.PL_NET_PROFIT.location}）`,
+            title_en: `P&L Net Profit Casting Error in ${f.filename}: PBT − Tax ≠ Net Profit (Variance HK$${fmtNum(diff)})`,
+            title_zh: `損益表稅後溢利加總不平（${f.filename}）：除稅前溢利 − 利得稅 ≠ 本年度溢利（相差 HK$${fmtNum(diff)}）`,
+            explanation_en: `PBT (${fmtNum(m.PL_PBT.current)}) minus Tax (${fmtNum(Math.abs(m.PL_TAX.current))}) = ${fmtNum(expNp)}, but Net Profit reports ${fmtNum(m.PL_NET_PROFIT.current)}.`,
+            explanation_zh: `除稅前溢利（${fmtNum(m.PL_PBT.current)}）減稅項（${fmtNum(Math.abs(m.PL_TAX.current))}）應等於 ${fmtNum(expNp)}，但文件印出 ${fmtNum(m.PL_NET_PROFIT.current)}。`,
+            why_it_matters_en: 'Breaks bottom-line profit reconciliation to Retained Earnings.',
+            why_it_matters_zh: '破壞損益表純利與權益表保留溢利之間的勾稽關係。',
+            source_a_ref: { doc: 'Layer 1 Net Profit Casting', location: f.filename, excerpt: `PBT: ${fmtNum(m.PL_PBT.current)}\nLess Tax: (${fmtNum(Math.abs(m.PL_TAX.current))})\n= Expected Net Profit: ${fmtNum(expNp)}`, highlight: fmtNum(expNp) },
+            source_b_ref: { doc: f.filename, location: m.PL_NET_PROFIT.location, excerpt: m.PL_NET_PROFIT.rawLine, highlight: fmtNum(m.PL_NET_PROFIT.current) },
+            redline_before: `Net Profit: ${fmtNum(m.PL_NET_PROFIT.current)}`,
+            redline_after: `Net Profit: ${fmtNum(expNp)}`,
+            options: [
+              { id: 'A', recommended: true, label_en: `Fix Net Profit to HK$${fmtNum(expNp)}`, label_zh: `將本年度溢利更正為 HK$${fmtNum(expNp)}`, impact_en: 'Aligns P&L bottom line.', impact_zh: '恢復稅後溢利正確加總。' },
+              { id: 'B', recommended: false, label_en: 'Verify if Tax Credit (refund) applies instead of expense', label_zh: '核查稅項是否屬退稅抵免而非開支', impact_en: 'Flags sign convention review.', impact_zh: '交團隊覆核稅項正負號。' },
+            ]
+          });
+        }
+      }
+
+      if (m.EQ_SHARE_CAP && m.EQ_RETAINED && m.BS_NET_ASSETS) {
+        eqChecked++;
+        const expEq = m.EQ_SHARE_CAP.current + m.EQ_RETAINED.current;
+        const diff = Math.abs(expEq - m.BS_NET_ASSETS.current);
+        if (diff > 1.0) {
+          eqFailed++;
+          pushFinding({
+            rule_layer: 1, severity: 'HIGH', category: 'CASTING',
+            doc_ref_en: `${f.filename} (Equity Reconciliation)`, doc_ref_zh: `${f.filename}（權益加總核對）`,
+            title_en: `Equity Cross-Footing Failure in ${f.filename}: Share Capital + Retained ≠ Total Equity (Variance HK$${fmtNum(diff)})`,
+            title_zh: `權益表加總不平（${f.filename}）：股本＋保留溢利 ≠ 總權益（相差 HK$${fmtNum(diff)}）`,
+            explanation_en: `Share Capital (${fmtNum(m.EQ_SHARE_CAP.current)}) + Retained Profits (${fmtNum(m.EQ_RETAINED.current)}) = ${fmtNum(expEq)}, which does not equal Total Equity / Net Assets (${fmtNum(m.BS_NET_ASSETS.current)}).`,
+            explanation_zh: `股本（${fmtNum(m.EQ_SHARE_CAP.current)}）＋ 保留溢利／虧損（${fmtNum(m.EQ_RETAINED.current)}）＝ ${fmtNum(expEq)}，與淨資產／總權益（${fmtNum(m.BS_NET_ASSETS.current)}）相差 HK$${fmtNum(diff)}。`,
+            why_it_matters_en: 'Breaks Balance Sheet equity tie-out and Statement of Changes in Equity.',
+            why_it_matters_zh: '破壞資產負債表下欄總權益平衡及權益變動表核數。',
+            source_a_ref: { doc: 'Layer 1 Equity Equation', location: f.filename, excerpt: `Share Capital: ${fmtNum(m.EQ_SHARE_CAP.current)}\nRetained: ${fmtNum(m.EQ_RETAINED.current)}\n= Sum: ${fmtNum(expEq)}`, highlight: fmtNum(expEq) },
+            source_b_ref: { doc: f.filename, location: m.BS_NET_ASSETS.location, excerpt: m.BS_NET_ASSETS.rawLine, highlight: fmtNum(m.BS_NET_ASSETS.current) },
+            redline_before: `Total Equity: ${fmtNum(m.BS_NET_ASSETS.current)}`,
+            redline_after: `Total Equity: ${fmtNum(expEq)}`,
+            options: [
+              { id: 'A', recommended: true, label_en: `Reconcile Total Equity to HK$${fmtNum(expEq)} (check other reserves if any)`, label_zh: `將總權益調整對齊 HK$${fmtNum(expEq)}（或核查是否有其他儲備）`, impact_en: 'Restores equity balance.', impact_zh: '恢復權益平衡。' },
+              { id: 'B', recommended: false, label_en: 'Verify Other Reserves omitted from extract', label_zh: '確認另有其他儲備項目', impact_en: 'Logs partner verification.', impact_zh: '記錄合夥人確認。' },
+            ]
+          });
+        }
+      }
+
+      // A3. BR Number mistakenly placed in IRD File No. field
+      if (prof.metadata?.br_used_as_ird) {
+        metaChecked++; metaFailed++;
+        pushFinding({
+          rule_layer: 2, severity: 'HIGH', category: 'TIE_OUT',
+          doc_ref_en: `${f.filename} (IRD File No. Header)`, doc_ref_zh: `${f.filename}（稅務檔案編號欄）`,
+          title_en: `BR Number (${prof.metadata.br_used_as_ird}) Mistakenly Listed as IRD File No. in ${f.filename}`,
+          title_zh: `稅務檔案編號欄誤填商業登記證號（${prof.metadata.br_used_as_ird}）`,
+          explanation_en: `${f.filename} prints 8-digit BR number '${prof.metadata.br_used_as_ird}' in the IRD File No. field (IRD File No. uses format XX/XXXXXXXX).`,
+          explanation_zh: `${f.filename} 將 8 位商業登記證號「${prof.metadata.br_used_as_ird}」誤填入稅務局檔案編號欄（正確格式為 XX/XXXXXXXX）。`,
+          why_it_matters_en: 'IRD eTAX / BIR51 rejects filings with invalid IRD File Number format.',
+          why_it_matters_zh: '稅務局 eTAX／BIR51 會因檔案編號格式錯誤而退件。',
+          source_a_ref: { doc: 'IRD File No. Format Rule', location: 'Client Master', excerpt: `Expected Format: XX/XXXXXXXX\nClient Master IRD: ${client.ird_file_no || '(Check IRD Demand Note)'}`, highlight: client.ird_file_no || 'XX/XXXXXXXX' },
+          source_b_ref: { doc: f.filename, location: 'Tax Header', excerpt: `IRD File No.: ${prof.metadata.br_used_as_ird} [BR FORMAT]`, highlight: prof.metadata.br_used_as_ird },
+          redline_before: `IRD File No.: ${prof.metadata.br_used_as_ird}`,
+          redline_after: `IRD File No.: ${client.ird_file_no || '[Correct IRD File No.]'}`,
+          options: [
+            { id: 'A', recommended: true, label_en: `Replace BR No. with valid IRD File No. (${client.ird_file_no || 'per IRD notice'})`, label_zh: `更正為正確稅務局檔案編號（${client.ird_file_no || '按稅局評稅通知書'}）`, impact_en: 'Prevents IRD eTAX rejection.', impact_zh: '避免稅局退件。' },
+            { id: 'B', recommended: false, label_en: 'Assign Tax Senior to verify against BIR51', label_zh: '交稅務同事核對 BIR51', impact_en: 'Defers pending BIR51 verification.', impact_zh: '待核對後處理。' },
+          ]
+        });
+      }
+
+      // A4. Scanned / Compressed PDF Warning
       if (f.pdf_low_text) {
         anyScanned = true;
         pushFinding({
@@ -2174,7 +2589,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         });
       }
 
-      // 3. Embedded OLE Objects
+      // A5. Embedded OLE Objects
       if (f.ole_objects > 0) {
         anyOle = true;
         pushFinding({
@@ -2197,7 +2612,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         });
       }
 
-      // 4. Ghost Client Entity Firewall
+      // A6. Ghost Client Entity Firewall
       const ghostMatches = [...text.matchAll(/\b([A-Z][A-Z0-9&().,' -]{3,55}\s+(?:LIMITED|LTD\.?))\b/g)];
       const seenGhosts = new Set();
       for (const gm of ghostMatches) {
@@ -2236,12 +2651,12 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         if (seenGhosts.size >= 2) break;
       }
 
-      // 5. HKD 3-Decimal Separator Trap (e.g., 41.983 or 1.132,368)
+      // A7. HKD 3-Decimal Separator Trap (e.g., 41.983 or 1.132,368)
       const sepMatch = text.match(/\b(\d{1,3}\.\d{3},\d{3}|\d{1,3}\.\d{3})(?=\s|$|[^0-9.,])/);
       if (sepMatch) {
         anyDecTrap = true;
         const badNum = sepMatch[1];
-        const goodNum = badNum.includes(',') ? badNum.replace('.', ',') : badNum.replace('.', ',');
+        const goodNum = badNum.replace('.', ',');
         pushFinding({
           rule_layer: 6, severity: 'HIGH', category: 'GRAMMAR',
           doc_ref_en: `${f.filename} (HKD Number Formatting)`, doc_ref_zh: `${f.filename}（港元千分位格式檢查）`,
@@ -2262,7 +2677,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         });
       }
 
-      // 6. Cap. 32 Par Value & SME-FRS Cash Flow Statement Hygiene
+      // A8. Cap. 32 Par Value & SME-FRS Cash Flow Statement Hygiene
       const parMatch = text.match(/ordinary\s+shares?\s+of\s+(?:HK)?\$?\s*1(?:\.00)?\s+each|authorised\s+share\s+capital/i);
       if (parMatch) {
         anyCompliance = true;
@@ -2308,7 +2723,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         });
       }
 
-      // 7. Spelling & Grammar Proofing (20+ HK CPA real typos)
+      // A9. Spelling & Grammar Proofing
       const typoRules = [
         { rx: /cash\s+and\s+cash\s+equivelants/i, bad: 'Cash and cash equivelants', good: 'Cash and cash equivalents' },
         { rx: /\brecievables?\b/i, bad: 'recievables', good: 'receivables' },
@@ -2319,24 +2734,24 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         { rx: /\baccured\b/i, bad: 'accured', good: 'accrued' },
       ];
       for (const tr of typoRules) {
-        const m = text.match(tr.rx);
-        if (m) {
+        const tm = text.match(tr.rx);
+        if (tm) {
           anyTypo = true;
           pushFinding({
             rule_layer: 6, severity: 'MEDIUM', category: 'GRAMMAR',
             doc_ref_en: `${f.filename} (Layer 6 Proofing)`, doc_ref_zh: `${f.filename}（第6層專業語法校對）`,
-            title_en: `Professional Proofing Typo: '${m[0]}' → '${tr.good}'`,
-            title_zh: `專業英文錯字：「${m[0]}」應改為「${tr.good}」`,
-            explanation_en: `Detected clerical spelling/grammar typo '${m[0]}' in ${f.filename}.`,
-            explanation_zh: `於 ${f.filename} 檢出常見執業英文錯字「${m[0]}」（正確寫法：「${tr.good}」）。`,
+            title_en: `Professional Proofing Typo: '${tm[0]}' → '${tr.good}'`,
+            title_zh: `專業英文錯字：「${tm[0]}」應改為「${tr.good}」`,
+            explanation_en: `Detected clerical spelling/grammar typo '${tm[0]}' in ${f.filename}.`,
+            explanation_zh: `於 ${f.filename} 檢出常見執業英文錯字「${tm[0]}」（正確寫法：「${tr.good}」）。`,
             why_it_matters_en: 'Eliminates embarrassing clerical typos before client & bank delivery.',
             why_it_matters_zh: '在交付客戶及銀行前消除低級拼寫錯誤，維護事務所專業形象。',
             source_a_ref: { doc: 'HK CPA Proofing Dictionary', location: 'Layer 6', excerpt: `Correct: ${tr.good}`, highlight: tr.good },
-            source_b_ref: { doc: f.filename, location: 'Document Text', excerpt: `Found: ${m[0]}`, highlight: m[0] },
-            redline_before: m[0],
+            source_b_ref: { doc: f.filename, location: 'Document Text', excerpt: `Found: ${tm[0]}`, highlight: tm[0] },
+            redline_before: tm[0],
             redline_after: tr.good,
             options: [
-              { id: 'A', recommended: true, label_en: `Auto-correct '${m[0]}' to '${tr.good}'`, label_zh: `自動更正「${m[0]}」為「${tr.good}」`, impact_en: 'Polishes Red-Line & Clean Final output.', impact_zh: '自動修正紅線及潔淨定稿。' },
+              { id: 'A', recommended: true, label_en: `Auto-correct '${tm[0]}' to '${tr.good}'`, label_zh: `自動更正「${tm[0]}」為「${tr.good}」`, impact_en: 'Polishes Red-Line & Clean Final output.', impact_zh: '自動修正紅線及潔淨定稿。' },
               { id: 'B', recommended: false, label_en: 'Ignore', label_zh: '略過', impact_en: 'Marks reviewed.', impact_zh: '標記已覆核。' },
             ]
           });
@@ -2344,17 +2759,333 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       }
     }
 
-    // Build fresh Deterministic Assurance Matrix for uploaded files
-    const hasPyVault = !!getPriorYearVault(eng);
-    const hasCoSec = (eng.files || []).some(f => f.category_en.includes('Co-Sec'));
+    // -----------------------------------------------------------------------
+    // PASS B: MULTI-DOCUMENT CROSS-FILE NUMBER ALIGNMENT (Layer 2) & TIE-OUT MATRIX
+    // -----------------------------------------------------------------------
+    const cyDocs = uploaded.filter(f => (f.doc_profile?.bucket || 'OTHER') !== 'PY');
+    const pyDocs = uploaded.filter(f => (f.doc_profile?.bucket || 'OTHER') === 'PY');
+
+    // Auto-populate Canonical Tie-Out Matrix (Screen 3) from real extracted files!
+    const matrixBalances = [];
+    for (const def of CANONICAL_DEFS) {
+      let apmVal = null, fsCurr = null, fsComp = null, taxVal = null;
+      const occurrences = [];
+      for (const f of cyDocs) {
+        const hit = f.doc_profile?.metrics?.[def.code];
+        if (!hit) continue;
+        const bkt = f.doc_profile.bucket;
+        occurrences.push({ file: f, bucket: bkt, hit });
+        if (bkt === 'APM' && apmVal === null) apmVal = hit.current;
+        else if (bkt === 'FS' && fsCurr === null) { fsCurr = hit.current; if (hit.comparative !== null) fsComp = hit.comparative; }
+        else if (bkt === 'TAX' && taxVal === null) taxVal = hit.current;
+        else if (bkt === 'COSEC' && def.code === 'EQ_SHARE_CAP' && apmVal === null) apmVal = hit.current;
+        else if (fsCurr === null) { fsCurr = hit.current; if (hit.comparative !== null) fsComp = hit.comparative; }
+      }
+      if (apmVal !== null || fsCurr !== null || taxVal !== null) {
+        matrixBalances.push({
+          id: 'bal-' + def.code.toLowerCase(),
+          statement_type: def.stmt,
+          canonical_code: def.code,
+          label_en: def.label_en,
+          label_zh: def.label_zh,
+          apm_amount: apmVal,
+          fs_current_amount: fsCurr,
+          fs_comparative_amount: fsComp,
+          tax_comp_amount: taxVal
+        });
+      }
+
+      // Cross-compare every pair of uploaded documents that reported this canonical line item!
+      if (occurrences.length >= 2) {
+        const base = occurrences[0];
+        for (let j = 1; j < occurrences.length; j++) {
+          const other = occurrences[j];
+          xdocPairsChecked++;
+          const vA = def.absCompare ? Math.abs(base.hit.current) : base.hit.current;
+          const vB = def.absCompare ? Math.abs(other.hit.current) : other.hit.current;
+          const diff = Math.abs(vA - vB);
+          if (diff > 0.01) {
+            xdocVariances++;
+            const isRounding = diff <= 1.0;
+            const sev = isRounding ? 'LOW' : (diff >= 1000 || (vA * vB < 0) ? 'CRITICAL' : 'HIGH');
+            pushFinding({
+              rule_layer: 2,
+              severity: sev,
+              category: 'TIE_OUT',
+              doc_ref_en: `${base.file.filename} vs. ${other.file.filename}`,
+              doc_ref_zh: `${base.file.filename} 對 ${other.file.filename}`,
+              title_en: isRounding
+                ? `Cross-Document Rounding Difference (${def.label_en}): HK$${fmtNum(diff)}`
+                : `Cross-Document Number Mismatch (${def.label_en}): ${fmtNum(vA)} vs. ${fmtNum(vB)} (Variance HK$${fmtNum(diff)})`,
+              title_zh: isRounding
+                ? `跨文件四捨五入尾差（${def.label_zh}）：相差 HK$${fmtNum(diff)}`
+                : `跨文件金額不符（${def.label_zh}）：${fmtNum(vA)} 對 ${fmtNum(vB)}（相差 HK$${fmtNum(diff)}）`,
+              explanation_en: `${def.label_en} does not tie across uploaded engagement files: ${base.file.filename} (${base.hit.location}) reports HK$${fmtNum(base.hit.current)}, whereas ${other.file.filename} (${other.hit.location}) reports HK$${fmtNum(other.hit.current)} — an unexplained variance of HK$${fmtNum(diff)}.`,
+              explanation_zh: `上載的不同文件在「${def.label_zh}」金額未能對數：${base.file.filename}（${base.hit.location}）列示 HK$${fmtNum(base.hit.current)}，但 ${other.file.filename}（${other.hit.location}）列示 HK$${fmtNum(other.hit.current)}，相差 HK$${fmtNum(diff)}。`,
+              why_it_matters_en: 'APM workpapers, Audited Financial Statements, Profits Tax Computation, and Co-Sec filings must agree 100% before Partner sign-off.',
+              why_it_matters_zh: '審計工作底稿、已審計財務報表、利得稅計算表及公司秘書文件必須 100% 勾稽一致，否則會引發稅局查詢或執業審核問題。',
+              source_a_ref: { doc: `${base.file.filename} (${base.bucket})`, location: base.hit.location, excerpt: base.hit.rawLine, highlight: fmtNum(base.hit.current) },
+              source_b_ref: { doc: `${other.file.filename} (${other.bucket})`, location: other.hit.location, excerpt: other.hit.rawLine, highlight: fmtNum(other.hit.current) },
+              redline_before: `${other.file.filename} ${def.label_en}: HK$${fmtNum(other.hit.current)}`,
+              redline_after: `Synchronize ${def.label_en} across all files to HK$${fmtNum(base.hit.current)}`,
+              options: [
+                { id: 'A', recommended: true, label_en: `Align ${other.file.filename} to ${base.file.filename} figure: HK$${fmtNum(base.hit.current)}`, label_zh: `以 ${base.file.filename} 為準，將 ${other.file.filename} 同步修正為 HK$${fmtNum(base.hit.current)}`, impact_en: `Eliminates HK$${fmtNum(diff)} cross-document variance.`, impact_zh: `消除 HK$${fmtNum(diff)} 跨文件對數差異。` },
+                { id: 'B', recommended: false, label_en: `Align ${base.file.filename} to ${other.file.filename} figure: HK$${fmtNum(other.hit.current)}`, label_zh: `改以 ${other.file.filename} 為準，將 ${base.file.filename} 修正為 HK$${fmtNum(other.hit.current)}`, impact_en: 'Updates primary schedule to match alternate document.', impact_zh: '改按另一份文件金額同步。' },
+                { id: 'C', recommended: false, label_en: 'Custom Override / Assign Audit Senior to Reconcile', label_zh: '自訂金額／指派審計主任核實差異原因', impact_en: 'Logs partner instruction in AFRD Audit Trail.', impact_zh: '記錄合夥人覆核指示。' },
+              ]
+            });
+          }
+        }
+      }
+    }
+    if (matrixBalances.length > 0) {
+      eng.balances = matrixBalances;
+    }
+
+    // -----------------------------------------------------------------------
+    // PASS C: MULTI-DOCUMENT METADATA, DATES, DORMANT & GOING CONCERN CONSISTENCY
+    // -----------------------------------------------------------------------
+    if (cyDocs.length >= 2) {
+      // C1. Cross-Document BR / IRD / CR Consistency
+      const brOwners = [], irdOwners = [], dateOwners = [];
+      for (const f of cyDocs) {
+        const md = f.doc_profile?.metadata || {};
+        for (const br of (md.br_numbers || [])) brOwners.push({ file: f.filename, val: br });
+        for (const ird of (md.ird_file_nos || [])) irdOwners.push({ file: f.filename, val: ird });
+        for (const d of (md.report_dates || [])) dateOwners.push({ file: f.filename, iso: d.iso, raw: d.raw, line: d.line });
+      }
+      const uniqueBrs = [...new Set(brOwners.map(x => x.val))];
+      if (uniqueBrs.length > 1) {
+        metaChecked++; metaFailed++;
+        const a = brOwners.find(x => x.val === uniqueBrs[0]);
+        const b = brOwners.find(x => x.val === uniqueBrs[1]);
+        pushFinding({
+          rule_layer: 2, severity: 'HIGH', category: 'TIE_OUT',
+          doc_ref_en: `${a.file} vs. ${b.file} (BR No.)`, doc_ref_zh: `${a.file} 對 ${b.file}（商業登記證號）`,
+          title_en: `Cross-Document BR Number Conflict: '${a.val}' vs. '${b.val}'`,
+          title_zh: `跨文件商業登記證號不一致：「${a.val}」對「${b.val}」`,
+          explanation_en: `${a.file} states BR No. '${a.val}' while ${b.file} states '${b.val}'.`,
+          explanation_zh: `${a.file} 印有商業登記證號「${a.val}」，但 ${b.file} 卻寫「${b.val}」。`,
+          why_it_matters_en: 'Conflicting BR numbers indicate copy-paste contamination or wrong client entity.',
+          why_it_matters_zh: '商業登記證號跨文件不符，極可能屬串戶或打字錯誤，會導致稅局／公司註冊處退件。',
+          source_a_ref: { doc: a.file, location: 'BR No.', excerpt: `BR Number: ${a.val}`, highlight: a.val },
+          source_b_ref: { doc: b.file, location: 'BR No.', excerpt: `BR Number: ${b.val}`, highlight: b.val },
+          redline_before: `BR No.: ${b.val}`,
+          redline_after: `BR No.: ${a.val}`,
+          options: [
+            { id: 'A', recommended: true, label_en: `Standardize BR No. across all files to '${a.val}'`, label_zh: `全套文件統一商業登記證號為「${a.val}」`, impact_en: 'Aligns statutory IDs.', impact_zh: '統一法定註冊編號。' },
+            { id: 'B', recommended: false, label_en: `Use '${b.val}' instead (Verify vs. BR Certificate)`, label_zh: `改用「${b.val}」（須核對商業登記證正本）`, impact_en: 'Uses alternate BR number.', impact_zh: '改用另一編號。' },
+          ]
+        });
+      } else if (brOwners.length >= 2) { metaChecked++; }
+
+      const uniqueIrds = [...new Set(irdOwners.map(x => x.val))];
+      if (uniqueIrds.length > 1) {
+        metaChecked++; metaFailed++;
+        const a = irdOwners.find(x => x.val === uniqueIrds[0]);
+        const b = irdOwners.find(x => x.val === uniqueIrds[1]);
+        pushFinding({
+          rule_layer: 2, severity: 'HIGH', category: 'TIE_OUT',
+          doc_ref_en: `${a.file} vs. ${b.file} (IRD File No.)`, doc_ref_zh: `${a.file} 對 ${b.file}（稅務檔案編號）`,
+          title_en: `Cross-Document IRD File No. Conflict: '${a.val}' vs. '${b.val}'`,
+          title_zh: `跨文件稅務檔案編號不一致：「${a.val}」對「${b.val}」`,
+          explanation_en: `${a.file} lists IRD File No. '${a.val}' while ${b.file} lists '${b.val}'.`,
+          explanation_zh: `${a.file} 列示稅務檔案編號「${a.val}」，但 ${b.file} 列示「${b.val}」。`,
+          why_it_matters_en: 'Mismatched IRD File Numbers cause eTAX / BIR51 filing failure.',
+          why_it_matters_zh: '稅務檔案編號不符將導致利得稅申報退件。',
+          source_a_ref: { doc: a.file, location: 'IRD File No.', excerpt: `IRD File No.: ${a.val}`, highlight: a.val },
+          source_b_ref: { doc: b.file, location: 'IRD File No.', excerpt: `IRD File No.: ${b.val}`, highlight: b.val },
+          redline_before: `IRD File No.: ${b.val}`,
+          redline_after: `IRD File No.: ${a.val}`,
+          options: [
+            { id: 'A', recommended: true, label_en: `Standardize IRD File No. to '${a.val}'`, label_zh: `統一稅務檔案編號為「${a.val}」`, impact_en: 'Aligns tax reference.', impact_zh: '統一稅務編號。' },
+            { id: 'B', recommended: false, label_en: `Use '${b.val}' instead`, label_zh: `改用「${b.val}」`, impact_en: 'Uses alternate IRD File No.', impact_zh: '改用另一編號。' },
+          ]
+        });
+      } else if (irdOwners.length >= 2) { metaChecked++; }
+
+      // C2. Cross-Document Report / Sign-Off Date Mismatch
+      const uniqueDates = [...new Set(dateOwners.map(x => x.iso))];
+      if (uniqueDates.length > 1) {
+        metaChecked++; metaFailed++;
+        const a = dateOwners.find(x => x.iso === uniqueDates[0]);
+        const b = dateOwners.find(x => x.iso === uniqueDates[1]);
+        pushFinding({
+          rule_layer: 2, severity: 'HIGH', category: 'TIE_OUT',
+          doc_ref_en: `${a.file} vs. ${b.file} (Report / Sign-Off Date)`, doc_ref_zh: `${a.file} 對 ${b.file}（報告及簽署日期）`,
+          title_en: `Cross-Document Report Date Mismatch: '${a.iso}' vs. '${b.iso}'`,
+          title_zh: `跨文件報告／簽署日期不一致：「${a.iso}」對「${b.iso}」`,
+          explanation_en: `${a.file} records approval/report date '${a.raw}' (${a.iso}), whereas ${b.file} states '${b.raw}' (${b.iso}).`,
+          explanation_zh: `${a.file} 記錄報告／簽署日期為「${a.raw}」（${a.iso}），但 ${b.file} 卻為「${b.raw}」（${b.iso}）。`,
+          why_it_matters_en: 'Under HKSA 700, Directors\' Report, Balance Sheet approval, Management Rep Letter, and Auditor\'s Report dates must synchronize.',
+          why_it_matters_zh: '根據 HKSA 700，董事報告、資產負債表批准日、管理層聲明書及核數師報告日期必須嚴格同步。',
+          source_a_ref: { doc: a.file, location: 'Approval / Report Date', excerpt: a.line, highlight: a.raw },
+          source_b_ref: { doc: b.file, location: 'Approval / Report Date', excerpt: b.line, highlight: b.raw },
+          redline_before: `${b.file} Date: ${b.raw}`,
+          redline_after: `Synchronize all report/approval dates to ${a.raw}`,
+          options: [
+            { id: 'A', recommended: true, label_en: `Synchronize all dates to ${a.iso}`, label_zh: `全套文件日期統一同步為 ${a.iso}`, impact_en: 'Achieves HKSA 700 date synchronization.', impact_zh: '達成 HKSA 700 簽署日期一致。' },
+            { id: 'B', recommended: false, label_en: `Synchronize all dates to ${b.iso}`, label_zh: `改為統一同步為 ${b.iso}`, impact_en: 'Uses alternate date.', impact_zh: '改用另一日期。' },
+          ]
+        });
+      } else if (dateOwners.length >= 2) { metaChecked++; }
+
+      // C3. Cross-Document Dormant Claim vs. Active Revenue > 0
+      const dormantFile = cyDocs.find(f => f.doc_profile?.metadata?.claims_dormant);
+      const revFile = cyDocs.find(f => f !== dormantFile && (f.doc_profile?.metrics?.PL_REVENUE?.current || 0) > 0)
+        || cyDocs.find(f => (f.doc_profile?.metrics?.PL_REVENUE?.current || 0) > 0);
+      if (dormantFile && revFile) {
+        metaChecked++; metaFailed++;
+        const revAmt = revFile.doc_profile.metrics.PL_REVENUE.current;
+        const isSameFile = dormantFile === revFile;
+        pushFinding({
+          rule_layer: 4, severity: 'HIGH', category: 'NARRATIVE_MISMATCH',
+          doc_ref_en: isSameFile ? `${dormantFile.filename} (Internal Contradiction)` : `${dormantFile.filename} vs. ${revFile.filename}`,
+          doc_ref_zh: isSameFile ? `${dormantFile.filename}（內部敘述矛盾）` : `${dormantFile.filename} 對 ${revFile.filename}`,
+          title_en: isSameFile
+            ? `Internal Contradiction: '${dormantFile.filename}' Claims Dormant Despite Revenue HK$${fmtNum(revAmt)}`
+            : `Cross-Document Contradiction: '${dormantFile.filename}' Claims Dormant vs. Revenue HK$${fmtNum(revAmt)} in '${revFile.filename}'`,
+          title_zh: isSameFile
+            ? `業務性質內部矛盾：${dormantFile.filename} 稱公司「不活動」，但同時錄得營業額 HK$${fmtNum(revAmt)}`
+            : `跨文件業務性質矛盾：${dormantFile.filename} 稱公司「不活動」，但 ${revFile.filename} 錄得營業額 HK$${fmtNum(revAmt)}`,
+          explanation_en: `${dormantFile.filename} describes the company as dormant, directly contradicting audited revenue of HK$${fmtNum(revAmt)} in ${revFile.filename}.`,
+          explanation_zh: `${dormantFile.filename} 仍殘留「不活動 (dormant)」描述，與 ${revFile.filename} 實際錄得 HK$${fmtNum(revAmt)} 營業額嚴重矛盾。`,
+          why_it_matters_en: 'Violates HKSA 720 consistency and invites IRD source-of-profits queries.',
+          why_it_matters_zh: '違反 HKSA 720 一致性準則並容易招致稅務局查詢。',
+          source_a_ref: { doc: revFile.filename, location: revFile.doc_profile.metrics.PL_REVENUE.location, excerpt: revFile.doc_profile.metrics.PL_REVENUE.rawLine, highlight: fmtNum(revAmt) },
+          source_b_ref: { doc: dormantFile.filename, location: 'Principal Activity / Planning Memo', excerpt: 'Status described as: dormant / 不活動', highlight: 'dormant' },
+          redline_before: 'Principal activity: dormant',
+          redline_after: `Update principal activity to reflect active revenue (HK$${fmtNum(revAmt)})`,
+          options: [
+            { id: 'A', recommended: true, label_en: `Remove 'dormant' in ${dormantFile.filename} and align principal activity with active trading`, label_zh: `刪除 ${dormantFile.filename} 中的「不活動」字眼並對齊實際業務描述`, impact_en: 'Resolves HKSA 720 contradiction.', impact_zh: '消除跨文件敘述矛盾。' },
+            { id: 'B', recommended: false, label_en: 'Verify if revenue belongs to another entity', label_zh: '核查營業額是否誤植自其他公司', impact_en: 'Flags entity check.', impact_zh: '交團隊核實實體歸屬。' },
+          ]
+        });
+      }
+    }
+
+    // C4. Cross-Document HKSA 570 Going Concern Trigger (Net Liabilities < 0 without Support Note)
+    const negNetDoc = cyDocs.find(f => (f.doc_profile?.metrics?.BS_NET_ASSETS?.current || 0) < 0);
+    const anySupport = cyDocs.some(f => f.doc_profile?.metadata?.has_going_concern_support);
+    if (negNetDoc && !anySupport) {
+      anyCompliance = true;
+      const nlVal = negNetDoc.doc_profile.metrics.BS_NET_ASSETS.current;
+      pushFinding({
+        rule_layer: 5, severity: 'CRITICAL', category: 'COMPLIANCE',
+        doc_ref_en: `${negNetDoc.filename} & Draft FS Notes (HKSA 570)`, doc_ref_zh: `${negNetDoc.filename} 及草擬報表附註（HKSA 570）`,
+        title_en: `HKSA 570 Going Concern Gap: Net Liabilities HK$${fmtNum(nlVal)} Without Director Support Disclosure`,
+        title_zh: `HKSA 570 持續經營披露缺失：錄得淨負債 HK$${fmtNum(nlVal)} 但未見董事財務支持披露`,
+        explanation_en: `${negNetDoc.filename} reports Net Liabilities of HK$${fmtNum(nlVal)}, yet no uploaded Draft FS file contains continuing financial support disclosure.`,
+        explanation_zh: `${negNetDoc.filename} 顯示淨負債 HK$${fmtNum(nlVal)}，但全套上載文件中均未檢出股東／董事持續財務支持承諾披露。`,
+        why_it_matters_en: 'Mandatory HKSA 570 (Revised) & AFRD Practice Review critical inspection item.',
+        why_it_matters_zh: '屬 HKSA 570 強制要求及會財局執業審核重點檢查項目。',
+        source_a_ref: { doc: 'HKSA 570 Going Concern Trigger', location: 'Net Equity < 0', excerpt: `Net Liabilities: HK$${fmtNum(nlVal)} < 0\nRequired: Director Letter of Financial Support + Note disclosure.`, highlight: `HK$${fmtNum(nlVal)}` },
+        source_b_ref: { doc: negNetDoc.filename, location: negNetDoc.doc_profile.metrics.BS_NET_ASSETS.location, excerpt: negNetDoc.doc_profile.metrics.BS_NET_ASSETS.rawLine, highlight: fmtNum(nlVal) },
+        redline_before: 'Going concern basis (no Director Support disclosure)',
+        redline_after: `Notwithstanding net liabilities of HK$${fmtNum(Math.abs(nlVal))}, directors/shareholders have confirmed continuing financial support in writing.`,
+        options: [
+          { id: 'A', recommended: true, label_en: 'Insert standard HKSA 570 Going Concern & Director Support disclosure', label_zh: '補全標準 HKSA 570 持續經營及董事持續財務支持披露', impact_en: 'Satisfies HKSA 570 & AFRD.', impact_zh: '符合 HKSA 570 及會財局要求。' },
+          { id: 'B', recommended: false, label_en: 'Add Material Uncertainty paragraph to Auditor\'s Report', label_zh: '於核數師報告加入持續經營重大不確定性段落', impact_en: 'Inserts MURGC emphasis paragraph.', impact_zh: '加入 MURGC 段落。' },
+        ]
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // PASS D: LAYER 3 MULTI-YEAR ROLL-FORWARD CHECK (vs. Locked PY Vault or Uploaded PY File)
+    // -----------------------------------------------------------------------
+    const pyVault = getPriorYearVault(eng);
+    const pyMap = {};
+    if (pyVault) {
+      for (const b of (pyVault.balances || [])) {
+        if (b.fs_current_amount != null) pyMap[b.canonical_code] = { val: b.fs_current_amount, src: `Locked ${pyVault.fy_label_en}` };
+      }
+    }
+    for (const pf of pyDocs) {
+      for (const [code, hit] of Object.entries(pf.doc_profile?.metrics || {})) {
+        if (!pyMap[code]) pyMap[code] = { val: hit.current, src: pf.filename };
+      }
+    }
+    if (Object.keys(pyMap).length > 0) {
+      for (const b of matrixBalances) {
+        if (b.fs_comparative_amount != null && pyMap[b.canonical_code]) {
+          rollChecked++;
+          const expectedPy = pyMap[b.canonical_code].val;
+          const diff = Math.abs(b.fs_comparative_amount - expectedPy);
+          if (diff > 1.0) {
+            rollFailed++;
+            pushFinding({
+              rule_layer: 3, severity: 'CRITICAL', category: 'ROLL_FORWARD',
+              doc_ref_en: `CY Comparative vs. ${pyMap[b.canonical_code].src}`, doc_ref_zh: `本年度比較欄 對 ${pyMap[b.canonical_code].src}`,
+              title_en: `Layer 3 Roll-Forward Mismatch (${b.label_en}): CY Comp ${fmtNum(b.fs_comparative_amount)} vs. PY Signed ${fmtNum(expectedPy)}`,
+              title_zh: `第 3 層承前比較數字不符（${b.label_zh}）：本年比較欄 ${fmtNum(b.fs_comparative_amount)} 對 上年定稿 ${fmtNum(expectedPy)}`,
+              explanation_en: `Current year comparative column for ${b.label_en} prints HK$${fmtNum(b.fs_comparative_amount)}, which fails to match prior-year signed figure HK$${fmtNum(expectedPy)} (variance HK$${fmtNum(diff)}).`,
+              explanation_zh: `本年度報表比較欄「${b.label_zh}」列示 HK$${fmtNum(b.fs_comparative_amount)}，與上年度已簽署定稿 HK$${fmtNum(expectedPy)} 相差 HK$${fmtNum(diff)}。`,
+              why_it_matters_en: 'Prior-year comparative figures must agree 100% with last year\'s signed statutory accounts unless a formal restatement note is disclosed.',
+              why_it_matters_zh: '比較欄數字必須與上年度已簽署報表 100% 吻合（除非正式披露重列附註）。',
+              source_a_ref: { doc: pyMap[b.canonical_code].src, location: b.label_en, excerpt: `Signed Prior-Year Closing: HK$${fmtNum(expectedPy)}`, highlight: fmtNum(expectedPy) },
+              source_b_ref: { doc: 'Current Year Draft FS Comparative Column', location: b.label_en, excerpt: `CY Comparative Printed: HK$${fmtNum(b.fs_comparative_amount)}`, highlight: fmtNum(b.fs_comparative_amount) },
+              redline_before: `Comparative ${b.label_en}: HK$${fmtNum(b.fs_comparative_amount)}`,
+              redline_after: `Comparative ${b.label_en}: HK$${fmtNum(expectedPy)}`,
+              options: [
+                { id: 'A', recommended: true, label_en: `Roll forward exact PY signed figure HK$${fmtNum(expectedPy)}`, label_zh: `按上年度已簽署數字更正比較欄為 HK$${fmtNum(expectedPy)}`, impact_en: 'Achieves 100% Layer 3 comparative tie-out.', impact_zh: '恢復跨年度 100% 承前對數。' },
+                { id: 'B', recommended: false, label_en: 'Add Prior-Period Restatement / Reclassification Note', label_zh: '確認屬重分類並補加比較數字重列附註', impact_en: 'Documents reclassification.', impact_zh: '記錄重分類說明。' },
+              ]
+            });
+          }
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // PASS E: HONEST DETERMINISTIC ASSURANCE MATRIX
+    // -----------------------------------------------------------------------
+    const hasCoSec = uploaded.some(f => (f.doc_profile?.bucket === 'COSEC') || f.category_en.includes('Co-Sec'));
     checks.push(
+      {
+        check_en: 'Multi-Document Cross-File Number Alignment',
+        check_zh: '多文件跨檔數字勾稽對數（第 2 層）',
+        status: cyDocs.length < 2 || xdocPairsChecked === 0 ? 'UNVERIFIED' : (xdocVariances > 0 ? 'FAILED' : 'PASSED'),
+        detail_en: cyDocs.length < 2
+          ? `Only ${cyDocs.length} current-year file uploaded — upload APM + Draft FS + Tax Comp together to cross-check numbers.`
+          : xdocPairsChecked === 0
+            ? `${cyDocs.length} files uploaded, but 0 shared financial line items extracted — verify Excel Tab Mapper or native .docx/.csv format.`
+            : xdocVariances > 0
+              ? `Checked ${xdocPairsChecked} cross-file pairs across ${cyDocs.length} files: caught ${xdocVariances} variance(s)!`
+              : `100% Aligned: ${xdocPairsChecked} cross-file number pairs tied across ${cyDocs.length} documents.`,
+        detail_zh: cyDocs.length < 2
+          ? `目前只上載了 ${cyDocs.length} 份本年度文件 — 請同時上載 APM＋草擬報表＋稅表以啟動跨檔對數。`
+          : xdocPairsChecked === 0
+            ? `已上載 ${cyDocs.length} 份文件，但未抽出重疊的標準財務科目（可於第 1 步設定 Excel 分頁對應或改用原生 .docx/.csv）。`
+            : xdocVariances > 0
+              ? `已跨 ${cyDocs.length} 份文件比對 ${xdocPairsChecked} 組科目：成功抓出 ${xdocVariances} 項跨檔金額不符！`
+              : `100% 對齊：已跨 ${cyDocs.length} 份文件驗算 ${xdocPairsChecked} 組金額，全數吻合。`
+      },
+      {
+        check_en: 'Accounting Equations & P&L Casting',
+        check_zh: '資產負債表恒等式及損益表加總（第 1 層）',
+        status: eqChecked === 0 ? 'UNVERIFIED' : (eqFailed > 0 ? 'FAILED' : 'PASSED'),
+        detail_en: eqChecked === 0 ? 'No complete BS/P&L total lines extracted yet.' : (eqFailed > 0 ? `${eqFailed}/${eqChecked} equation check(s) failed.` : `All ${eqChecked} accounting equations verified 100%.`),
+        detail_zh: eqChecked === 0 ? '尚未抽出完整資產負債表／損益表小計欄。' : (eqFailed > 0 ? `${eqChecked} 項恒等式驗算中有 ${eqFailed} 項不平。` : `全部 ${eqChecked} 項會計恒等式及加總 100% 正確。`)
+      },
+      {
+        check_en: 'Cross-Document Metadata (BR / IRD / Dates / Activity)',
+        check_zh: '跨文件元數據一致性（BR／稅號／日期／業務）',
+        status: cyDocs.length < 2 && metaChecked === 0 ? 'UNVERIFIED' : (metaFailed > 0 ? 'FAILED' : 'PASSED'),
+        detail_en: cyDocs.length < 2 && metaChecked === 0 ? 'Upload 2+ documents to cross-check BR, IRD File No., and signing dates.' : (metaFailed > 0 ? `${metaFailed} cross-document metadata conflict(s) detected.` : 'All BR, IRD File No., approval dates & activity claims aligned.'),
+        detail_zh: cyDocs.length < 2 && metaChecked === 0 ? '請上載 2 份或以上文件以比對 BR、稅號及簽署日期。' : (metaFailed > 0 ? `檢出 ${metaFailed} 項跨文件編號／日期／業務矛盾。` : 'BR、稅務檔案編號、簽署日期及業務敘述全數一致。')
+      },
       { check_en: 'Excel Full-Workbook Formula Audit', check_zh: 'Excel 全簿公式錯誤掃描', status: anyExcelErr ? 'FAILED' : 'PASSED', detail_en: anyExcelErr ? 'Broken formula error(s) flagged in checklist.' : '0 broken Excel formula codes (#REF!/#DIV/0!/#VALUE!).', detail_zh: anyExcelErr ? '已於差異清單標記損毀公式。' : '未檢出任何損毀公式錯誤碼。' },
       { check_en: 'Entity Name Firewall (Ghost Client)', check_zh: '實體名稱防火牆（防串戶）', status: anyGhost ? 'FAILED' : 'PASSED', detail_en: anyGhost ? 'Foreign entity name(s) detected and flagged.' : `All uploaded files clean for ${client.name_en}.`, detail_zh: anyGhost ? '檢出其他公司名稱並已標記。' : `所有上載文件均無串戶殘留。` },
       { check_en: 'HKD Number Separator & Proofing', check_zh: '港元千分位及專業拼寫校對', status: (anyDecTrap || anyTypo) ? 'FAILED' : 'PASSED', detail_en: (anyDecTrap || anyTypo) ? 'Formatting/spelling typos flagged in Layer 6.' : 'No decimal separator traps or HK CPA typos detected.', detail_zh: (anyDecTrap || anyTypo) ? '已於第 6 層標記格式及拼寫錯字。' : '未檢出小數點誤植或常見拼寫錯字。' },
-      { check_en: 'Cap. 622 & SME-FRS Statutory Hygiene', check_zh: '第622章及 SME-FRS 合規衛生', status: anyCompliance ? 'FAILED' : 'PASSED', detail_en: anyCompliance ? 'Outdated Cap. 32 / SME-FRS artifact flagged.' : 'No Cap. 32 par-value or Cash Flow artifacts detected.', detail_zh: anyCompliance ? '已標記舊條例或準則殘留。' : '未檢出過時第32章面值或準則衝突。' },
-      { check_en: 'Document Structure & Readability', check_zh: '文件結構及文字可讀性檢查', status: (anyOle || anyScanned) ? 'FAILED' : 'PASSED', detail_en: (anyOle || anyScanned) ? 'Static OLE or scanned PDF guardrail triggered.' : 'All uploaded files cleanly parsed in browser.', detail_zh: (anyOle || anyScanned) ? '觸發靜態嵌入物件或掃描版 PDF 警示。' : '所有上載文件已成功本地解析。' },
-      { check_en: 'Prior-Year Roll-Forward Vault', check_zh: '跨年度歷史庫存承前核對', status: hasPyVault ? 'PASSED' : 'UNVERIFIED', detail_en: hasPyVault ? 'Linked to Locked Prior-Year Vault.' : 'Upload Prior-Year Signed FS or lock FY to enable Layer 3.', detail_zh: hasPyVault ? '已自動連結上年度鎖定庫存。' : '尚未上載上年度已簽署報表，第 3 層待核對。' },
-      { check_en: 'Co-Sec (NAR1 / ND2A) Cross-Check', check_zh: '公司秘書文件 (NAR1) 核對', status: hasCoSec ? 'PASSED' : 'UNVERIFIED', detail_en: hasCoSec ? 'Co-Sec filing present in package.' : 'No NAR1/ND2A uploaded — Co-Sec tie-out pending.', detail_zh: hasCoSec ? '已上載公司秘書文件。' : '尚未上載 NAR1／ND2A 文件，公司秘書對數待補。' },
+      { check_en: 'Cap. 622, SME-FRS & HKSA 570 Compliance', check_zh: '第622章、SME-FRS 及 HKSA 570 合規', status: anyCompliance ? 'FAILED' : 'PASSED', detail_en: anyCompliance ? 'Statutory/Going Concern compliance issue flagged.' : 'No Cap. 32, Cash Flow, or Going Concern gaps detected.', detail_zh: anyCompliance ? '已標記法定合規或持續經營披露缺口。' : '未檢出過時第32章、準則或持續經營缺口。' },
+      {
+        check_en: 'Prior-Year Roll-Forward Vault (Layer 3)',
+        check_zh: '跨年度承前比較核對（第 3 層）',
+        status: rollChecked === 0 ? 'UNVERIFIED' : (rollFailed > 0 ? 'FAILED' : 'PASSED'),
+        detail_en: rollChecked === 0 ? 'Upload Prior-Year Signed FS or lock a prior year in Vault to enable Layer 3.' : (rollFailed > 0 ? `${rollFailed}/${rollChecked} comparative figure(s) failed PY tie-out.` : `All ${rollChecked} comparative figures match PY 100%.`),
+        detail_zh: rollChecked === 0 ? '尚未上載上年度已簽署報表或鎖定歷史庫存，第 3 層待補。' : (rollFailed > 0 ? `${rollChecked} 項比較欄數字中有 ${rollFailed} 項與上年定稿不符。` : `全部 ${rollChecked} 項比較欄數字與上年定稿 100% 吻合。`)
+      },
+      { check_en: 'Co-Sec (NAR1 / ND2A) Cross-Check', check_zh: '公司秘書文件 (NAR1) 核對', status: hasCoSec ? 'PASSED' : 'UNVERIFIED', detail_en: hasCoSec ? 'Co-Sec filing included in multi-doc check.' : 'No NAR1/ND2A uploaded — Co-Sec tie-out pending.', detail_zh: hasCoSec ? '已納入公司秘書文件跨檔比對。' : '尚未上載 NAR1／ND2A 文件，公司秘書對數待補。' }
     );
 
     eng.findings = [...newFindings, ...(eng.findings || [])];
@@ -2363,9 +3094,11 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     saveState();
     return {
       added: newFindings.length,
+      xdocPairsChecked,
+      xdocVariances,
       message: state.lang === 'zh'
-        ? `6 層本地核數掃描完成：新檢出 ${newFindings.length} 項差異！`
-        : `6-Layer local scan complete: ${newFindings.length} new discrepancy(ies) detected!`
+        ? `6 層跨文件核數完成：比對 ${xdocPairsChecked} 組跨檔金額，新檢出 ${newFindings.length} 項差異！`
+        : `6-Layer multi-doc scan complete: checked ${xdocPairsChecked} cross-file pairs, found ${newFindings.length} new discrepancy(ies)!`
     };
   }
 
@@ -4264,7 +4997,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           status: 'DRAFT',
           overall_materiality: 0,
           signing_partner_name: currentUser?.displayName || 'Chan Tai Man, CPA (Practising)',
-          signing_partner_pc: 'P05520',
+          signing_partner_pc: 'P08888',
           report_date: new Date().toISOString().slice(0, 10),
           locked_at: null,
           files: [],
@@ -4457,33 +5190,78 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           showToast(state.lang === 'zh' ? '已重設所有示範數據至初始狀態。' : 'Demo datasets reset to fresh state.');
         }
         else if (act === 'loadSamplePack') {
-          const sampleText = [
+          const slug = slugify(client.name_en);
+          const apmTxt = [
+            `[Sheet: A4-1 P&L]`,
+            `Principal Activity\tdormant`,
+            `Report Date\t2026-10-30`,
+            `BR No.\t70088123-000`,
+            `Revenue\t12,500,000.00\t10,200,000.00`,
+            `Cost of sales\t(8,000,000.00)\t(6,500,000.00)`,
+            `Gross profit\t4,500,000.00\t3,700,000.00`,
+            `Profit before taxation\t2,000,000.00\t1,400,000.00`,
+            `Income tax expense\t(157,692.00)\t(110,000.00)`,
+            `Profit for the year\t1,842,308.00\t1,290,000.00`,
+            `[Sheet: A4 Balance Sheet]`,
+            `Total assets\t18,500,000.00\t15,000,000.00`,
+            `Total liabilities\t(14,900,000.00)\t(13,242,308.00)`,
+            `Net assets\t3,600,000.00\t1,757,692.00`,
+            `Share capital\t10,000.00\t10,000.00`,
+            `Retained profits\t3,590,000.00\t1,747,692.00`
+          ].join('\n');
+          const fsTxt = [
             'ACME LEGACY HOLDINGS LIMITED',
             client.name_en,
             'REPORTS AND FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 MARCH 2026',
+            'Report Date: 10 December 2026',
+            'BR No.: 70088123-000',
+            'Revenue\t12,850,000.00\t10,200,000.00',
+            'Cost of sales\t(8,000,000.00)\t(6,500,000.00)',
+            'Gross profit\t4,500,000.00\t3,700,000.00',
+            'Profit before taxation\t2,000,000.00\t1,400,000.00',
+            'Taxation\t(157,692.00)\t(110,000.00)',
+            'Profit for the year\t1,842,308.00\t1,290,000.00',
+            'Total assets\t18,500,000.00\t15,000,000.00',
+            'Total liabilities\t(14,900,000.00)\t(13,242,308.00)',
+            'Net assets\t3,600,000.00\t1,757,692.00',
             'Note 2(d): Cash and cash equivelants comprise cash at bank for the purpose of the cash flow statement.',
-            'Note 8 Share Capital: 1 ordinary shares of $1.00 each.',
-            'Profits Tax Computation: Net Tax Payable HK$41.983 | Trade recievables HK$1.132,368.',
-            'Debit Note Footer: Please made cheque payable to our firm.'
+            'Note 8 Share Capital: 1 ordinary shares of $1.00 each.'
           ].join('\n');
-          eng.files.push({
-            id: 'f-sample-' + Date.now(),
-            category_en: 'Draft Statutory Financial Statements',
-            category_zh: '草擬法定財務報表',
-            filename: `${slugify(client.name_en)}_Draft_FS_With_Clerical_Errors.txt`,
-            file_size: sampleText.length,
-            confidence: 0.98,
-            status: 'PARSED',
-            extracted_summary: { chars: sampleText.length },
-            raw_text: sampleText,
-            sheets: [],
-            sheet_mapping: {},
-            excel_errors: [],
-            ole_objects: 0
+          const taxTxt = [
+            `PROFITS TAX COMPUTATION 2025/26 — ${client.name_en}`,
+            'IRD File No.: 70088999-000',
+            'Profit before taxation\t2,000,000.00',
+            'Profits tax provision\t142,000.00',
+            'Net Tax Payable: HK$41.983'
+          ].join('\n');
+          const samples = [
+            { fn: `APM_${slug}_Working_Binder.csv`, catEn: 'Audit Package (APM)', catZh: '審計工作底稿 (APM)', txt: apmTxt },
+            { fn: `${slug}_Draft_Audited_FS_2026.txt`, catEn: 'Draft Statutory Financial Statements', catZh: '草擬法定財務報表', txt: fsTxt },
+            { fn: `${slug}_Profits_Tax_Comp_2026.txt`, catEn: 'Tax Compliance & eTAX', catZh: '利得稅計算表及 eTAX', txt: taxTxt }
+          ];
+          const baseTs = Date.now();
+          samples.forEach((s, idx) => {
+            const prof = extractCanonicalDocProfile(s.txt, s.fn, s.catEn, {});
+            eng.files.push({
+              id: `f-sample-${baseTs}-${idx}`,
+              category_en: s.catEn,
+              category_zh: s.catZh,
+              filename: s.fn,
+              file_size: s.txt.length,
+              confidence: 0.98,
+              status: 'PARSED',
+              extracted_summary: { chars: s.txt.length, metrics_extracted: prof.metric_count },
+              raw_text: s.txt,
+              doc_profile: prof,
+              sheets: [],
+              sheet_mapping: {},
+              excel_errors: [],
+              ole_objects: 0
+            });
           });
           saveState();
           render();
-          showToast(state.lang === 'zh' ? '已載入測試樣本檔！請按「執行 6 層合夥人全面交叉核對」。' : 'Sample error file loaded! Click "Run Full 6-Layer Partner X-Check" below.');
+          showToast(state.lang === 'zh' ? '已載入 3 份跨檔測試文件（APM＋草擬報表＋稅表）！請按「執行 6 層合夥人全面交叉核對」。' : 'Loaded 3 linked sample files (APM + Draft FS + Tax Comp)! Click "Run Full 6-Layer Partner X-Check".');
         }
         else if (act === 'applySheetMap') {
           const wrap = document.querySelector(`.tab-mapper[data-file-id="${id}"]`);
@@ -4664,7 +5442,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       status: 'XCHECK_REVIEW',
       overall_materiality: 0,
       signing_partner_name: currentUser?.displayName || 'Chan Tai Man, CPA (Practising)',
-      signing_partner_pc: 'P05520',
+      signing_partner_pc: 'P08888',
       report_date: new Date().toISOString().slice(0, 10),
       locked_at: null,
       files: parsedList,
