@@ -706,10 +706,85 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Partner Print / PDF & Team Distribution Controls */
+.result-print-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(135deg, #f0f9ff 0%, #f0fdfa 100%);
+  border: 1.5px solid #99f6e4; border-radius: 12px; padding: 12px 16px;
+}
+.result-print-bar .rpb-left { display: flex; align-items: center; gap: 10px; min-width: 240px; flex: 1; }
+.result-print-bar .rpb-ico { width: 36px; height: 36px; border-radius: 9px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.result-print-bar .rpb-title { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+.result-print-bar .rpb-sub { font-size: 11.8px; color: var(--text-2); margin-top: 2px; }
+.result-print-bar .rpb-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.role-chip-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.role-chip-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+.role-chip {
+  border: 1px solid var(--border); background: #fff; color: var(--text-2); border-radius: 999px;
+  padding: 2px 9px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all .15s;
+}
+.role-chip:hover { border-color: var(--teal); color: var(--teal); background: #f0fdfa; }
+.role-chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.print-preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.print-preset-card {
+  border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 12px; cursor: pointer;
+  background: #fff; transition: all .15s; text-align: left;
+}
+.print-preset-card:hover { border-color: var(--teal); background: #f8fafc; }
+.print-preset-card.active { border-color: var(--teal); background: #f0fdfa; box-shadow: 0 0 0 2px rgba(15,118,110,.15); }
+.print-preset-card .ppc-title { font-size: 12.8px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+.print-preset-card .ppc-desc { font-size: 11.3px; color: var(--text-2); line-height: 1.45; }
+.print-preview-box {
+  max-height: 300px; overflow: auto; border: 1px solid #cbd5e1; border-radius: 10px;
+  background: #fff; padding: 14px; font-size: 11.5px; color: #0f172a;
+}
+@media (max-width: 780px) { .print-preset-grid { grid-template-columns: 1fr; } }
+
+/* Publication-Grade A4 Print / Save-as-PDF Styles */
+#print-report-root { display: none; }
+.pr-wrap { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang HK", sans-serif; color: #0f172a; font-size: 11.5px; line-height: 1.48; }
+.pr-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; border-bottom: 3px solid #0f2537; padding-bottom: 10px; margin-bottom: 12px; }
+.pr-hdr h1 { margin: 0; font-size: 18px; color: #0f2537; letter-spacing: -.01em; }
+.pr-hdr .pr-sub { font-size: 11.5px; color: #475569; margin-top: 2px; }
+.pr-badge-box { text-align: right; font-family: var(--font-mono); font-size: 10.5px; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 6px 10px; }
+.pr-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px 11px; margin-bottom: 12px; }
+.pr-meta div strong { display: block; font-size: 10px; text-transform: uppercase; color: #64748b; margin-bottom: 2px; }
+.pr-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 12px; }
+.pr-kpi { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 8px; text-align: center; background: #fff; }
+.pr-kpi .v { font-size: 15px; font-weight: 800; color: #0f2537; }
+.pr-kpi .l { font-size: 9.8px; color: #64748b; margin-top: 2px; }
+.pr-sec-title { font-size: 12.8px; font-weight: 800; color: #0f2537; border-left: 4px solid #0f766e; padding-left: 8px; margin: 14px 0 7px; }
+.pr-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10.8px; }
+.pr-table th, .pr-table td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; vertical-align: top; }
+.pr-table th { background: #0f2537; color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: .02em; }
+.pr-table tr.warn-row td { background: #fff1f2; }
+.pr-table td.num, .pr-table th.num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+.pr-pill { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 700; }
+.pr-pill.crit { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; }
+.pr-pill.high { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+.pr-pill.med { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+.pr-pill.ok { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+.pr-pill.open { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.pr-del { background: #ffe4e6; color: #9f1239; text-decoration: line-through; padding: 0 3px; border-radius: 2px; }
+.pr-ins { background: #dcfce7; color: #166534; text-decoration: none; font-weight: 700; padding: 0 3px; border-radius: 2px; }
+.pr-sig { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; page-break-inside: avoid; break-inside: avoid; }
+.pr-sig-box { border-top: 1.5px solid #0f2537; padding-top: 7px; font-size: 10.8px; }
+.pr-footer { margin-top: 12px; padding-top: 7px; border-top: 1px dashed #cbd5e1; font-size: 9.8px; color: #64748b; display: flex; justify-content: space-between; }
+
+@media print {
+  @page { size: A4 portrait; margin: 11mm 11mm 12mm 11mm; }
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  #app { display: none !important; }
+  #print-report-root { display: block !important; width: 100% !important; }
+  .pr-table thead { display: table-header-group; }
+  .pr-table tr, .pr-meta, .pr-kpis, .pr-sig { break-inside: avoid; page-break-inside: avoid; }
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="print-report-root" aria-hidden="true"></div>
 
 <script>
 (() => {
@@ -723,9 +798,20 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       pilotText: 'AI_Audit Pro Founding Partner Entry Gift — 60-Second Pre-Sign Safety Net (100% Local · PDPO Cap. 486). Deterministic math & statutory rules catch hard errors; firm-specific conventions (~80–90% out of the box) improve every time you teach it & share anonymized feedback.',
       pilotGuideBtn: '3-Min Guide',
       pilotFeedbackBtn: 'Export Anonymized Training Pack',
-      expressTitle: '30-Second Zero-Form Instant Check — Drop Any .docx / .xlsx / .csv Here',
-      expressSub: 'No 16-field setup needed. Entity name & FYE auto-inferred locally in your browser (zero cloud upload) → instant 6-Layer scan.',
-      expressBtn: 'Browse File (Zero Form)',
+      expressTitle: '30-Second Zero-Form Instant Check — Drop Any .docx / .xlsx / .pdf / .csv Here',
+      expressSub: 'No 16-field setup needed. Digital PDFs, Word, Excel & CSV are parsed 100% locally in your browser (zero cloud upload) → instant 6-Layer scan.',
+      expressBtn: 'Browse Files (.docx/.xlsx/.pdf/.csv)',
+      printBarTitle: 'Print / Save as A4 PDF & Distribute to Team',
+      printBarSub: 'Print directly to office printer, save as PDF record for working papers, or distribute an Assignee Follow-Up Action Sheet.',
+      printReportBtn: 'Print / Save as PDF',
+      copyFollowupBtn: 'Copy Team Follow-Up (WhatsApp / Email)',
+      autoAssignBtn: 'Auto-Assign by Role',
+      allAssignees: 'All Assignees',
+      unassignedOnly: 'Unassigned Only',
+      printModalTitle: 'Print / Save as A4 PDF & Team Follow-Up Distribution',
+      printModalSub: 'Prints natively from your browser (choose "Save as PDF" or any office printer — 0 bytes uploaded to cloud).',
+      printNowBtn: 'Print / Save as PDF Now',
+      dlPrintableHtmlBtn: 'Download Standalone Printable Report (.html)',
       tierDet: 'Deterministic 100%',
       tierHeu: 'Heuristic · Partner Review',
       fbUp: 'Accurate',
@@ -936,9 +1022,20 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       pilotText: 'AI_Audit Pro 創始夥伴見面禮 — 合夥人簽字前 60 秒低級錯誤防線（100% 本地運行 · 符合私隱條例第486章）。算術加總、公式、串戶及過時條例由確定性規則硬核把關；事務所專屬慣例（初始約 80–90%）隨閣下點選及回傳脫敏回饋越用越準。',
       pilotGuideBtn: '3分鐘指南',
       pilotFeedbackBtn: '匯出脫敏訓練回饋包',
-      expressTitle: '30 秒零填表極速體檢 — 直接拖放任何 .docx / .xlsx / .csv 檔案到此',
-      expressSub: '毋須填寫 16 個欄位！瀏覽器本地自動推斷公司名稱及年度（零雲端上傳）→ 即時執行 6 層交叉核對。',
-      expressBtn: '選擇檔案（零填表）',
+      expressTitle: '30 秒零填表極速體檢 — 直接拖放任何 .docx / .xlsx / .pdf / .csv 檔案到此',
+      expressSub: '毋須填寫 16 個欄位！支援原生文字版 PDF、Word、Excel 及 CSV 100% 本地解析（零雲端上傳）→ 即時執行 6 層交叉核對。',
+      expressBtn: '選擇檔案（.docx/.xlsx/.pdf/.csv）',
+      printBarTitle: '列印／儲存 A4 PDF 紀錄及分派團隊跟進',
+      printBarSub: '直接列印至辦公室打印機、儲存 A4 PDF 歸檔至審計工作底稿，或按負責同事匯出跟進工作單。',
+      printReportBtn: '列印／儲存為 PDF',
+      copyFollowupBtn: '複製團隊跟進清單（WhatsApp／電郵）',
+      autoAssignBtn: '按類別自動分派團隊',
+      allAssignees: '全部負責同事',
+      unassignedOnly: '僅未分派項目',
+      printModalTitle: '列印／儲存 A4 PDF 報告及團隊跟進分派',
+      printModalSub: '使用瀏覽器原生列印（可選「儲存為 PDF」或直接打印至印表機 — 全程零雲端上傳）。',
+      printNowBtn: '立即列印／儲存為 PDF',
+      dlPrintableHtmlBtn: '下載獨立可列印報告 (.html)',
       tierDet: '確定性硬規則 100%',
       tierHeu: '規則建議 · 請合夥人覆核',
       fbUp: '抓得準',
@@ -1616,7 +1713,9 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
   let currentUser = null; // { userId, displayName, firmName, isGuest }
   let loginError = '';
-  let uiModal = null; // null | 'newEntity' | 'newSubsidiary' | 'memory' | 'guide' | 'teachMissed' | 'feedbackPreview'
+  let uiModal = null; // null | 'newEntity' | 'newSubsidiary' | 'memory' | 'guide' | 'teachMissed' | 'feedbackPreview' | 'printReport'
+  let printPrefs = { mode: 'full', assignee: 'ALL', openOnly: false, includeMatrix: true };
+  const TEAM_ROLES = ['Audit Senior', 'Tax Manager', 'Co-Sec Officer', 'Admin / Billing'];
   let uiDrafts = {}; // per-finding radio/input draft selections before Save
   let toastTimer = null;
 
@@ -1636,7 +1735,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       activeEngagementId: null,
       selectedFindingId: null,
       redlineMode: 'redline',
-      filters: { severity: 'ALL', layer: 'ALL', status: 'ALL' },
+      filters: { severity: 'ALL', layer: 'ALL', status: 'ALL', assignee: 'ALL' },
       missedErrors: [],
       findingFeedback: {},
       learningMemory: [],
@@ -2221,6 +2320,406 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     };
   }
 
+  // Native Zero-CDN Browser PDF Parser (FlateDecode + ToUnicode CMap + Table Row Reconstruction)
+  async function inflatePdfStream(bytes) {
+    for (const fmt of ['deflate', 'deflate-raw']) {
+      try {
+        const ds = new DecompressionStream(fmt);
+        const writer = ds.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        const out = await new Response(ds.readable).arrayBuffer();
+        if (out && out.byteLength > 0) return new Uint8Array(out);
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function decodeUtf16BeHex(hex) {
+    const clean = hex.replace(/\s+/g, '');
+    let out = '';
+    for (let i = 0; i + 3 < clean.length; i += 4) {
+      const cp = parseInt(clean.slice(i, i + 4), 16);
+      if (Number.isFinite(cp) && cp > 0) out += String.fromCharCode(cp);
+    }
+    return out;
+  }
+
+  function parsePdfCMap(cmapStr) {
+    const map = new Map();
+    const lenSet = new Set();
+    // beginbfchar ... endbfchar
+    for (const blk of cmapStr.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) {
+      for (const m of blk[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g)) {
+        const src = m[1].toUpperCase();
+        const dst = m[2].length >= 4 ? decodeUtf16BeHex(m[2]) : String.fromCharCode(parseInt(m[2], 16));
+        if (dst) { map.set(src, dst); lenSet.add(src.length); }
+      }
+    }
+    // beginbfrange ... endbfrange
+    for (const blk of cmapStr.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) {
+      const body = blk[1];
+      // Array form: <lo> <hi> [<u1> <u2> ...]
+      for (const m of body.matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[([\s\S]*?)\]/g)) {
+        const lo = parseInt(m[1], 16), hi = parseInt(m[2], 16), padLen = m[1].length;
+        const arr = [...m[3].matchAll(/<([0-9A-Fa-f]+)>/g)].map(x => x[1]);
+        lenSet.add(padLen);
+        for (let c = lo; c <= hi && (c - lo) < arr.length && (c - lo) < 2048; c++) {
+          const hexDst = arr[c - lo];
+          const dst = hexDst.length >= 4 ? decodeUtf16BeHex(hexDst) : String.fromCharCode(parseInt(hexDst, 16));
+          if (dst) map.set(c.toString(16).toUpperCase().padStart(padLen, '0'), dst);
+        }
+      }
+      // Sequential form: <lo> <hi> <start>
+      for (const m of body.matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g)) {
+        const lo = parseInt(m[1], 16), hi = parseInt(m[2], 16), padLen = m[1].length;
+        const startVal = parseInt(m[3], 16);
+        lenSet.add(padLen);
+        for (let c = lo; c <= hi && (c - lo) < 2048; c++) {
+          const cp = startVal + (c - lo);
+          if (cp > 0 && cp <= 0xFFFF) {
+            map.set(c.toString(16).toUpperCase().padStart(padLen, '0'), String.fromCharCode(cp));
+          }
+        }
+      }
+    }
+    const lengths = [...lenSet].sort((a, b) => b - a);
+    return map.size ? { map, lengths: lengths.length ? lengths : [4, 2] } : null;
+  }
+
+  function decodePdfLiteral(str) {
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === '\\' && i + 1 < str.length) {
+        const n = str[++i];
+        if (n === 'n') out += '\n';
+        else if (n === 'r') out += '\r';
+        else if (n === 't') out += '\t';
+        else if (n === 'b') out += '\b';
+        else if (n === 'f') out += '\f';
+        else if (n === '\r' || n === '\n') { if (n === '\r' && str[i + 1] === '\n') i++; }
+        else if (/[0-7]/.test(n)) {
+          let oct = n;
+          if (/[0-7]/.test(str[i + 1] || '')) oct += str[++i];
+          if (/[0-7]/.test(str[i + 1] || '')) oct += str[++i];
+          out += String.fromCharCode(parseInt(oct, 8));
+        } else {
+          out += n;
+        }
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
+  function decodePdfTokenText(rawToken, isHex, cmap) {
+    if (isHex) {
+      const hex = rawToken.replace(/[^0-9A-Fa-f]/g, '').toUpperCase();
+      if (!hex) return '';
+      if (cmap) {
+        let out = '', i = 0;
+        while (i < hex.length) {
+          let matched = false;
+          for (const L of cmap.lengths) {
+            if (i + L <= hex.length) {
+              const key = hex.slice(i, i + L);
+              if (cmap.map.has(key)) { out += cmap.map.get(key); i += L; matched = true; break; }
+            }
+          }
+          if (!matched) {
+            const step = (cmap.lengths[0] || 2);
+            const chunk = hex.slice(i, i + step);
+            const cp = parseInt(chunk, 16);
+            if (cp >= 32 && cp < 127) out += String.fromCharCode(cp);
+            i += Math.max(2, step);
+          }
+        }
+        return out;
+      }
+      if (hex.startsWith('FEFF')) return decodeUtf16BeHex(hex.slice(4));
+      let out = '';
+      for (let i = 0; i + 1 < hex.length; i += 2) {
+        const cp = parseInt(hex.slice(i, i + 2), 16);
+        if (cp >= 32 && cp <= 126) out += String.fromCharCode(cp);
+      }
+      return out;
+    }
+    const lit = decodePdfLiteral(rawToken);
+    if (cmap) {
+      // Some Word/PDF engines emit literal strings mapped through 1-byte or 2-byte ToUnicode
+      const wantLen = cmap.lengths[0] || 2;
+      if (wantLen === 2) {
+        let out = '', hits = 0;
+        for (let i = 0; i < lit.length; i++) {
+          const key = lit.charCodeAt(i).toString(16).toUpperCase().padStart(2, '0');
+          if (cmap.map.has(key)) { out += cmap.map.get(key); hits++; }
+          else out += lit[i];
+        }
+        if (hits > 0) return out;
+      } else if (wantLen === 4 && lit.length >= 2 && lit.length % 2 === 0) {
+        let out = '', hits = 0;
+        for (let i = 0; i + 1 < lit.length; i += 2) {
+          const key = ((lit.charCodeAt(i) << 8) | lit.charCodeAt(i + 1)).toString(16).toUpperCase().padStart(4, '0');
+          if (cmap.map.has(key)) { out += cmap.map.get(key); hits++; }
+        }
+        if (hits > 0) return out;
+      }
+    }
+    return lit;
+  }
+
+  function extractSpansFromPdfStream(streamStr, fontNameToCmap, defaultCmap) {
+    const spans = [];
+    let curFont = '';
+    let curX = 0, curY = 0;
+    let leading = 14;
+    const len = streamStr.length;
+    let i = 0;
+    const numStack = [];
+
+    const readLiteral = () => {
+      let s = '', depth = 1;
+      i++; // skip '('
+      while (i < len && depth > 0) {
+        const ch = streamStr[i];
+        if (ch === '\\') { s += ch + (streamStr[i + 1] || ''); i += 2; continue; }
+        if (ch === '(') depth++;
+        else if (ch === ')') { depth--; if (depth === 0) { i++; break; } }
+        s += ch;
+        i++;
+      }
+      return s;
+    };
+    const readHex = () => {
+      let s = '';
+      i++; // skip '<'
+      while (i < len && streamStr[i] !== '>') s += streamStr[i++];
+      if (i < len && streamStr[i] === '>') i++;
+      return s;
+    };
+
+    const pushSpan = (txt) => {
+      if (!txt) return;
+      const cleaned = txt.replace(/\u0000/g, '');
+      if (cleaned) spans.push({ x: curX, y: curY, text: cleaned });
+    };
+
+    let lastToken = null; // { isHex, val }
+    let inArray = false;
+    let arrayParts = [];
+
+    while (i < len) {
+      const ch = streamStr[i];
+      if (ch === '%') { while (i < len && streamStr[i] !== '\n' && streamStr[i] !== '\r') i++; continue; }
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === '(') {
+        const val = readLiteral();
+        if (inArray) arrayParts.push({ isHex: false, val });
+        else lastToken = { isHex: false, val };
+        continue;
+      }
+      if (ch === '<' && streamStr[i + 1] !== '<') {
+        const val = readHex();
+        if (inArray) arrayParts.push({ isHex: true, val });
+        else lastToken = { isHex: true, val };
+        continue;
+      }
+      if (ch === '<' && streamStr[i + 1] === '<') { i += 2; continue; }
+      if (ch === '>' && streamStr[i + 1] === '>') { i += 2; continue; }
+      if (ch === '[') { inArray = true; arrayParts = []; i++; continue; }
+      if (ch === ']') { inArray = false; i++; continue; }
+      if (ch === '/') {
+        let name = '/'; i++;
+        while (i < len && !/[\s()<>\[\]{}\/%]/.test(streamStr[i])) name += streamStr[i++];
+        curFont = name;
+        continue;
+      }
+      // Number or operator
+      let tok = '';
+      while (i < len && !/[\s()<>\[\]{}\/%]/.test(streamStr[i])) tok += streamStr[i++];
+      if (!tok) { i++; continue; }
+      if (/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(tok)) {
+        const num = parseFloat(tok);
+        if (inArray) arrayParts.push({ kern: num });
+        else { numStack.push(num); if (numStack.length > 10) numStack.shift(); }
+        continue;
+      }
+      const cmap = fontNameToCmap.get(curFont) || defaultCmap || null;
+      if (tok === 'BT') { curX = 0; curY = 0; numStack.length = 0; }
+      else if (tok === 'Tm' && numStack.length >= 6) {
+        curX = numStack[numStack.length - 2];
+        curY = numStack[numStack.length - 1];
+        numStack.length = 0;
+      } else if ((tok === 'Td' || tok === 'TD') && numStack.length >= 2) {
+        const tx = numStack[numStack.length - 2], ty = numStack[numStack.length - 1];
+        if (tok === 'TD') leading = -ty;
+        curX += tx; curY += ty;
+        numStack.length = 0;
+      } else if (tok === 'TL' && numStack.length >= 1) {
+        leading = numStack[numStack.length - 1];
+        numStack.length = 0;
+      } else if (tok === 'T*') {
+        curY -= leading;
+      } else if (tok === 'Tj' || tok === "'" || tok === '"') {
+        if (tok === "'" || tok === '"') curY -= leading;
+        if (lastToken) {
+          pushSpan(decodePdfTokenText(lastToken.val, lastToken.isHex, cmap));
+          lastToken = null;
+        }
+        numStack.length = 0;
+      } else if (tok === 'TJ') {
+        let joined = '';
+        for (const p of arrayParts) {
+          if (p.kern !== undefined) {
+            if (p.kern < -180 && joined && !joined.endsWith(' ')) joined += ' ';
+          } else {
+            joined += decodePdfTokenText(p.val, p.isHex, cmap);
+          }
+        }
+        pushSpan(joined);
+        arrayParts = [];
+        numStack.length = 0;
+      } else if (tok === 'Tf') {
+        numStack.length = 0;
+      } else {
+        numStack.length = 0;
+      }
+    }
+
+    if (!spans.length) return '';
+    // Group spans into visual rows (PDF y decreases top-to-bottom), preserving table columns with tabs
+    const rows = [];
+    for (const sp of spans) {
+      let row = rows.find(r => Math.abs(r.y - sp.y) <= 3.0);
+      if (!row) { row = { y: sp.y, items: [] }; rows.push(row); }
+      row.items.push(sp);
+    }
+    rows.sort((a, b) => b.y - a.y);
+    const outLines = [];
+    for (const r of rows) {
+      r.items.sort((a, b) => a.x - b.x);
+      let line = '';
+      let prevX = null;
+      for (const it of r.items) {
+        const txt = it.text;
+        if (!txt) continue;
+        if (prevX !== null) {
+          const gap = it.x - prevX;
+          if (gap > 38) line += '\t';
+          else if (gap > 3 && !line.endsWith(' ') && !txt.startsWith(' ')) line += ' ';
+        }
+        line += txt;
+        let estW = 0;
+        for (let k = 0; k < txt.length; k++) estW += txt.charCodeAt(k) > 255 ? 10.5 : 5.4;
+        prevX = it.x + estW;
+      }
+      const cleanLine = line.replace(/[ ]{2,}/g, ' ').replace(/\t+/g, '\t').trim();
+      if (cleanLine) outLines.push(cleanLine);
+    }
+    return outLines.join('\n');
+  }
+
+  async function extractPdfTextNative(arrayBuffer) {
+    const u8 = new Uint8Array(arrayBuffer);
+    const latin = new TextDecoder('latin1').decode(u8);
+    // Parse objects: N 0 obj ... endobj
+    const objects = [];
+    const objRx = /(\d+)\s+\d+\s+obj\b/g;
+    let m;
+    while ((m = objRx.exec(latin)) !== null) {
+      const objId = m[1];
+      const start = m.index + m[0].length;
+      const endIdx = latin.indexOf('endobj', start);
+      if (endIdx < 0) break;
+      const bodyStr = latin.slice(start, endIdx);
+      const streamPos = bodyStr.indexOf('stream');
+      let dictStr = bodyStr;
+      let streamBytes = null;
+      if (streamPos >= 0) {
+        dictStr = bodyStr.slice(0, streamPos);
+        let sStart = start + streamPos + 6;
+        if (u8[sStart] === 13 && u8[sStart + 1] === 10) sStart += 2;
+        else if (u8[sStart] === 10 || u8[sStart] === 13) sStart += 1;
+        const endStreamPos = bodyStr.lastIndexOf('endstream');
+        if (endStreamPos > streamPos) {
+          let sEnd = start + endStreamPos;
+          while (sEnd > sStart && (u8[sEnd - 1] === 10 || u8[sEnd - 1] === 13)) sEnd--;
+          streamBytes = u8.subarray(sStart, sEnd);
+        }
+      }
+      objects.push({ objId, dictStr, streamBytes });
+      objRx.lastIndex = endIdx + 6;
+    }
+
+    // 1. Decompress non-image streams and build ToUnicode CMap lookup
+    const cmapByObjId = new Map();
+    const contentStreams = [];
+    const fontObjToCmapObj = new Map();
+    const fontNameToFontObj = new Map();
+
+    for (const obj of objects) {
+      const d = obj.dictStr;
+      // Map Font object -> ToUnicode CMap object
+      const tu = d.match(/\/ToUnicode\s+(\d+)\s+\d+\s+R/);
+      if (tu) fontObjToCmapObj.set(obj.objId, tu[1]);
+      // Map /F# -> Font object inside /Font << ... >>
+      for (const fm of d.matchAll(/(\/[A-Za-z0-9_+-]+)\s+(\d+)\s+\d+\s+R/g)) {
+        const fName = fm[1];
+        if (/^\/(?:F|TT|C|R|G|T)[A-Za-z0-9_+-]*$/.test(fName)) {
+          if (!fontNameToFontObj.has(fName)) fontNameToFontObj.set(fName, fm[2]);
+        }
+      }
+      if (!obj.streamBytes || obj.streamBytes.length === 0) continue;
+      if (/\/Subtype\s*\/Image\b/.test(d) || /\/DCTDecode|\/JPXDecode|\/JBIG2Decode|\/CCITTFaxDecode/.test(d)) continue;
+
+      let decodedBytes = obj.streamBytes;
+      if (/\/FlateDecode/.test(d)) {
+        const inf = await inflatePdfStream(obj.streamBytes);
+        if (!inf) continue;
+        decodedBytes = inf;
+      }
+      const txt = new TextDecoder('latin1').decode(decodedBytes);
+      if (txt.includes('begincmap') || txt.includes('beginbfchar') || txt.includes('beginbfrange')) {
+        const parsed = parsePdfCMap(txt);
+        if (parsed) cmapByObjId.set(obj.objId, parsed);
+      } else if (txt.includes('BT') && (txt.includes('Tj') || txt.includes('TJ') || txt.includes("'"))) {
+        contentStreams.push(txt);
+      }
+    }
+
+    // Resolve /FontName -> CMap
+    const fontNameToCmap = new Map();
+    for (const [fName, fObj] of fontNameToFontObj.entries()) {
+      const cmapObjId = fontObjToCmapObj.get(fObj);
+      if (cmapObjId && cmapByObjId.has(cmapObjId)) {
+        fontNameToCmap.set(fName, cmapByObjId.get(cmapObjId));
+      }
+    }
+    const defaultCmap = cmapByObjId.size === 1 ? [...cmapByObjId.values()][0] : null;
+
+    // 2. Extract positioned lines from every page content stream
+    const pageTexts = [];
+    for (const cs of contentStreams) {
+      const pageTxt = extractSpansFromPdfStream(cs, fontNameToCmap, defaultCmap);
+      if (pageTxt.trim()) pageTexts.push(pageTxt);
+    }
+    let fullText = pageTexts.join('\n\n');
+
+    // 3. Fallback for simple uncompressed PDFs without BT/ET
+    if (fullText.trim().length < 80) {
+      const parts = [...latin.matchAll(/\(([^()\\]{2,120})\)/g)].map(pm => decodePdfLiteral(pm[1])).filter(s => /[A-Za-z0-9]/.test(s));
+      if (parts.join('\n').length > fullText.length) fullText = parts.join('\n');
+    }
+
+    return {
+      text: fullText,
+      pages: pageTexts.length,
+      isDigital: fullText.trim().length >= 120
+    };
+  }
+
   async function parseUploadedFile(file) {
     const ext = (file.name.split('.').pop() || '').toLowerCase();
     let rawText = '';
@@ -2296,10 +2795,9 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       rawText = txt.split(/\r?\n/).map(l => splitCsvLine(l).join('\t')).join('\n');
     } else if (ext === 'pdf') {
       const buf = await file.arrayBuffer();
-      const dec = new TextDecoder('latin1').decode(new Uint8Array(buf));
-      const parts = [...dec.matchAll(/\(([^()\\]{2,120})\)/g)].map(m => m[1]).filter(s => /[A-Za-z0-9]/.test(s));
-      rawText = parts.join('\n');
-      if (rawText.trim().length < 120) pdfLowText = true;
+      const pdfRes = await extractPdfTextNative(buf);
+      rawText = pdfRes.text || '';
+      if (!pdfRes.isDigital) pdfLowText = true;
     } else {
       rawText = await file.text();
     }
@@ -3495,6 +3993,297 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 </body></html>`;
   }
 
+  // =========================================================================
+  // 7B. DIRECT A4 PRINT / SAVE-AS-PDF REPORT & TEAM FOLLOW-UP ENGINE
+  // =========================================================================
+  function getUniqueAssignees(eng) {
+    const set = new Set();
+    for (const f of (eng?.findings || [])) {
+      const a = String(f.assigned_to || '').trim();
+      if (a) set.add(a);
+    }
+    return [...set];
+  }
+
+  function suggestTeamRole(f) {
+    const txt = ((f.title_en || '') + ' ' + (f.doc_ref_en || '') + ' ' + (f.category || '')).toLowerCase();
+    if (/tax|ird|bir51|ixbrl|41\.983|profits tax|s1/.test(txt)) return 'Tax Manager';
+    if (/nar1|co-?sec|br number|cap\.?\s*622|cap\.?\s*32|share capital|par-value|registered office|director/.test(txt)) return 'Co-Sec Officer';
+    if (/debit|invoice|cheque|billing|fee/.test(txt)) return 'Admin / Billing';
+    return 'Audit Senior';
+  }
+
+  function autoAssignFindingsByRole(eng) {
+    let assignedCount = 0;
+    for (const f of (eng?.findings || [])) {
+      if (!String(f.assigned_to || '').trim()) {
+        f.assigned_to = suggestTeamRole(f);
+        if (uiDrafts[f.id]) uiDrafts[f.id].assignee = f.assigned_to;
+        assignedCount++;
+      }
+    }
+    return assignedCount;
+  }
+
+  function filterFindingsForPrint(eng, prefs) {
+    return (eng?.findings || []).filter(f => {
+      if (prefs.openOnly && f.selected_option_id) return false;
+      const a = String(f.assigned_to || '').trim();
+      if (prefs.assignee === 'UNASSIGNED' && a) return false;
+      if (prefs.assignee && prefs.assignee !== 'ALL' && prefs.assignee !== 'UNASSIGNED' && a !== prefs.assignee) return false;
+      return true;
+    });
+  }
+
+  function buildPrintableReportInnerHtml(eng, client, prefs) {
+    const zh = state.lang === 'zh';
+    const mode = prefs?.mode || 'full';
+    const sum = computeSummary(eng.findings || []);
+    const list = filterFindingsForPrint(eng, prefs || {});
+    const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
+    const digest = sha256Hex(JSON.stringify({
+      eng: eng.id, client: client.name_en, mode, assignee: prefs?.assignee || 'ALL',
+      findings: list.map(f => [f.code, f.selected_option_id, f.assigned_to, f.partner_note])
+    }));
+
+    const titleMain = mode === 'team'
+      ? (zh ? 'X-Check AI — 團隊分派跟進工作單（Team Follow-Up Action Sheet）' : 'X-Check AI — Team Follow-Up Action Sheet')
+      : mode === 'matrix'
+        ? (zh ? 'X-Check AI — 跨檔對數矩陣及紅線修訂摘要' : 'X-Check AI — Cross-Document Tie-Out Matrix & Red-Line Summary')
+        : (zh ? 'X-Check AI — 合夥人簽發前交叉核對覆核報告（Partner QC Record）' : 'X-Check AI — Partner Pre-Sign X-Check QC Report');
+
+    const assigneeBanner = prefs?.assignee && prefs.assignee !== 'ALL'
+      ? (prefs.assignee === 'UNASSIGNED' ? (zh ? '篩選：僅未分派項目' : 'Filter: Unassigned Only') : (zh ? `負責同事：${prefs.assignee}` : `Assigned To: ${prefs.assignee}`))
+      : (zh ? '涵蓋範圍：全部團隊成員' : 'Scope: All Team Members');
+
+    const sevPill = (sev) => {
+      const s = (sev || 'MEDIUM').toUpperCase();
+      const cls = s === 'CRITICAL' ? 'crit' : s === 'HIGH' ? 'high' : 'med';
+      return `<span class="pr-pill ${cls}">${esc(s)}</span>`;
+    };
+
+    const matrixRows = (eng.balances || []).map(b => {
+      const mismatch = (b.apm_amount != null && b.fs_current_amount != null && Math.abs(Math.abs(b.apm_amount) - Math.abs(b.fs_current_amount)) > 1) ||
+                       (b.tax_comp_amount != null && b.fs_current_amount != null && Math.abs(Math.abs(b.tax_comp_amount) - Math.abs(b.fs_current_amount)) > 1);
+      return `<tr class="${mismatch ? 'warn-row' : ''}">
+        <td><strong>${esc(b.statement_type)}</strong></td>
+        <td>${esc(zh ? b.label_zh : b.label_en)}${mismatch ? ' <span class="pr-pill crit">Variance</span>' : ''}</td>
+        <td class="num">${fmtNum(b.apm_amount)}</td>
+        <td class="num">${fmtNum(b.fs_current_amount)}</td>
+        <td class="num">${fmtNum(b.fs_comparative_amount)}</td>
+        <td class="num">${fmtNum(b.tax_comp_amount)}</td>
+      </tr>`;
+    }).join('');
+
+    const checksRows = (eng.verification_checks || []).map(c => {
+      const st = (c.status || 'UNVERIFIED').toUpperCase();
+      const cls = st === 'PASSED' ? 'ok' : st === 'FAILED' ? 'crit' : 'high';
+      return `<tr>
+        <td><strong>${esc(zh ? c.check_zh : c.check_en)}</strong></td>
+        <td><span class="pr-pill ${cls}">${esc(st)}</span></td>
+        <td>${esc(zh ? c.detail_zh : c.detail_en)}</td>
+      </tr>`;
+    }).join('');
+
+    const findingRows = list.map(f => {
+      const opt = (f.options || []).find(o => o.id === f.selected_option_id);
+      const afterTxt = f.selected_option_id === 'C' && f.custom_value ? f.custom_value : f.redline_after;
+      const doneBox = f.selected_option_id ? '☑' : '☐';
+      return `<tr>
+        ${mode === 'team' ? `<td style="text-align:center;font-size:14px;width:28px;">${doneBox}</td>` : ''}
+        <td style="white-space:nowrap;"><strong>${esc(f.code)}</strong><br/>${sevPill(f.severity)}<br/><span style="color:#64748b;font-size:9.5px;">Layer ${f.rule_layer}</span></td>
+        <td>
+          <strong>${esc(zh ? f.title_zh : f.title_en)}</strong>
+          <div style="color:#475569;font-size:10px;margin-top:2px;">📄 ${esc(zh ? f.doc_ref_zh : f.doc_ref_en)}</div>
+          ${mode !== 'matrix' ? `<div style="margin-top:3px;color:#334155;">${esc(zh ? f.explanation_zh : f.explanation_en)}</div>` : ''}
+        </td>
+        <td>
+          <div><del class="pr-del">${esc(f.redline_before || '—')}</del></div>
+          <div style="margin-top:2px;">→ <ins class="pr-ins">${esc(afterTxt || '—')}</ins></div>
+        </td>
+        <td>
+          <div><strong>${esc(f.assigned_to || (zh ? '未分派' : 'Unassigned'))}</strong></div>
+          <div style="margin-top:2px;">${f.selected_option_id
+            ? `<span class="pr-pill ok">✓ Option ${esc(f.selected_option_id)}</span><div style="font-size:9.8px;color:#334155;margin-top:2px;">${esc(opt ? (zh ? opt.label_zh : opt.label_en) : '')}</div>`
+            : `<span class="pr-pill open">${zh ? '待處理 / Open' : 'Open / Pending'}</span>`}</div>
+          ${f.partner_note ? `<div style="margin-top:3px;font-style:italic;color:#0f2537;font-size:10px;">Note: ${esc(f.partner_note)}</div>` : ''}
+        </td>
+      </tr>`;
+    }).join('');
+
+    const fileListTxt = (eng.files || []).map(f => `${f.filename} (${f.category_en})`).join(' · ') || '—';
+
+    return `<div class="pr-wrap">
+      <div class="pr-hdr">
+        <div>
+          <h1>${esc(titleMain)}</h1>
+          <div class="pr-sub">${esc(assigneeBanner)}${prefs?.openOnly ? (zh ? ' · 僅待處理項目' : ' · Open Items Only') : ''} · ${zh ? '100% 本地瀏覽器生成（私隱條例第486章）' : '100% Local Browser Output (PDPO Cap. 486)'}</div>
+        </div>
+        <div class="pr-badge-box">
+          <div>Readiness: <strong>${sum.score}%</strong> (${sum.resolved}/${sum.total})</div>
+          <div>SHA-256: ${digest.slice(0, 16)}…</div>
+        </div>
+      </div>
+
+      <div class="pr-meta">
+        <div><strong>${zh ? '客戶實體 / Client Entity' : 'Client Entity'}</strong>${esc(client.name_en)}${client.name_zh ? `<br/>${esc(client.name_zh)}` : ''}</div>
+        <div><strong>${zh ? '財政年度及準則 / FY & Framework' : 'FY & Framework'}</strong>${esc(zh ? eng.fy_label_zh : eng.fy_label_en)}<br/>${esc(client.accounting_framework || 'SME-FRS')} · CR: ${esc(client.cr_number || '—')} · BR: ${esc(client.br_number || '—')}</div>
+        <div><strong>${zh ? '簽署合夥人及日期 / Partner & Date' : 'Signing Partner & Date'}</strong>${esc(eng.signing_partner_name || '—')} (${esc(eng.signing_partner_pc || '—')})<br/>${zh ? '列印時間：' : 'Printed: '}${esc(nowStr)}</div>
+      </div>
+
+      <div class="pr-kpis">
+        <div class="pr-kpi"><div class="v">${sum.score}%</div><div class="l">${zh ? '簽發就緒評分' : 'Readiness Score'}</div></div>
+        <div class="pr-kpi"><div class="v" style="color:#be123c;">${sum.counts.CRITICAL}</div><div class="l">${zh ? '嚴重阻斷 (紅燈)' : 'Critical Blockers'}</div></div>
+        <div class="pr-kpi"><div class="v" style="color:#b45309;">${sum.counts.HIGH}</div><div class="l">${zh ? '高度／跨檔差異' : 'High / Tie-Out'}</div></div>
+        <div class="pr-kpi"><div class="v" style="color:#0369a1;">${sum.counts.MEDIUM + sum.counts.LOW}</div><div class="l">${zh ? '格式／語法校對' : 'Formatting / Med'}</div></div>
+        <div class="pr-kpi"><div class="v" style="color:#0f766e;">${sum.resolved} / ${sum.total}</div><div class="l">${zh ? '已批核／總項目' : 'Resolved / Total'}</div></div>
+      </div>
+
+      ${(mode === 'full' || mode === 'matrix') && matrixRows ? `
+        <div class="pr-sec-title">${zh ? '一、多文件跨檔對數矩陣（APM ↔ 草擬報表 ↔ 比較欄 ↔ 利得稅表）' : '1. Cross-Document Financial Tie-Out Matrix'}</div>
+        <table class="pr-table">
+          <thead><tr>
+            <th>${zh ? '報表' : 'Stmt'}</th>
+            <th>${zh ? '會計科目' : 'Line Item'}</th>
+            <th class="num">APM (HK$)</th>
+            <th class="num">${zh ? '草擬報表' : 'Draft FS'}</th>
+            <th class="num">${zh ? '比較欄' : 'Comparative'}</th>
+            <th class="num">${zh ? '利得稅表' : 'Tax Comp'}</th>
+          </tr></thead>
+          <tbody>${matrixRows}</tbody>
+        </table>` : ''}
+
+      <div class="pr-sec-title">${mode === 'team'
+        ? (zh ? `團隊跟進修正清單（共 ${list.length} 項）` : `Team Follow-Up Action Items (${list.length} items)`)
+        : (zh ? `二、差異核對及紅線修訂紀錄（共 ${list.length} 項）` : `2. Discrepancy Register & Red-Line Fixes (${list.length} items)`)}</div>
+      ${list.length ? `
+        <table class="pr-table">
+          <thead><tr>
+            ${mode === 'team' ? '<th style="width:28px;text-align:center;">✓</th>' : ''}
+            <th style="width:76px;">ID / Sev</th>
+            <th>${zh ? '差異詳情及來源文件' : 'Discrepancy & Source Reference'}</th>
+            <th style="width:30%;">${zh ? '紅線修正指示（舊 → 新）' : 'Red-Line Action (Before → After)'}</th>
+            <th style="width:20%;">${zh ? '負責同事及批核狀態' : 'Assignee & Status'}</th>
+          </tr></thead>
+          <tbody>${findingRows}</tbody>
+        </table>` : `<div style="padding:12px;border:1px dashed #cbd5e1;border-radius:6px;color:#475569;">${zh ? '此篩選條件下無待跟進項目。' : 'No matching items for the selected filter.'}</div>`}
+
+      ${mode === 'full' && checksRows ? `
+        <div class="pr-sec-title">${zh ? '三、決定性自動化覆蓋保證矩陣（Honest Assurance Coverage）' : '3. Deterministic Verification Coverage Matrix'}</div>
+        <table class="pr-table">
+          <thead><tr><th style="width:34%;">${zh ? '檢核模組' : 'Verification Module'}</th><th style="width:14%;">${zh ? '狀態' : 'Status'}</th><th>${zh ? '核實詳情' : 'Detail'}</th></tr></thead>
+          <tbody>${checksRows}</tbody>
+        </table>` : ''}
+
+      <div style="font-size:10px;color:#475569;margin-top:8px;"><strong>${zh ? '已涵蓋文件：' : 'Files Included:'}</strong> ${esc(fileListTxt)}</div>
+
+      <div class="pr-sig">
+        <div class="pr-sig-box">
+          <strong>${mode === 'team' ? (zh ? '跟進同事簽收及完成日期 / Prepared & Cleared By' : 'Follow-Up Staff Sign-Off & Date') : (zh ? '簽署執業會計師覆核 / Signing Partner Sign-Off' : 'Signing Partner Sign-Off')}</strong><br/>
+          ${mode === 'team' ? (zh ? '姓名 / Name: ___________________   日期 / Date: ___________' : 'Name: ___________________   Date: ___________') : `${esc(eng.signing_partner_name || '—')} (${esc(eng.signing_partner_pc || '—')})`}
+        </div>
+        <div class="pr-sig-box">
+          <strong>${mode === 'team' ? (zh ? '審計經理／合夥人複核 / Manager / Partner Review' : 'Manager / Partner Clearance') : (zh ? '不可竄改完整性校驗 / AFRD Audit Trail Digest' : 'Integrity Verification (SHA-256)')}</strong><br/>
+          ${mode === 'team' ? (zh ? '簽署 / Signature: ________________   日期 / Date: ___________' : 'Signature: ________________   Date: ___________') : `<span style="font-family:monospace;font-size:9.8px;word-break:break-all;">${digest}</span>`}
+        </div>
+      </div>
+
+      <div class="pr-footer">
+        <span>X-Check AI Portal · HK CPA Practice Pre-Sign QC Record</span>
+        <span>100% Local Processing (0 Bytes Cloud Upload · PDPO Cap. 486)</span>
+      </div>
+    </div>`;
+  }
+
+  function buildStandalonePrintableDoc(eng, client, prefs) {
+    const inner = buildPrintableReportInnerHtml(eng, client, prefs);
+    const title = `XCheck_QC_Report_${slugify(client.name_en)}_${new Date().toISOString().slice(0, 10)}`;
+    return `<!DOCTYPE html><html lang="${state.lang === 'zh' ? 'zh-HK' : 'en'}"><head><meta charset="utf-8"/><title>${esc(title)}</title>
+<style>
+  @page { size: A4 portrait; margin: 11mm 11mm 12mm 11mm; }
+  body { margin: 20px; background: #fff; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang HK", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-top-bar { display:flex; gap:10px; align-items:center; justify-content:space-between; background:#0f2537; color:#fff; padding:10px 14px; border-radius:8px; margin-bottom:16px; }
+  .print-top-bar button { background:#0f766e; color:#fff; border:none; padding:7px 14px; border-radius:6px; font-weight:700; cursor:pointer; font-size:13px; }
+  .pr-wrap { font-size: 11.5px; line-height: 1.48; }
+  .pr-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; border-bottom: 3px solid #0f2537; padding-bottom: 10px; margin-bottom: 12px; }
+  .pr-hdr h1 { margin: 0; font-size: 18px; color: #0f2537; }
+  .pr-hdr .pr-sub { font-size: 11.5px; color: #475569; margin-top: 2px; }
+  .pr-badge-box { text-align: right; font-family: monospace; font-size: 10.5px; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 6px 10px; }
+  .pr-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px 11px; margin-bottom: 12px; }
+  .pr-meta div strong { display: block; font-size: 10px; text-transform: uppercase; color: #64748b; margin-bottom: 2px; }
+  .pr-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 12px; }
+  .pr-kpi { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 8px; text-align: center; background: #fff; }
+  .pr-kpi .v { font-size: 15px; font-weight: 800; color: #0f2537; }
+  .pr-kpi .l { font-size: 9.8px; color: #64748b; margin-top: 2px; }
+  .pr-sec-title { font-size: 12.8px; font-weight: 800; color: #0f2537; border-left: 4px solid #0f766e; padding-left: 8px; margin: 14px 0 7px; }
+  .pr-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10.8px; }
+  .pr-table th, .pr-table td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; vertical-align: top; }
+  .pr-table th { background: #0f2537; color: #fff; font-size: 10px; text-transform: uppercase; }
+  .pr-table tr.warn-row td { background: #fff1f2; }
+  .pr-table td.num, .pr-table th.num { text-align: right; font-family: monospace; white-space: nowrap; }
+  .pr-pill { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 700; }
+  .pr-pill.crit { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; }
+  .pr-pill.high { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+  .pr-pill.med { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+  .pr-pill.ok { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .pr-pill.open { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .pr-del { background: #ffe4e6; color: #9f1239; text-decoration: line-through; padding: 0 3px; border-radius: 2px; }
+  .pr-ins { background: #dcfce7; color: #166534; text-decoration: none; font-weight: 700; padding: 0 3px; border-radius: 2px; }
+  .pr-sig { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; break-inside: avoid; }
+  .pr-sig-box { border-top: 1.5px solid #0f2537; padding-top: 7px; font-size: 10.8px; }
+  .pr-footer { margin-top: 12px; padding-top: 7px; border-top: 1px dashed #cbd5e1; font-size: 9.8px; color: #64748b; display: flex; justify-content: space-between; }
+  @media print { body { margin: 0; } .print-top-bar { display: none; } .pr-table thead { display: table-header-group; } .pr-table tr { break-inside: avoid; } }
+</style></head><body>
+  <div class="print-top-bar">
+    <span><strong>X-Check AI</strong> · ${esc(client.name_en)} (${esc(eng.fy_label_en)})</span>
+    <button onclick="window.print()">🖨️ Print / Save as A4 PDF</button>
+  </div>
+  ${inner}
+</body></html>`;
+  }
+
+  function openDirectPrint(eng, client, prefs) {
+    const root = document.getElementById('print-report-root');
+    if (!root) return;
+    root.innerHTML = buildPrintableReportInnerHtml(eng, client, prefs);
+    const prevTitle = document.title;
+    const tag = prefs?.mode === 'team' ? 'Team_FollowUp' : prefs?.mode === 'matrix' ? 'TieOut_Redline' : 'Partner_QC_Report';
+    const who = prefs?.assignee && prefs.assignee !== 'ALL' ? '_' + slugify(prefs.assignee) : '';
+    document.title = `XCheck_${tag}_${slugify(client.name_en)}${who}_${new Date().toISOString().slice(0, 10)}`;
+    if (typeof window.print === 'function') {
+      window.print();
+    }
+    setTimeout(() => { document.title = prevTitle; }, 600);
+  }
+
+  function buildTeamFollowUpPlainText(eng, client, prefs) {
+    const zh = state.lang === 'zh';
+    const list = filterFindingsForPrint(eng, prefs || {});
+    const byOwner = new Map();
+    for (const f of list) {
+      const owner = String(f.assigned_to || '').trim() || (zh ? '未分派 (Unassigned)' : 'Unassigned');
+      if (!byOwner.has(owner)) byOwner.set(owner, []);
+      byOwner.get(owner).push(f);
+    }
+    const lines = [
+      zh ? `【X-Check AI 跟進清單】${client.name_zh || client.name_en} (${client.name_en})` : `[X-Check AI Follow-Up] ${client.name_en}`,
+      zh ? `年度：${eng.fy_label_zh}｜項目數：${list.length} 項｜日期：${new Date().toISOString().slice(0, 10)}` : `FY: ${eng.fy_label_en} | Items: ${list.length} | Date: ${new Date().toISOString().slice(0, 10)}`,
+      '----------------------------------------'
+    ];
+    for (const [owner, items] of byOwner.entries()) {
+      lines.push(`\n👤 ${owner} (${items.length})`);
+      for (const f of items) {
+        const afterTxt = f.selected_option_id === 'C' && f.custom_value ? f.custom_value : f.redline_after;
+        const st = f.selected_option_id ? `✓ Opt ${f.selected_option_id}` : '☐ OPEN';
+        lines.push(`• [${f.code}][${f.severity}][${st}] ${zh ? f.title_zh : f.title_en}`);
+        lines.push(`  📄 ${zh ? f.doc_ref_zh : f.doc_ref_en}`);
+        lines.push(`  ✏️ ${f.redline_before}  →  ${afterTxt}`);
+        if (f.partner_note) lines.push(`  💬 Note: ${f.partner_note}`);
+      }
+    }
+    return lines.join('\n');
+  }
+
   function buildCleanFinalZipBlob(eng, client, outLang) {
     const slug = slugify(client.name_en);
     const cleanDoc = buildCleanFinalDocHtml(eng, client, outLang);
@@ -4027,6 +4816,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       ${uiModal === 'guide' ? renderGuideModal() : ''}
       ${uiModal === 'teachMissed' ? renderTeachMissedModal() : ''}
       ${uiModal === 'feedbackPreview' ? renderFeedbackPreviewModal() : ''}
+      ${uiModal === 'printReport' ? renderPrintReportModal(eng, client) : ''}
     `;
 
     bindEvents(eng, client);
@@ -4138,18 +4928,45 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       </section>`;
   }
 
+  function renderResultPrintBar(eng, showAutoAssign) {
+    const zh = state.lang === 'zh';
+    const openN = (eng?.findings || []).filter(f => !f.selected_option_id).length;
+    const assignedN = (eng?.findings || []).filter(f => String(f.assigned_to || '').trim()).length;
+    return `
+      <section class="result-print-bar">
+        <div class="rpb-left">
+          <div class="rpb-ico">🖨️</div>
+          <div>
+            <div class="rpb-title">${esc(t('printBarTitle'))}</div>
+            <div class="rpb-sub">${esc(t('printBarSub'))} (${zh ? `已分派 ${assignedN}/${(eng?.findings||[]).length} · 待處理 ${openN}` : `Assigned ${assignedN}/${(eng?.findings||[]).length} · Open ${openN}`})</div>
+          </div>
+        </div>
+        <div class="rpb-actions">
+          ${showAutoAssign ? `<button class="btn btn-ghost btn-sm" data-action="autoAssignTeam">👥 ${esc(t('autoAssignBtn'))}</button>` : ''}
+          <button class="btn btn-ghost btn-sm" data-action="copyTeamFollowup">📋 ${esc(t('copyFollowupBtn'))}</button>
+          <button class="btn btn-primary btn-sm" data-action="openPrintModal" data-val="team">👥 ${zh ? '列印團隊跟進單' : 'Team Follow-Up Sheet'}</button>
+          <button class="btn btn-teal btn-sm" data-action="openPrintModal" data-val="full">🖨️ ${esc(t('printReportBtn'))}</button>
+        </div>
+      </section>`;
+  }
+
   function renderScreen2(eng) {
     const zh = state.lang === 'zh';
     const checks = eng.verification_checks || [];
     const passedN = checks.filter(c => c.status === 'PASSED').length;
     const failedN = checks.filter(c => c.status === 'FAILED').length;
     const unvN = checks.filter(c => c.status === 'UNVERIFIED').length;
+    const assignees = getUniqueAssignees(eng);
 
     const filtered = (eng.findings || []).filter(f => {
       if (state.filters.severity !== 'ALL' && f.severity !== state.filters.severity) return false;
       if (state.filters.layer !== 'ALL' && String(f.rule_layer) !== String(state.filters.layer)) return false;
       if (state.filters.status === 'OPEN' && f.selected_option_id) return false;
       if (state.filters.status === 'RESOLVED' && !f.selected_option_id) return false;
+      const fa = state.filters.assignee || 'ALL';
+      const curA = String(f.assigned_to || '').trim();
+      if (fa === 'UNASSIGNED' && curA) return false;
+      if (fa !== 'ALL' && fa !== 'UNASSIGNED' && curA !== fa) return false;
       return true;
     });
 
@@ -4189,6 +5006,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
               ${tier === 'DETERMINISTIC' ? '🔒 ' + esc(t('tierDet')) : '🧪 ' + esc(t('tierHeu'))}
             </span>
             ${hint ? `<span class="learned-tag">🧠 ${esc(t('learnedBadge'))} (Option ${esc(hint.preferred_option_id)} ×${hint.approval_count})</span>` : ''}
+            ${f.assigned_to ? `<span class="layer-badge" style="background:#e0f2fe;color:#0369a1;border-color:#7dd3fc;">👤 ${esc(f.assigned_to)}</span>` : ''}
             <span class="doc-ref">${esc(zh ? f.doc_ref_zh : f.doc_ref_en)}</span>
           </div>
           <span class="status-badge ${f.selected_option_id ? 'ok' : 'open'}">
@@ -4214,6 +5032,10 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             ${draft.opt === 'C' ? `<input class="xc-input full" data-field="custom" data-fid="${esc(f.id)}" value="${esc(draft.custom)}" placeholder="${esc(t('phCustom'))}" />` : ''}
             <input class="xc-input" data-field="note" data-fid="${esc(f.id)}" value="${esc(draft.note)}" placeholder="${esc(t('phNote'))}" />
             <input class="xc-input" data-field="assignee" data-fid="${esc(f.id)}" value="${esc(draft.assignee)}" placeholder="${esc(t('phAssignee'))}" />
+          </div>
+          <div class="role-chip-row">
+            <span class="role-chip-lbl">👤 ${zh ? '一鍵分派跟進同事：' : 'Quick Assign:'}</span>
+            ${TEAM_ROLES.map(role => `<button type="button" class="role-chip ${draft.assignee === role ? 'active' : ''}" data-action="quickRoleChip" data-id="${esc(f.id)}" data-val="${esc(role)}">${esc(role)}</button>`).join('')}
           </div>
         </div>
         ${shouldShowProBridge(f) ? `
@@ -4247,6 +5069,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
     return `
       <div class="stack">
+        ${renderResultPrintBar(eng, true)}
         ${checks.length ? `
           <section class="panel">
             <div class="panel-hdr split-hdr">
@@ -4291,6 +5114,11 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
                 <option value="ALL" ${state.filters.status === 'ALL' ? 'selected' : ''}>${esc(t('allStatuses'))}</option>
                 <option value="OPEN" ${state.filters.status === 'OPEN' ? 'selected' : ''}>${esc(t('statusOpen'))}</option>
                 <option value="RESOLVED" ${state.filters.status === 'RESOLVED' ? 'selected' : ''}>${esc(t('statusResolved'))}</option>
+              </select>
+              <select class="xc-select" id="filterAssignee">
+                <option value="ALL" ${(state.filters.assignee || 'ALL') === 'ALL' ? 'selected' : ''}>👤 ${esc(t('allAssignees'))}</option>
+                <option value="UNASSIGNED" ${state.filters.assignee === 'UNASSIGNED' ? 'selected' : ''}>${esc(t('unassignedOnly'))}</option>
+                ${assignees.map(a => `<option value="${esc(a)}" ${state.filters.assignee === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}
               </select>
               <button class="btn btn-teal btn-sm" data-action="approveAll">✓✓ ${esc(t('approveAllBtn'))}</button>
             </div>
@@ -4355,6 +5183,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         <div class="redline-meta">
           <span class="code-badge">${esc(f.code)}</span>
           <strong>${esc(zh ? f.doc_ref_zh : f.doc_ref_en)}</strong>
+          ${f.assigned_to ? `<span class="layer-badge" style="background:#e0f2fe;color:#0369a1;">👤 ${esc(f.assigned_to)}</span>` : ''}
           <span class="mini-pill ${f.selected_option_id ? 'ok' : 'open'}">${f.selected_option_id ? `✓ ${esc(t('approvedBadge'))} (${esc(f.selected_option_id)})` : esc(t('queued'))}</span>
         </div>
         ${state.redlineMode === 'redline'
@@ -4364,8 +5193,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     }).join('');
 
     const balRows = (eng.balances || []).map(b => {
-      const mismatch = (b.apm_amount != null && b.fs_current_amount != null && Math.abs(b.apm_amount - b.fs_current_amount) > 0.01) ||
-                       (b.tax_comp_amount != null && b.fs_current_amount != null && Math.abs(b.tax_comp_amount - b.fs_current_amount) > 0.01) ||
+      const mismatch = (b.apm_amount != null && b.fs_current_amount != null && Math.abs(Math.abs(b.apm_amount) - Math.abs(b.fs_current_amount)) > 1) ||
+                       (b.tax_comp_amount != null && b.fs_current_amount != null && Math.abs(Math.abs(b.tax_comp_amount) - Math.abs(b.fs_current_amount)) > 1) ||
                        (b.canonical_code === 'BS_NET_ASSETS' && b.apm_amount > 0 && eng.id === 'xcheck-harbour-fy26');
       return `<tr class="${mismatch ? 'row-warn' : ''}">
         <td><strong>${esc(b.statement_type)}</strong></td>
@@ -4379,6 +5208,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
     return `
       <div class="stack">
+        ${renderResultPrintBar(eng, false)}
         <section class="panel">
           <div class="panel-hdr split-hdr">
             <div>
@@ -4464,6 +5294,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
     return `
       <div class="stack">
+        ${renderResultPrintBar(eng, true)}
         ${!sum.canFinalize ? `
           <div class="blocker-banner">
             <div>
@@ -4767,19 +5598,87 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           <div class="modal-body" style="font-size:13px;line-height:1.65;">
             ${zh ? `
               <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;">
-                <li><strong>30 秒零填表極速體檢：</strong> 直接將貴所任何真實 <code>.docx</code>、<code>.xlsx</code> 或 <code>.csv</code> 草稿拖入頂部綠色虛線框——毋須填寫任何表格，瀏覽器本地自動推斷公司名並於 1 秒內出體檢清單（絕不上傳雲端）。</li>
+                <li><strong>30 秒零填表極速體檢：</strong> 直接將貴所任何真實 <code>.docx</code>、<code>.xlsx</code>、<code>.pdf</code>（原生文字版）或 <code>.csv</code> 草稿拖入頂部綠色虛線框——毋須填寫任何表格，瀏覽器本地自動推斷公司名並於 1 秒內出體檢清單（絕不上傳雲端）。</li>
                 <li><strong>看懂「確定性 100%」vs.「規則建議」：</strong> 預載兩套香港真實執業案例（<strong>海港活力 Harbour Vitality FY26</strong> 與 <strong>卓誠企業顧問 Apex Advisory FY26 + 鎖定 FY25 庫存</strong>）。每張卡片清晰標示「🔒 確定性硬規則」或「🧪 規則建議（請合夥人覆核）」，絕不誇大 AI 能力。</li>
-                <li><strong>1 秒點選批核＋標記「抓得準／誤報」：</strong> 逐項選 <code>選項 A / B / C</code> 並按 <code>👍 抓得準</code> 或 <code>🚩 誤報</code>，系統即時記住貴所偏好至「🧠 事務所專屬學習庫」。</li>
+                <li><strong>一鍵列印 A4 PDF 紀錄及分派團隊跟進：</strong> 在差異清單、紅線預覽或輸出頁按 <code>🖨️ 列印／儲存為 PDF</code> 或 <code>👥 列印團隊跟進單</code>，即可直接打印或存成 PDF 歸檔，或一鍵複製 WhatsApp／電郵跟進清單派發給 Audit Senior／Tax Manager／Co-Sec 同事。</li>
                 <li><strong>系統漏報？10 秒教會它＋一鍵匯出脫敏回饋包：</strong> 在清單最底點「🎓 系統漏了哪個錯？10 秒教會它」，再按「📤 預覽並匯出脫敏訓練回饋包 (.json)」——先肉眼確認 0 客戶名稱與 0 真實金額，再安心回傳給我們，為貴所免費訂造規則，日後無縫銜接 <strong>AI_Audit Pro</strong>！</li>
               </ol>` : `
               <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;">
-                <li><strong>30-Second Zero-Form Instant Drop:</strong> Drop any real <code>.docx</code>, <code>.xlsx</code>, or <code>.csv</code> file straight into the green Express Bar at the top — zero form fields required, parsed 100% locally in your browser.</li>
+                <li><strong>30-Second Zero-Form Instant Drop:</strong> Drop any real <code>.docx</code>, <code>.xlsx</code>, <code>.pdf</code> (digital text PDF), or <code>.csv</code> file straight into the green Express Bar at the top — zero form fields required, parsed 100% locally in your browser.</li>
                 <li><strong>Honest Confidence Tiering:</strong> Explore the 2 pre-loaded HK CPA cases (<strong>Harbour Vitality FY26</strong> & <strong>Apex Advisory FY26 + Locked FY25 Vault</strong>). Every card explicitly distinguishes <em>🔒 Deterministic 100%</em> math/statutory rules from <em>🧪 Heuristic · Partner Review</em> items.</li>
-                <li><strong>1-Click Partner Decisions & Accuracy Voting:</strong> Approve Option A/B/C and tap <code>👍 Accurate</code> or <code>🚩 False Positive</code> — updating your local <strong>🧠 Firm Memory</strong> live.</li>
+                <li><strong>Instant A4 Print / Save as PDF & Team Hand-Off:</strong> On any result screen, click <code>🖨️ Print / Save as PDF</code> or <code>👥 Team Follow-Up Sheet</code> to print directly to an office printer, save a clean A4 PDF record, or copy a WhatsApp/Email action list grouped by Audit Senior / Tax Manager / Co-Sec Officer.</li>
                 <li><strong>Co-Creation Loop (Zero Data Leakage):</strong> Spot something X-Check missed? Click <strong>🎓 Teach X-Check a Missed Error (10s)</strong>, then click <strong>📤 Preview & Export Anonymized Feedback (.json)</strong> to visually verify zero client names or real HKD amounts before emailing it back to train your firm's engine ahead of <strong>AI_Audit Pro</strong>!</li>
               </ol>`}
             <div class="modal-footer">
               <button class="btn btn-teal" data-action="closeModal">${zh ? '開始體驗 X-Check AI 見面禮' : 'Start Testing X-Check AI'}</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderPrintReportModal(eng, client) {
+    if (!eng || !client) return '';
+    const zh = state.lang === 'zh';
+    const assignees = getUniqueAssignees(eng);
+    const filteredList = filterFindingsForPrint(eng, printPrefs);
+    const previewHtml = buildPrintableReportInnerHtml(eng, client, printPrefs);
+    return `
+      <div class="modal-backdrop" data-action="closeModalBg">
+        <div class="modal-card" style="max-width:900px;">
+          <div class="modal-header">
+            <div>
+              <h3>🖨️ ${esc(t('printModalTitle'))}</h3>
+              <p>${esc(t('printModalSub'))}</p>
+            </div>
+            <button class="icon-btn" data-action="closeModal">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="print-preset-grid">
+              <button type="button" class="print-preset-card ${printPrefs.mode === 'full' ? 'active' : ''}" data-action="setPrintMode" data-val="full">
+                <div class="ppc-title">📑 ${zh ? '完整合夥人簽發覆核報告' : 'Full Partner QC Report'}</div>
+                <div class="ppc-desc">${zh ? '含 KPI、跨檔對數矩陣、全部紅線差異、保證覆蓋及 AFRD 簽署欄（適合歸檔工作底稿）。' : 'KPIs, Tie-Out Matrix, all discrepancies & red-line fixes, Assurance Matrix & AFRD Sign-Off block.'}</div>
+              </button>
+              <button type="button" class="print-preset-card ${printPrefs.mode === 'team' ? 'active' : ''}" data-action="setPrintMode" data-val="team">
+                <div class="ppc-title">👥 ${zh ? '團隊分派跟進工作單' : 'Team Follow-Up Sheet'}</div>
+                <div class="ppc-desc">${zh ? '帶 ☐ 完成勾選欄、紅線修改指示及同事／經理簽收欄，方便直接交給負責同事跟進。' : 'Includes ☐ Done checkboxes, Before → After fix instructions, and Staff/Manager clearance block.'}</div>
+              </button>
+              <button type="button" class="print-preset-card ${printPrefs.mode === 'matrix' ? 'active' : ''}" data-action="setPrintMode" data-val="matrix">
+                <div class="ppc-title">📊 ${zh ? '精簡對數矩陣及紅線摘要' : 'Compact Matrix & Red-Line'}</div>
+                <div class="ppc-desc">${zh ? '1–2 頁精簡會議版：集中呈現跨檔金額不符對數表及紅線修訂一覽。' : 'Compact 1–2 page Partner–Manager meeting handout focusing on Tie-Out variances & red-lines.'}</div>
+              </button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:12px;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--navy);">
+                👤 ${zh ? '篩選負責同事：' : 'Filter Assignee:'}
+                <select class="xc-select" id="printAssigneeSelect">
+                  <option value="ALL" ${printPrefs.assignee === 'ALL' ? 'selected' : ''}>${esc(t('allAssignees'))} (${(eng.findings || []).length})</option>
+                  <option value="UNASSIGNED" ${printPrefs.assignee === 'UNASSIGNED' ? 'selected' : ''}>${esc(t('unassignedOnly'))}</option>
+                  ${assignees.map(a => `<option value="${esc(a)}" ${printPrefs.assignee === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}
+                </select>
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--text-2);cursor:pointer;">
+                <input type="checkbox" id="printOpenOnly" ${printPrefs.openOnly ? 'checked' : ''} />
+                ${zh ? '只包含未解決／待處理項目' : 'Open / Unresolved Items Only'}
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" style="margin-left:auto;" data-action="autoAssignTeam">👥 ${esc(t('autoAssignBtn'))}</button>
+            </div>
+
+            <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">
+              ${zh ? `A4 列印／PDF 實時預覽（即將輸出 ${filteredList.length} 項差異）— 點擊下方按鈕後於列印視窗選「儲存為 PDF」或直接打印：` : `Live A4 Print / PDF Preview (${filteredList.length} item(s)) — choose "Save as PDF" or your printer in the print dialog:`}
+            </div>
+            <div class="print-preview-box">${previewHtml}</div>
+
+            <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="copyTeamFollowup">📋 ${esc(t('copyFollowupBtn'))}</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="dlStandalonePrint">⬇ ${esc(t('dlPrintableHtmlBtn'))}</button>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-ghost" data-action="closeModal">${esc(t('cancel'))}</button>
+                <button type="button" class="btn btn-teal" data-action="execDirectPrint">🖨️ ${esc(t('printNowBtn'))}</button>
+              </div>
             </div>
           </div>
         </div>
@@ -4856,6 +5755,12 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     if (filterLayer) filterLayer.onchange = (e) => { state.filters.layer = e.target.value; render(); };
     const filterStatus = document.getElementById('filterStatus');
     if (filterStatus) filterStatus.onchange = (e) => { state.filters.status = e.target.value; render(); };
+    const filterAssignee = document.getElementById('filterAssignee');
+    if (filterAssignee) filterAssignee.onchange = (e) => { state.filters.assignee = e.target.value; render(); };
+    const printAssigneeSel = document.getElementById('printAssigneeSelect');
+    if (printAssigneeSel) printAssigneeSel.onchange = (e) => { printPrefs.assignee = e.target.value; render(); };
+    const printOpenOnlyEl = document.getElementById('printOpenOnly');
+    if (printOpenOnlyEl) printOpenOnlyEl.onchange = (e) => { printPrefs.openOnly = !!e.target.checked; render(); };
     const evSel = document.getElementById('evidenceSelect');
     if (evSel) evSel.onchange = (e) => { state.selectedFindingId = e.target.value; render(); };
 
@@ -5340,16 +6245,64 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           triggerDownload(zip, `${slugify(client.name_en)}_Clean_Final_Package_${state.outputLang}.zip`);
           showToast(state.lang === 'zh' ? '已下載同步潔淨套裝 (.zip)' : 'Downloaded Clean Final Synchronized Package (.zip)');
         }
-        else if (act === 'dlTrail') {
-          const html = buildAuditTrailHtml(eng, client, state.outputLang);
-          const win = window.open('', '_blank');
-          if (win) {
-            win.document.write(html);
-            win.document.close();
-          } else {
-            triggerDownload(new Blob([html], { type: 'text/html' }), `${slugify(client.name_en)}_AFRD_Audit_Trail.html`);
+        else if (act === 'openPrintModal') {
+          printPrefs.mode = val || 'full';
+          if (val === 'team' && getUniqueAssignees(eng).length === 0) {
+            autoAssignFindingsByRole(eng);
+            saveState();
           }
-          showToast(state.lang === 'zh' ? '已生成合夥人質控審計追蹤（可按列印存成 PDF）' : 'Generated Partner QC Audit Trail (Print / Save as PDF)');
+          uiModal = 'printReport';
+          render();
+        }
+        else if (act === 'setPrintMode') {
+          printPrefs.mode = val || 'full';
+          render();
+        }
+        else if (act === 'execDirectPrint') {
+          openDirectPrint(eng, client, printPrefs);
+          showToast(state.lang === 'zh' ? '已開啟 A4 列印視窗（可選「儲存為 PDF」或直接打印）' : 'Opened A4 Print dialog (choose "Save as PDF" or your printer)');
+        }
+        else if (act === 'dlStandalonePrint') {
+          const docHtml = buildStandalonePrintableDoc(eng, client, printPrefs);
+          const tag = printPrefs.mode === 'team' ? 'Team_FollowUp' : printPrefs.mode === 'matrix' ? 'TieOut_Redline' : 'Partner_QC_Report';
+          const who = printPrefs.assignee && printPrefs.assignee !== 'ALL' ? '_' + slugify(printPrefs.assignee) : '';
+          triggerDownload(new Blob([docHtml], { type: 'text/html;charset=utf-8' }), `XCheck_${tag}_${slugify(client.name_en)}${who}_${new Date().toISOString().slice(0, 10)}.html`);
+          showToast(state.lang === 'zh' ? '已下載獨立可列印報告 (.html) — 可直接電郵給團隊打開列印／存 PDF' : 'Downloaded standalone printable report (.html) — ready to email to team');
+        }
+        else if (act === 'copyTeamFollowup') {
+          const txt = buildTeamFollowUpPlainText(eng, client, uiModal === 'printReport' ? printPrefs : { mode: 'team', assignee: state.filters.assignee || 'ALL', openOnly: false });
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).catch(() => {});
+          }
+          showToast(state.lang === 'zh' ? '📋 已複製團隊跟進清單！可直接貼到 WhatsApp / Teams / 電郵派發。' : '📋 Copied team follow-up checklist! Paste straight into WhatsApp / Teams / Email.');
+        }
+        else if (act === 'autoAssignTeam') {
+          const n = autoAssignFindingsByRole(eng);
+          saveState();
+          render();
+          showToast(state.lang === 'zh'
+            ? (n > 0 ? `已按專業類別自動分派 ${n} 項差異給對應團隊同事！` : '所有差異項目均已分派負責同事。')
+            : (n > 0 ? `Auto-assigned ${n} finding(s) by CPA team role!` : 'All findings already have an assignee.'));
+        }
+        else if (act === 'quickRoleChip') {
+          const f = (eng?.findings || []).find(x => x.id === id);
+          if (!f) return;
+          const nextRole = (f.assigned_to === val) ? '' : val;
+          f.assigned_to = nextRole;
+          const cur = uiDrafts[id] || { opt: f.selected_option_id || 'A', custom: f.custom_value || '', note: f.partner_note || '', assignee: '' };
+          cur.assignee = nextRole;
+          uiDrafts[id] = cur;
+          saveState();
+          render();
+          showToast(state.lang === 'zh'
+            ? (nextRole ? `已分派 ${f.code} 給：${nextRole}` : `已清除 ${f.code} 的負責同事`)
+            : (nextRole ? `Assigned ${f.code} to ${nextRole}` : `Cleared assignee for ${f.code}`));
+        }
+        else if (act === 'dlTrail') {
+          printPrefs.mode = 'full';
+          uiModal = 'printReport';
+          render();
+          showToast(state.lang === 'zh' ? '已開啟 A4 PDF／打印預覽（可直接列印或儲存為 PDF 歸檔）' : 'Opened A4 Print / Save-as-PDF preview (ready for AFRD record)');
         }
         else if (act === 'saveSnapshot') {
           const stage = document.getElementById('verStage')?.value || 'REVIEW';
