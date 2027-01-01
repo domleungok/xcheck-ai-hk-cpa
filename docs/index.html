@@ -768,6 +768,21 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 .pr-pill.open { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 .pr-del { background: #ffe4e6; color: #9f1239; text-decoration: line-through; padding: 0 3px; border-radius: 2px; }
 .pr-ins { background: #dcfce7; color: #166534; text-decoration: none; font-weight: 700; padding: 0 3px; border-radius: 2px; }
+.pr-loc-box { margin-top: 5px; background: #fffbeb; border: 1px solid #fcd34d; border-left: 3.5px solid #d97706; border-radius: 5px; padding: 4px 6px; font-size: 9.8px; line-height: 1.4; }
+.pr-loc-box.ref { background: #f0f9ff; border-color: #bae6fd; border-left-color: #0284c7; margin-top: 3px; }
+.pr-loc-hdr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 2px; }
+.pr-loc-tag { display: inline-block; font-size: 8.8px; font-weight: 800; text-transform: uppercase; padding: 0.5px 5px; border-radius: 3px; background: #fef3c7; color: #92400e; }
+.pr-loc-box.ref .pr-loc-tag { background: #e0f2fe; color: #075985; }
+.pr-loc-file { font-weight: 800; color: #0f2537; }
+.pr-loc-coord { display: inline-block; font-family: var(--font-mono); font-size: 9.2px; font-weight: 700; background: #0f2537; color: #fff; padding: 0.5px 5px; border-radius: 3px; }
+.pr-excerpt-line { font-family: var(--font-mono); font-size: 9.2px; color: #334155; background: rgba(255,255,255,.75); padding: 2px 4px; border-radius: 3px; white-space: pre-wrap; word-break: break-word; margin-top: 2px; }
+.pr-mark { background: #fde047; color: #0f172a; font-weight: 800; padding: 0 2px; border-radius: 2px; }
+.ui-loc-strip { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 10px; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 8px; padding: 8px 11px; font-size: 12px; }
+.ui-loc-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ui-loc-lbl { font-size: 10.5px; font-weight: 800; color: #92400e; background: #fef3c7; padding: 1px 6px; border-radius: 4px; }
+.ui-loc-lbl.ref { color: #075985; background: #e0f2fe; }
+.ui-loc-file { font-weight: 700; color: var(--navy); }
+.ui-loc-coord { font-family: var(--font-mono); font-size: 11px; font-weight: 700; background: var(--navy); color: #fff; padding: 1px 7px; border-radius: 4px; }
 .pr-sig { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; page-break-inside: avoid; break-inside: avoid; }
 .pr-sig-box { border-top: 1.5px solid #0f2537; padding-top: 7px; font-size: 10.8px; }
 .pr-footer { margin-top: 12px; padding-top: 7px; border-top: 1px dashed #cbd5e1; font-size: 9.8px; color: #64748b; display: flex; justify-content: space-between; }
@@ -1359,15 +1374,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           findings: [
             {
               id: 'harbour-xc-001', code: 'XC-001', rule_layer: 4, severity: 'CRITICAL', category: 'GHOST_CLIENT',
-              doc_ref_en: 'Draft Audit Report (Cover Page)', doc_ref_zh: '草擬審計報告（封面頁）',
+              doc_ref_en: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc → Page 1 (Cover Page) · Line 1',
+              doc_ref_zh: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc → 第 1 頁（封面頁）· 第 1 行',
               title_en: "Ghost Client Contamination: 'PACIFIC LEGACY TRADING LIMITED' on Cover Page",
               title_zh: '嚴重模板串戶：封面頁頂部殘留其他客戶名稱「PACIFIC LEGACY TRADING LIMITED」',
               explanation_en: "Line 1 of the cover page still prints 'PACIFIC LEGACY TRADING LIMITED' directly above 'HARBOUR VITALITY NUTRITION CO., LIMITED' — a classic template copy-paste error.",
               explanation_zh: '草擬審計報告封面頁第一行仍印有「PACIFIC LEGACY TRADING LIMITED」，緊接在「HARBOUR VITALITY NUTRITION CO., LIMITED」上方，屬典型複製舊模板導致的串戶低級錯誤。',
               why_it_matters_en: 'Severe reputational & PDPO (Cap. 486) confidentiality breach if issued to client, banks, or IRD.',
               why_it_matters_zh: '一旦發予客戶、銀行或稅務局，將構成嚴重聲譽風險及違反《個人資料（私隱）條例》（第486章）與會計師專業保密守則。',
-              source_a_ref: { doc: 'Harbour_Vitality_NAR1_2026_Signed.pdf (Co-Sec Master / 公司秘書主檔)', location: 'Section 1 — Company Name / 公司名稱', excerpt: 'Company Name: HARBOUR VITALITY NUTRITION CO., LIMITED\nCR No.: 3001888 | BR No.: 70018880-000', highlight: 'HARBOUR VITALITY NUTRITION CO., LIMITED' },
-              source_b_ref: { doc: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc', location: 'Cover Page Line 1 / 封面第一行', excerpt: 'PACIFIC LEGACY TRADING LIMITED\nHARBOUR VITALITY NUTRITION CO., LIMITED\nREPORTS AND FINANCIAL STATEMENTS', highlight: 'PACIFIC LEGACY TRADING LIMITED' },
+              source_a_ref: { doc: 'Harbour_Vitality_NAR1_2026_Signed.pdf', location: 'Page 1 · Section 1 · Line 3 (Company Name)', excerpt: 'Company Name: HARBOUR VITALITY NUTRITION CO., LIMITED\nCR No.: 3001888 | BR No.: 70018880-000', highlight: 'HARBOUR VITALITY NUTRITION CO., LIMITED' },
+              source_b_ref: { doc: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc', location: 'Page 1 (Cover Page) · Line 1', excerpt: 'PACIFIC LEGACY TRADING LIMITED\nHARBOUR VITALITY NUTRITION CO., LIMITED\nREPORTS AND FINANCIAL STATEMENTS', highlight: 'PACIFIC LEGACY TRADING LIMITED' },
               redline_before: 'PACIFIC LEGACY TRADING LIMITED\nHARBOUR VITALITY NUTRITION CO., LIMITED',
               redline_after: 'HARBOUR VITALITY NUTRITION CO., LIMITED',
               options: [
@@ -1379,15 +1395,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'harbour-xc-002', code: 'XC-002', rule_layer: 1, severity: 'CRITICAL', category: 'CASTING',
-              doc_ref_en: 'APM (A4) vs. Draft FS (Page 7 Balance Sheet)', doc_ref_zh: '工作底稿 (A4) 對 草擬財務報表（第7頁資產負債表）',
+              doc_ref_en: 'APM-Harbour_Vitality_20260331.xlsx → Tab "A4" · Row 24 (Cell D24)  vs.  Draft FS → Page 7 · Table 2 · Row 16',
+              doc_ref_zh: 'APM-Harbour_Vitality_20260331.xlsx → 分頁「A4」· 第 24 行（儲存格 D24） 對 草擬報表 → 第 7 頁 · 表格 2 · 第 16 行',
               title_en: 'Balance Sheet Net Liabilities Sign Inversion & Accounting Equation Failure',
               title_zh: '資產負債表淨負債正負號顛倒及會計恒等式不符',
-              explanation_en: "Total Assets (HK$18,555,751.88) minus Total Liabilities (HK$22,127,708.13) = Net Liabilities HK$(3,571,956.25), but APM A4 & FS p.7 print positive '3,571,956.25' without brackets.",
-              explanation_zh: '總資產（HK$18,555,751.88）減總負債（HK$22,127,708.13）等於淨負債 HK$(3,571,956.25)，但 A4 底稿及第7頁報表竟以正數「3,571,956.25」列示而未加括號。',
+              explanation_en: "Total Assets (HK$18,555,751.88) minus Total Liabilities (HK$22,127,708.13) = Net Liabilities HK$(3,571,956.25), but APM A4 Row 24 & FS Page 7 Row 16 print positive '3,571,956.25' without brackets.",
+              explanation_zh: '總資產（HK$18,555,751.88）減總負債（HK$22,127,708.13）等於淨負債 HK$(3,571,956.25)，但 A4 分頁第 24 行及第 7 頁報表第 16 行竟以正數「3,571,956.25」列示而未加括號。',
               why_it_matters_en: 'Violates SME-FRS Sec. 4 presentation and misleads banks into reading a Net Liability deficit as positive Net Assets.',
               why_it_matters_zh: '違反 SME-FRS 第4節呈列規定，並會誤導銀行將資不抵債的淨負債誤讀為正數淨資產。',
-              source_a_ref: { doc: 'Deterministic Accounting Equation (Layer 1 / 第1層算術核數)', location: 'Assets − Liabilities = Total Equity', excerpt: 'Total Assets:          HK$18,555,751.88\nLess Total Liabilities: (HK$22,127,708.13)\n= Net Liabilities:     (HK$3,571,956.25)', highlight: '(HK$3,571,956.25)' },
-              source_b_ref: { doc: 'APM Sheet A4 & Draft FS Page 7', location: 'Net (Liabilities)/Assets Line', excerpt: 'NET LIABILITIES:   3,571,956.25  [MISSING BRACKETS]\nAccumulated Losses: (3,581,956.25)', highlight: '3,571,956.25' },
+              source_a_ref: { doc: 'APM-Harbour_Vitality_20260331.xlsx', location: 'Tab "A4" · Rows 14 & 22 (Assets − Liabilities)', excerpt: 'Total Assets (D14):     HK$18,555,751.88\nLess Liabilities (D22): (HK$22,127,708.13)\n= Net Liabilities:      (HK$3,571,956.25)', highlight: '(HK$3,571,956.25)' },
+              source_b_ref: { doc: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc', location: 'Page 7 · Table 2 · Row 16 (also APM Tab "A4" · Row 24 / Cell D24)', excerpt: 'NET LIABILITIES:   3,571,956.25  [MISSING BRACKETS]\nAccumulated Losses: (3,581,956.25)', highlight: '3,571,956.25' },
               redline_before: 'Net liabilities: HK$3,571,956.25',
               redline_after: 'Net liabilities: HK$(3,571,956.25)',
               options: [
@@ -1399,15 +1416,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'harbour-xc-003', code: 'XC-003', rule_layer: 5, severity: 'CRITICAL', category: 'COMPLIANCE',
-              doc_ref_en: "Draft FS Note 3(a) & Independent Auditor's Report", doc_ref_zh: '草擬報表附註 3(a) 及獨立核數師報告',
+              doc_ref_en: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc → Page 9 · Note 3(a) · Line 4',
+              doc_ref_zh: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc → 第 9 頁 · 附註 3(a) · 第 4 行',
               title_en: 'HKSA 570 Going Concern Gap: Net Liabilities HK$3.57M Without Director Support Disclosure',
               title_zh: 'HKSA 570 持續經營披露缺失：淨負債 357 萬港元但附註 3(a) 未披露董事財務支持',
-              explanation_en: "Despite Net Liabilities of HK$(3,571,956.25), Note 3(a) asserts Going Concern with no disclosure of a Director's Letter of Continuing Financial Support.",
-              explanation_zh: '公司於2026年3月31日錄得淨負債 HK$(3,571,956.25)，但附註 3(a) 僅簡單聲明按持續經營基準編製，完全遺漏股東／董事持續財務支持承諾書之披露。',
+              explanation_en: "Despite Net Liabilities of HK$(3,571,956.25), Page 9 Note 3(a) Line 4 asserts Going Concern with no disclosure of a Director's Letter of Continuing Financial Support.",
+              explanation_zh: '公司於2026年3月31日錄得淨負債 HK$(3,571,956.25)，但第 9 頁附註 3(a) 第 4 行僅簡單聲明按持續經營基準編製，完全遺漏股東／董事持續財務支持承諾書之披露。',
               why_it_matters_en: 'Mandatory HKSA 570 (Revised) & AFRD Practice Review critical inspection item.',
               why_it_matters_zh: '屬 HKSA 570（經修訂）強制要求及會計及財務匯報局（AFRD）執業審核重點檢查項目。',
-              source_a_ref: { doc: 'HKSA 570 Going Concern Trigger (Layer 5 / 第5層合規檢查)', location: 'Net Equity < 0 Check', excerpt: "Net Liabilities: HK$(3,571,956.25) < HK$0\nRequired: Director's Letter of Continuing Financial Support + Note 3(a) Disclosure.", highlight: 'HK$(3,571,956.25) < HK$0' },
-              source_b_ref: { doc: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc', location: 'Note 3(a) — Basis of Preparation', excerpt: '3(a) These financial statements have been prepared on a going concern basis.\n[No Director Support disclosure]', highlight: '[No Director Support disclosure]' },
+              source_a_ref: { doc: 'APM-Harbour_Vitality_20260331.xlsx', location: 'Tab "A4" · Row 24 (Net Equity < 0 Trigger)', excerpt: "Net Liabilities: HK$(3,571,956.25) < HK$0\nRequired: Director's Letter of Continuing Financial Support + Note 3(a) Disclosure.", highlight: 'HK$(3,571,956.25) < HK$0' },
+              source_b_ref: { doc: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc', location: 'Page 9 · Note 3(a) · Line 4 (Basis of Preparation)', excerpt: '3(a) These financial statements have been prepared on a going concern basis.\n[No Director Support disclosure]', highlight: '[No Director Support disclosure]' },
               redline_before: 'Note 3(a): These financial statements have been prepared on a going concern basis.',
               redline_after: "Note 3(a): Notwithstanding the Company's net liabilities of HK$3,571,956.25 as at 31 March 2026, these financial statements have been prepared on a going concern basis as the directors/shareholders have confirmed in writing their continuing financial support.",
               options: [
@@ -1419,15 +1437,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'harbour-xc-004', code: 'XC-004', rule_layer: 4, severity: 'HIGH', category: 'NARRATIVE_MISMATCH',
-              doc_ref_en: "APM (C3) vs. Directors' Report & Note 2 vs. Revenue (RA)", doc_ref_zh: '計劃備忘錄 (C3) 對 董事報告／附註2 對 收入底稿 (RA)',
+              doc_ref_en: 'APM-Harbour_Vitality_20260331.xlsx → Tab "C3" · Row 9 (Cell B9) & Draft FS → Page 1 · Line 12',
+              doc_ref_zh: 'APM-Harbour_Vitality_20260331.xlsx → 分頁「C3」· 第 9 行（B9）及 草擬報表 → 第 1 頁 · 第 12 行',
               title_en: "Principal Activity Contradiction: 'Dormant' / 'Consultancy' vs. HK$77.15M E-Commerce Revenue",
               title_zh: '主要業務嚴重矛盾：C3 稱「不活動」、附註稱「顧問服務」，但實際錄得 7,715 萬跨境電商收入',
-              explanation_en: "APM C3 states 'dormant' and Directors' Report/Note 2 state 'general trading and providing consultancy service', contradicting RA showing HK$77.15M cross-border e-commerce nutrition trading.",
-              explanation_zh: 'APM C3 寫明公司「不活動 (dormant)」，董事報告及附註2寫「一般貿易及顧問服務」，但收入明細表 (RA) 顯示公司實際有 HK$77,150,420 跨境電商營養品銷售（零顧問費收入）。',
+              explanation_en: "APM C3 Row 9 states 'dormant' and Directors' Report (Page 1 Line 12) / Note 2 (Page 9 Line 2) state 'general trading and providing consultancy service', contradicting RA showing HK$77.15M cross-border e-commerce nutrition trading.",
+              explanation_zh: 'APM 分頁 C3 第 9 行寫明公司「不活動 (dormant)」，董事報告（第 1 頁第 12 行）及附註 2 寫「一般貿易及顧問服務」，但收入明細表 (RA) 顯示公司實際有 HK$77,150,420 跨境電商營養品銷售（零顧問費收入）。',
               why_it_matters_en: 'Triggers IRD source-of-profits queries and violates HKSA 720 consistency requirements.',
               why_it_matters_zh: '極易引致稅務局查詢業務性質及利潤來源，並違反 HKSA 720 其他資料一致性準則。',
-              source_a_ref: { doc: 'APM Sheet RA — Revenue Schedule', location: 'Audited Revenue Breakdown', excerpt: 'Cross-border e-commerce nutrition sales: HK$77,150,420.00 (100%)\nConsultancy Service Income: HK$0.00 (0%)', highlight: 'HK$77,150,420.00 (100%)' },
-              source_b_ref: { doc: "APM C3 & Draft FS Directors' Report / Note 2", location: 'Principal Activity Description', excerpt: "APM C3: 'dormant'\nDraft FS Note 2: 'general trading and providing consultancy service'", highlight: 'dormant / providing consultancy service' },
+              source_a_ref: { doc: 'APM-Harbour_Vitality_20260331.xlsx', location: 'Tab "RA" · Row 6 (Cells A6:D6 — Audited Revenue)', excerpt: 'Cross-border e-commerce nutrition sales: HK$77,150,420.00 (100%)\nConsultancy Service Income: HK$0.00 (0%)', highlight: 'HK$77,150,420.00 (100%)' },
+              source_b_ref: { doc: 'APM-Harbour_Vitality_20260331.xlsx & Draft FS', location: 'APM Tab "C3" · Row 9 (B9) & Draft FS Page 1 · Line 12 / Page 9 · Note 2', excerpt: "APM C3 (Row 9): 'dormant'\nDraft FS Note 2 (Page 9): 'general trading and providing consultancy service'", highlight: 'dormant / providing consultancy service' },
               redline_before: 'Principal activity: general trading and providing consultancy service (APM C3: dormant).',
               redline_after: 'Principal activity: cross-border e-commerce trading of nutrition and health supplement products.',
               options: [
@@ -1439,15 +1458,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'harbour-xc-005', code: 'XC-005', rule_layer: 5, severity: 'HIGH', category: 'COMPLIANCE',
-              doc_ref_en: 'APM (C8 Materiality) vs. Adjusted P&L (A4-1)', doc_ref_zh: '重要性水平計算表 (C8) 對 經調整損益表 (A4-1)',
+              doc_ref_en: 'APM-Harbour_Vitality_20260331.xlsx → Tab "C8" · Row 12 (Cell C12)  vs.  Tab "A4-1" · Row 19',
+              doc_ref_zh: 'APM-Harbour_Vitality_20260331.xlsx → 分頁「C8」· 第 12 行（C12） 對 分頁「A4-1」· 第 19 行',
               title_en: 'HKSA 320 Materiality Guardrail Breach: Materiality HK$2.315M > Adjusted PBT HK$2.00M',
               title_zh: 'HKSA 320 重要性水平越界：整體重要性 231.5 萬港元高於除稅前溢利 200 萬港元',
-              explanation_en: "Overall Materiality on C8 (HK$2,315,000 at 3% of revenue) exceeds the company's Adjusted PBT of HK$2,000,000 (115.8% of PBT).",
-              explanation_zh: 'C8 底稿按營業額 3% 計算出整體重要性 HK$2,315,000，已超過全年除稅前溢利 HK$2,000,000（達 PBT 的 115.8%）。',
+              explanation_en: "Overall Materiality on Tab C8 Row 12 (HK$2,315,000 at 3% of revenue) exceeds the company's Adjusted PBT on Tab A4-1 Row 19 (HK$2,000,000; 115.8% of PBT).",
+              explanation_zh: 'C8 分頁第 12 行按營業額 3% 計算出整體重要性 HK$2,315,000，已超過 A4-1 分頁第 19 行全年除稅前溢利 HK$2,000,000（達 PBT 的 115.8%）。',
               why_it_matters_en: 'Under HKSA 320, materiality above PBT risks missing misstatements that turn profit into loss.',
               why_it_matters_zh: '根據 HKSA 320 及事務所質控政策，重要性高於稅前溢利可能導致漏查足以令盈轉虧的重大錯報。',
-              source_a_ref: { doc: 'APM Sheet A4-1 — Adjusted P&L', location: 'Profit Before Taxation', excerpt: 'Adjusted Revenue: HK$77,150,420.00\nAdjusted PBT: HK$2,000,000.00\nDefensible Benchmark: 5%–10% of PBT (HK$100,000–200,000)', highlight: 'Adjusted PBT: HK$2,000,000.00' },
-              source_b_ref: { doc: 'APM Sheet C8 — Materiality', location: 'Overall Materiality', excerpt: '3% of Revenue = HK$2,315,000 (EXCEEDS PBT BY HK$315,000)', highlight: 'HK$2,315,000' },
+              source_a_ref: { doc: 'APM-Harbour_Vitality_20260331.xlsx', location: 'Tab "A4-1" · Row 19 (Cell D19 — Adjusted PBT)', excerpt: 'Adjusted Revenue: HK$77,150,420.00\nAdjusted PBT (D19): HK$2,000,000.00\nDefensible Benchmark: 5%–10% of PBT (HK$100,000–200,000)', highlight: 'Adjusted PBT (D19): HK$2,000,000.00' },
+              source_b_ref: { doc: 'APM-Harbour_Vitality_20260331.xlsx', location: 'Tab "C8" · Row 12 (Cell C12 — Overall Materiality)', excerpt: '3% of Revenue = HK$2,315,000 (EXCEEDS PBT BY HK$315,000)', highlight: 'HK$2,315,000' },
               redline_before: 'C8 Overall Materiality: HK$2,315,000 (3% of Turnover)',
               redline_after: 'C8 Overall Materiality: HK$200,000 (10% of Adjusted PBT; PM HK$150,000)',
               options: [
@@ -1459,15 +1479,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'harbour-xc-006', code: 'XC-006', rule_layer: 5, severity: 'HIGH', category: 'COMPLIANCE',
-              doc_ref_en: 'APM (RPT) & Draft FS Note 12', doc_ref_zh: '關連方底稿 (RPT) 及草擬報表附註 12',
+              doc_ref_en: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc → Page 12 · Note 12 · Line 3  &  APM Tab "RPT" · Row 5',
+              doc_ref_zh: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc → 第 12 頁 · 附註 12 · 第 3 行 及 APM 分頁「RPT」· 第 5 行',
               title_en: 'SME-FRS Sec. 20 Related Party Completeness: Blank RPT Disclosure for Harbour Vitality Shenzhen',
               title_zh: 'SME-FRS 第20節關連方披露遺漏：海港活力（深圳）關連採購未披露',
-              explanation_en: 'Note 12 and APM RPT are blank despite HK$54.28M recurring inventory purchases from common-control entity Harbour Vitality (Shenzhen) Supply Co., Ltd.',
-              explanation_zh: '附註 12 及 RPT 工作底稿為空白，但採購明細表 (RA) 顯示公司向受共同控制的海港活力（深圳）供應有限公司採購達 HK$54,280,000 及年末應付款 HK$14,820,000。',
+              explanation_en: 'Page 12 Note 12 and APM Tab RPT Row 5 are blank despite HK$54.28M recurring inventory purchases on APM Tab RA Row 14 from common-control entity Harbour Vitality (Shenzhen) Supply Co., Ltd.',
+              explanation_zh: '第 12 頁附註 12 及 APM 分頁 RPT 第 5 行為空白，但採購明細表 (RA 第 14 行) 顯示公司向受共同控制的海港活力（深圳）供應有限公司採購達 HK$54,280,000 及年末應付款 HK$14,820,000。',
               why_it_matters_en: 'Mandatory disclosure under SME-FRS Section 20 and Cap. 622.',
               why_it_matters_zh: '屬 SME-FRS 第20節及《公司條例》（第622章）強制披露項目。',
-              source_a_ref: { doc: 'APM Sheet RA — Purchase Concentration', location: 'Top Supplier', excerpt: 'Harbour Vitality (Shenzhen) Supply Co., Ltd. (Common Control)\nFY26 Purchases: HK$54,280,000 | Payable: HK$14,820,000', highlight: 'Harbour Vitality (Shenzhen) Supply Co., Ltd.' },
-              source_b_ref: { doc: 'Draft FS Note 12 & APM RPT', location: 'Related Party Transactions', excerpt: 'Note 12 Related Party Transactions: [BLANK / NIL]', highlight: '[BLANK / NIL]' },
+              source_a_ref: { doc: 'APM-Harbour_Vitality_20260331.xlsx', location: 'Tab "RA" · Row 14 (Cells A14:E14 — Top Supplier)', excerpt: 'Harbour Vitality (Shenzhen) Supply Co., Ltd. (Common Control)\nFY26 Purchases: HK$54,280,000 | Payable: HK$14,820,000', highlight: 'Harbour Vitality (Shenzhen) Supply Co., Ltd.' },
+              source_b_ref: { doc: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc', location: 'Page 12 · Note 12 · Line 3 (also APM Tab "RPT" · Row 5)', excerpt: 'Note 12 Related Party Transactions: [BLANK / NIL]', highlight: '[BLANK / NIL]' },
               redline_before: 'Note 12 Related Party Transactions: None.',
               redline_after: 'Note 12 Related Party Transactions: Purchases of HK$54,280,000 from related company Harbour Vitality (Shenzhen) Supply Co., Ltd. (common control); year-end unsecured payable balance HK$14,820,000.',
               options: [
@@ -1478,15 +1499,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'harbour-xc-007', code: 'XC-007', rule_layer: 2, severity: 'MEDIUM', category: 'TIE_OUT',
-              doc_ref_en: 'Draft FS Pages 6–8 (Embedded OLE Objects)', doc_ref_zh: '草擬報表第 6–8 頁（靜態嵌入 Excel 物件）',
+              doc_ref_en: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc → Pages 6, 7, 8 · Tables 1–3 (OLE Objects)',
+              doc_ref_zh: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc → 第 6、7、8 頁 · 表格 1–3（靜態嵌入物件）',
               title_en: "Broken Static Embedded Objects ('EMBED Excel.Sheet.8') Blocking Automated Tie-Outs",
               title_zh: '損毀的靜態嵌入物件（EMBED Excel.Sheet.8）導致無法自動勾稽對數',
               explanation_en: "Pages 6–8 rely on 3 legacy static 'EMBED Excel.Sheet.8' OLE objects, breaking automated tie-outs and IRD iXBRL tagging.",
               explanation_zh: '草擬 Word 報表第 6–8 頁仍使用 3 個舊式靜態「EMBED Excel.Sheet.8」嵌入物件，令系統無法自動核數對數，亦會導致 iXBRL 轉換出錯。',
               why_it_matters_en: 'Static OLE objects drift out of sync with APM adjustments and corrupt PDF/iXBRL exports.',
               why_it_matters_zh: '靜態嵌入表格容易與最新審計調整脫節，並引致 PDF 及稅務局 iXBRL 匯出格式錯亂。',
-              source_a_ref: { doc: 'Canonical Engagement Graph', location: 'Native Structured Tables', excerpt: 'Native Word tables dynamically generated from Golden Master APM A4 / A4-1.', highlight: 'Native Structured Tables' },
-              source_b_ref: { doc: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc', location: 'Pages 6, 7, 8', excerpt: '{ EMBED Excel.Sheet.8 } — 3 static binary OLE objects.', highlight: 'EMBED Excel.Sheet.8' },
+              source_a_ref: { doc: 'APM-Harbour_Vitality_20260331.xlsx', location: 'Tabs "A4" & "A4-1" (Live Native Formulas)', excerpt: 'Native Word tables dynamically generated from Golden Master APM A4 / A4-1.', highlight: 'Native Word tables' },
+              source_b_ref: { doc: '1. Audit Report-Harbour_Vitality_FY2026_Draft.doc', location: 'Page 6 · Line 5, Page 7 · Line 4 & Page 8 · Line 4 (Tables 1–3)', excerpt: '{ EMBED Excel.Sheet.8 } — 3 static binary OLE objects.', highlight: 'EMBED Excel.Sheet.8' },
               redline_before: '[Static EMBED Excel.Sheet.8 objects on Pages 6–8]',
               redline_after: '[Native Word Tables dynamically linked to Golden Master APM A4 / A4-1]',
               options: [
@@ -1565,15 +1587,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           findings: [
             {
               id: 'fid-xc-101', code: 'XC-101', rule_layer: 1, severity: 'CRITICAL', category: 'CASTING',
-              doc_ref_en: 'FS 26.pdf — Note 9 (Changes in Equity)', doc_ref_zh: 'FS 26.pdf — 附註 9（權益變動表）',
+              doc_ref_en: 'FS 26.pdf → Page 12 · Note 9 (Changes in Equity) · Table 1 · Row 5',
+              doc_ref_zh: 'FS 26.pdf → 第 12 頁 · 附註 9（權益變動表）· 表格 1 · 第 5 行',
               title_en: "Note 9 Equity Glitch: Blank FY26 Share Capital & Typo Total Equity '1.132,368'",
               title_zh: '附註 9 權益表錯漏：2026 股本留白，總權益誤印為「1.132,368」（小數點誤代千分位逗號）',
-              explanation_en: "Note 9 leaves FY2026 Share Capital blank (should be HK$1) and prints Total Equity as '1.132,368' (period instead of comma; should be '1,132,368').",
-              explanation_zh: '附註 9（權益變動表）中 2026 年度股本欄留空（應為 1），且總權益誤將千分位逗號打成小數點「1.132,368」（應為「1,132,368」）。',
+              explanation_en: "Page 12 Note 9 Row 5 leaves FY2026 Share Capital blank (should be HK$1) and prints Total Equity as '1.132,368' (period instead of comma; should be '1,132,368').",
+              explanation_zh: '第 12 頁附註 9（權益變動表）第 5 行中 2026 年度股本欄留空（應為 1），且總權益誤將千分位逗號打成小數點「1.132,368」（應為「1,132,368」）。',
               why_it_matters_en: 'Breaks horizontal equity cross-footing (0 + 1,132,367 ≠ 1,132,368) and fails IRD iXBRL numeric validation.',
               why_it_matters_zh: '破壞橫向權益加總平衡（0 + 1,132,367 ≠ 1,132,368），並會令稅務局 iXBRL / eTAX 系統驗證失敗。',
-              source_a_ref: { doc: 'Canonical Balance Sheet & Locked FY25 Vault', location: 'Equity Reconciliation', excerpt: 'Share Capital: HK$1\nRetained Earnings: HK$1,132,367\nTotal Equity: HK$1,132,368', highlight: 'HK$1,132,368' },
-              source_b_ref: { doc: 'FS 26.pdf (Note 9 — Changes in Equity)', location: 'As at 31 Mar 2026', excerpt: 'Share Capital: [BLANK]\nRetained Earnings: 1,132,367\nTotal Equity: 1.132,368', highlight: '1.132,368' },
+              source_a_ref: { doc: 'FS 26.pdf (Balance Sheet) & Locked FY25 Vault', location: 'Page 6 · Balance Sheet · Row 15 (Equity Reconciliation)', excerpt: 'Share Capital: HK$1\nRetained Earnings: HK$1,132,367\nTotal Equity: HK$1,132,368', highlight: 'HK$1,132,368' },
+              source_b_ref: { doc: 'FS 26.pdf', location: 'Page 12 · Note 9 · Table 1 · Row 5 (As at 31 Mar 2026)', excerpt: 'Share Capital: [BLANK]\nRetained Earnings: 1,132,367\nTotal Equity: 1.132,368', highlight: '1.132,368' },
               redline_before: 'Share Capital: [blank] | Total Equity: 1.132,368',
               redline_after: 'Share Capital: 1 | Total Equity: 1,132,368',
               options: [
@@ -1584,15 +1607,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'fid-xc-102', code: 'XC-102', rule_layer: 3, severity: 'CRITICAL', category: 'ROLL_FORWARD',
-              doc_ref_en: 'FY2026 Comparative vs. Locked FY2025 Vault', doc_ref_zh: '2026 比較欄 對 已鎖定 2025 歷史庫存',
+              doc_ref_en: 'FS 26.pdf → Page 12 · Note 9 · Row 5 (Share Capital)  vs.  Locked FY2025 Vault',
+              doc_ref_zh: 'FS 26.pdf → 第 12 頁 · 附註 9 · 第 5 行（股本） 對 已鎖定 2025 歷史庫存',
               title_en: 'Roll-Forward Vault Verification: FY26 Share Capital Omitted vs. Locked FY25 Closing (HK$1)',
               title_zh: '跨年度歷史庫存承前核對：2025 已鎖定股本（HK$1）未正確結轉至 2026 附註 9 期末欄',
-              explanation_en: 'Layer 3 auto-check against Locked FY2025 Vault confirms all comparative P&L/BS figures tie 100%, but FY25 Closing Share Capital (HK$1) failed to roll forward into FY26 Note 9 closing column.',
-              explanation_zh: '第3層系統自動比對已鎖定之 2025 年簽署報表庫存，確認損益表及資產負債表比較數字 100% 吻合，但發現 2025 期末股本（HK$1）未有結轉至 2026 附註 9 期末欄。',
+              explanation_en: 'Layer 3 auto-check against Locked FY2025 Vault confirms all comparative P&L/BS figures tie 100%, but FY25 Closing Share Capital (HK$1) failed to roll forward into Page 12 Note 9 Row 5 closing column.',
+              explanation_zh: '第3層系統自動比對已鎖定之 2025 年簽署報表庫存，確認損益表及資產負債表比較數字 100% 吻合，但發現 2025 期末股本（HK$1）未有結轉至第 12 頁附註 9 第 5 行期末欄。',
               why_it_matters_en: 'Enforces multi-year continuity across signed statutory filings.',
               why_it_matters_zh: '確保跨年度已簽署法定財務報表的期初期末餘額絕對連貫。',
-              source_a_ref: { doc: 'Locked FY2025 Vault (Signed 18 Aug 2025)', location: 'Closing Equity', excerpt: 'FY25 Closing Share Capital: HK$1.00\nFY25 Closing Retained Earnings: HK$629,017.00', highlight: 'FY25 Closing Share Capital: HK$1.00' },
-              source_b_ref: { doc: 'FS 26.pdf — Note 9 Roll-Forward', location: 'FY26 Closing Column', excerpt: 'FY25 Comparative Share Capital: HK$1.00 (Matched)\nFY26 Closing Share Capital: [BLANK / 0.00]', highlight: '[BLANK / 0.00]' },
+              source_a_ref: { doc: 'Locked FY2025 Vault (Signed 18 Aug 2025)', location: 'Balance Sheet · Equity Closing (Share Capital)', excerpt: 'FY25 Closing Share Capital: HK$1.00\nFY25 Closing Retained Earnings: HK$629,017.00', highlight: 'FY25 Closing Share Capital: HK$1.00' },
+              source_b_ref: { doc: 'FS 26.pdf', location: 'Page 12 · Note 9 · Table 1 · Row 5 (FY26 Closing Column)', excerpt: 'FY25 Comparative Share Capital: HK$1.00 (Matched)\nFY26 Closing Share Capital: [BLANK / 0.00]', highlight: '[BLANK / 0.00]' },
               redline_before: 'FY26 Closing Share Capital: [blank] (Vault Opening: 1)',
               redline_after: 'FY26 Closing Share Capital: 1 (100% Tied to Locked FY25 Vault)',
               options: [
@@ -1603,15 +1627,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'fid-xc-103', code: 'XC-103', rule_layer: 2, severity: 'HIGH', category: 'TIE_OUT',
-              doc_ref_en: 'Apex_Advisory_FY26_Profits_Tax_Comp.pdf (Page 1)', doc_ref_zh: 'Apex Advisory 2026 利得稅計算表（第1頁）',
+              doc_ref_en: 'Apex_Advisory_FY26_Profits_Tax_Comp.pdf → Page 1 · Line 3 (IRD No.) & Line 19 (Net Tax)',
+              doc_ref_zh: 'Apex_Advisory_FY26_Profits_Tax_Comp.pdf → 第 1 頁 · 第 3 行（稅號）及 第 19 行（應繳稅款）',
               title_en: "Tax Comp Typo '41.983' & BR No. (70019990-000) Listed as IRD File No.",
               title_zh: '稅表錯漏：淨應繳利得稅誤印「41.983」，且將商業登記證號（70019990-000）誤作稅務檔案編號',
-              explanation_en: "Net Profits Tax is printed as '41.983' (should be '41,983'), and the BR number '70019990-000' is printed in the IRD File No. field instead of '23/10099902'.",
-              explanation_zh: '利得稅計算表兩處低級錯誤：(1) 應繳稅款誤印為「41.983」（應為「41,983」）；(2) 頁首將商業登記證號「70019990-000」誤填入稅務局檔案編號欄（正確應為「23/10099902」）。',
+              explanation_en: "Page 1 Line 19 prints Net Profits Tax as '41.983' (should be '41,983'), and Page 1 Line 3 prints BR number '70019990-000' in the IRD File No. field instead of '23/10099902'.",
+              explanation_zh: '利得稅計算表第 1 頁兩處低級錯誤：(1) 第 19 行應繳稅款誤印為「41.983」（應為「41,983」）；(2) 第 3 行將商業登記證號「70019990-000」誤填入稅務局檔案編號欄（正確應為「23/10099902」）。',
               why_it_matters_en: 'IRD eTAX / BIR51 rejects mismatched File Numbers and the period typo understates tax by 1,000x.',
               why_it_matters_zh: '稅務局 eTAX／BIR51 會因檔案編號錯誤而退件，而小數點誤植更令印出稅款縮小一千倍。',
-              source_a_ref: { doc: 'Client Master & Audited FS Note 6', location: 'IRD Master & Current Tax', excerpt: 'IRD File No.: 23/10099902 (BR: 70019990-000)\nHK Profits Tax Provision: HK$41,983', highlight: '23/10099902 / HK$41,983' },
-              source_b_ref: { doc: 'Apex_Advisory_FY26_Profits_Tax_Comp.pdf', location: 'Header & Tax Line', excerpt: 'IRD File No.: 70019990-000 [BR NO.]\nNet Tax Payable: 41.983 [PERIOD TYPO]', highlight: '70019990-000 / 41.983' },
+              source_a_ref: { doc: 'FS 26.pdf (Note 6) & Client Master', location: 'Page 10 · Note 6 · Line 5 (HK Profits Tax Provision)', excerpt: 'IRD File No.: 23/10099902 (BR: 70019990-000)\nHK Profits Tax Provision: HK$41,983', highlight: '23/10099902 / HK$41,983' },
+              source_b_ref: { doc: 'Apex_Advisory_FY26_Profits_Tax_Comp.pdf', location: 'Page 1 · Line 3 (Header) & Line 19 (Net Tax Payable)', excerpt: 'Line 3 — IRD File No.: 70019990-000 [BR NO.]\nLine 19 — Net Tax Payable: 41.983 [PERIOD TYPO]', highlight: '70019990-000 / 41.983' },
               redline_before: 'IRD File No.: 70019990-000 | Net Tax Payable: 41.983',
               redline_after: 'IRD File No.: 23/10099902 | Net Tax Payable: 41,983',
               options: [
@@ -1622,15 +1647,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'fid-xc-104', code: 'XC-104', rule_layer: 4, severity: 'HIGH', category: 'COMPLIANCE',
-              doc_ref_en: 'FS 26.pdf — Note 8 (Share Capital)', doc_ref_zh: 'FS 26.pdf — 附註 8（股本）',
+              doc_ref_en: 'FS 26.pdf → Page 11 · Note 8 (Share Capital) · Line 4',
+              doc_ref_zh: 'FS 26.pdf → 第 11 頁 · 附註 8（股本）· 第 4 行',
               title_en: "Outdated Cap. 32 Par-Value Wording & Plural Typo: '1 ordinary shares of $1.00 each'",
               title_zh: '過時舊公司條例（第32章）面值字眼及語法錯誤：「1 ordinary shares of $1.00 each」',
-              explanation_en: "Note 8 prints '1 ordinary shares of $1.00 each' — par value was abolished in Hong Kong under Cap. 622 s.135 in 2014, and '1 shares' is grammatically wrong.",
-              explanation_zh: '附註 8 寫「1 ordinary shares of $1.00 each」——香港早於 2014 年實施新《公司條例》（第622章第135條）廢除股份面值制度，且「1 shares」單複數語法錯誤。',
+              explanation_en: "Page 11 Note 8 Line 4 prints '1 ordinary shares of $1.00 each' — par value was abolished in Hong Kong under Cap. 622 s.135 in 2014, and '1 shares' is grammatically wrong.",
+              explanation_zh: '第 11 頁附註 8 第 4 行寫「1 ordinary shares of $1.00 each」——香港早於 2014 年實施新《公司條例》（第622章第135條）廢除股份面值制度，且「1 shares」單複數語法錯誤。',
               why_it_matters_en: 'Direct statutory non-compliance with Cap. 622 s.135 cited in HKICPA/AFRD reviews.',
               why_it_matters_zh: '違反《公司條例》（第622章）第135條無面值制度，屬香港會計師公會／會財局執業審核常見違規項。',
-              source_a_ref: { doc: 'Companies Ordinance (Cap. 622) s.135', location: 'No-Par Value Regime', excerpt: 'Issued and fully paid: 1 ordinary share — HK$1 (no par value)', highlight: '1 ordinary share' },
-              source_b_ref: { doc: 'FS 26.pdf (Note 8 — Share Capital)', location: 'Page 11, Note 8', excerpt: '1 ordinary shares of $1.00 each ........ HK$1', highlight: '1 ordinary shares of $1.00 each' },
+              source_a_ref: { doc: 'Companies Ordinance (Cap. 622) s.135', location: 'Mandatory No-Par Value Regime', excerpt: 'Issued and fully paid: 1 ordinary share — HK$1 (no par value)', highlight: '1 ordinary share' },
+              source_b_ref: { doc: 'FS 26.pdf', location: 'Page 11 · Note 8 · Line 4 (Share Capital)', excerpt: '1 ordinary shares of $1.00 each ........ HK$1', highlight: '1 ordinary shares of $1.00 each' },
               redline_before: '1 ordinary shares of $1.00 each',
               redline_after: '1 ordinary share (no par value under Cap. 622)',
               options: [
@@ -1641,15 +1667,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'fid-xc-105', code: 'XC-105', rule_layer: 4, severity: 'MEDIUM', category: 'GHOST_CLIENT',
-              doc_ref_en: 'FS 26.pdf — Note 2(d) (Accounting Policies)', doc_ref_zh: 'FS 26.pdf — 附註 2(d)（會計政策）',
+              doc_ref_en: 'FS 26.pdf → Page 8 · Note 2(d) · Line 11 (Accounting Policies)',
+              doc_ref_zh: 'FS 26.pdf → 第 8 頁 · 附註 2(d) · 第 11 行（會計政策）',
               title_en: "SME-FRS Template Artifact: Note 2(d) References 'Cash Flow Statement'",
               title_zh: 'SME-FRS 模板殘留：附註 2(d) 錯誤提及「現金流量表 (cash flow statement)」',
-              explanation_en: "Note 2(d) references 'for the purpose of the cash flow statement', even though SME-FRS financial statements omit a Cash Flow Statement.",
-              explanation_zh: '附註 2(d) 提及「就現金流量表而言 (for the purpose of the cash flow statement)」，但採用 SME-FRS 編製的財務報表並不包含現金流量表。',
+              explanation_en: "Page 8 Note 2(d) Line 11 references 'for the purpose of the cash flow statement', even though SME-FRS financial statements omit a Cash Flow Statement.",
+              explanation_zh: '第 8 頁附註 2(d) 第 11 行提及「就現金流量表而言 (for the purpose of the cash flow statement)」，但採用 SME-FRS 編製的財務報表並不包含現金流量表。',
               why_it_matters_en: 'Indicates uncleaned copy-paste from a full HKFRS template.',
               why_it_matters_zh: '顯示從全套 HKFRS 模板複製貼上時未作清理，造成附註前後矛盾。',
-              source_a_ref: { doc: 'SME-FRS Framework Hygiene', location: 'Section 1', excerpt: 'Cash Flow Statement is omitted under SME-FRS.', highlight: 'omitted under SME-FRS' },
-              source_b_ref: { doc: 'FS 26.pdf (Note 2(d))', location: 'Page 8', excerpt: 'Cash and cash equivalents ... for the purpose of the cash flow statement.', highlight: 'for the purpose of the cash flow statement' },
+              source_a_ref: { doc: 'SME-FRS Framework Hygiene', location: 'SME-FRS Section 1 (Required Statements)', excerpt: 'Cash Flow Statement is omitted under SME-FRS.', highlight: 'omitted under SME-FRS' },
+              source_b_ref: { doc: 'FS 26.pdf', location: 'Page 8 · Note 2(d) · Line 11', excerpt: 'Cash and cash equivalents ... for the purpose of the cash flow statement.', highlight: 'for the purpose of the cash flow statement' },
               redline_before: 'Cash and cash equivalents comprise cash at bank and on hand for the purpose of the cash flow statement.',
               redline_after: 'Cash and cash equivalents comprise cash at bank and on hand, demand deposits with banks, and short-term highly liquid investments.',
               options: [
@@ -1660,15 +1687,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'fid-xc-106', code: 'XC-106', rule_layer: 6, severity: 'MEDIUM', category: 'GRAMMAR',
-              doc_ref_en: "FS 26.pdf — Pages 3 & 4 (Auditor's Report)", doc_ref_zh: 'FS 26.pdf — 第3及第4頁（獨立核數師報告）',
+              doc_ref_en: "FS 26.pdf → Page 3 · Line 1 & Line 18  vs.  Page 4 · Line 1 & Line 6",
+              doc_ref_zh: 'FS 26.pdf → 第 3 頁 · 第 1 及 18 行 對 第 4 頁 · 第 1 及 6 行',
               title_en: "Singular/Plural Inconsistency: 'AUDITORS'' vs 'AUDITOR'S' & 'directors are' vs 'director is'",
               title_zh: '單複數前後不一致：第3頁印「AUDITORS\'」及「directors are」，第4頁改印「AUDITOR\'S」及「director is」',
-              explanation_en: "Alternates between 'INDEPENDENT AUDITORS' REPORT' (p.3) and 'INDEPENDENT AUDITOR'S REPORT' (p.4), and mixes 'directors are' with 'director is' despite having a Sole Director (WONG Ka Man).",
-              explanation_zh: '核數師報告標題在第3頁與第4頁交替出現複數「AUDITORS\'」及單數「AUDITOR\'S」，且內文混用「directors are」與「director is」，而 NAR1 顯示公司僅有一名唯一董事（WONG Ka Man）。',
+              explanation_en: "Alternates between 'INDEPENDENT AUDITORS' REPORT' (Page 3 Line 1) and 'INDEPENDENT AUDITOR'S REPORT' (Page 4 Line 1), and mixes 'directors are' with 'director is' despite having a Sole Director (WONG Ka Man).",
+              explanation_zh: '核數師報告標題在第 3 頁第 1 行與第 4 頁第 1 行交替出現複數「AUDITORS\'」及單數「AUDITOR\'S」，且內文混用「directors are」與「director is」，而 NAR1 顯示公司僅有一名唯一董事（WONG Ka Man）。',
               why_it_matters_en: 'Undermines partner credibility and HKSA 700 title consistency.',
               why_it_matters_zh: '影響執業會計師報告專業形象，且未統一遵循 HKSA 700 標準標題。',
-              source_a_ref: { doc: 'Apex_Advisory_NAR1_2026.pdf & HKSA 700', location: 'Sole Director & Standard Title', excerpt: "Sole Director: WONG Ka Man (Count = 1)\nStandard Title: INDEPENDENT AUDITOR'S REPORT", highlight: "INDEPENDENT AUDITOR'S REPORT" },
-              source_b_ref: { doc: 'FS 26.pdf (Pages 3 & 4)', location: 'Headings & Responsibility', excerpt: "p.3: INDEPENDENT AUDITORS' REPORT ... directors are\np.4: INDEPENDENT AUDITOR'S REPORT ... director is", highlight: "AUDITORS' / directors are" },
+              source_a_ref: { doc: 'Apex_Advisory_NAR1_2026.pdf', location: 'Page 2 · Section 5 · Line 4 (Sole Director = 1)', excerpt: "Sole Director: WONG Ka Man (Count = 1)\nStandard Title: INDEPENDENT AUDITOR'S REPORT", highlight: "INDEPENDENT AUDITOR'S REPORT" },
+              source_b_ref: { doc: 'FS 26.pdf', location: 'Page 3 · Lines 1 & 18 vs. Page 4 · Lines 1 & 6', excerpt: "p.3 L1/18: INDEPENDENT AUDITORS' REPORT ... directors are\np.4 L1/6: INDEPENDENT AUDITOR'S REPORT ... director is", highlight: "AUDITORS' / directors are" },
               redline_before: "INDEPENDENT AUDITORS' REPORT ... the directors are responsible",
               redline_after: "INDEPENDENT AUDITOR'S REPORT ... the sole director is responsible",
               options: [
@@ -1679,15 +1707,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             },
             {
               id: 'fid-xc-107', code: 'XC-107', rule_layer: 6, severity: 'LOW', category: 'GRAMMAR',
-              doc_ref_en: 'Apex - DN NAR1 2026.pdf (Debit Note)', doc_ref_zh: 'Apex - DN NAR1 2026.pdf（收費單）',
+              doc_ref_en: 'Apex - DN NAR1 2026.pdf → Page 1 · Footer · Line 22',
+              doc_ref_zh: 'Apex - DN NAR1 2026.pdf → 第 1 頁 · 頁尾 · 第 22 行',
               title_en: "Client-Facing Billing Grammar Typo: 'Please made cheque payable to...'",
               title_zh: '客戶收費單英文語法錯字：「Please made cheque payable to...」',
-              explanation_en: "Debit note prints 'Please made cheque payable to...' instead of 'Please make cheque payable to...'.",
-              explanation_zh: '隨附之 NAR1 週年申報表收費單頁尾印有英文語法錯誤「Please made cheque payable to...」（正確應為「Please make cheque payable to...」）。',
+              explanation_en: "Page 1 Footer Line 22 of the debit note prints 'Please made cheque payable to...' instead of 'Please make cheque payable to...'.",
+              explanation_zh: '隨附之 NAR1 週年申報表收費單第 1 頁頁尾第 22 行印有英文語法錯誤「Please made cheque payable to...」（正確應為「Please make cheque payable to...」）。',
               why_it_matters_en: 'Polishes every client-facing firm document.',
               why_it_matters_zh: '確保每份發予客戶的收費單及文件皆專業無誤。',
-              source_a_ref: { doc: 'Firm Proofing Standard', location: 'Payment Footer', excerpt: 'Please make cheque payable to [Firm Name].', highlight: 'Please make cheque' },
-              source_b_ref: { doc: 'Apex - DN NAR1 2026.pdf', location: 'Footer', excerpt: 'Please made cheque payable to...', highlight: 'Please made cheque' },
+              source_a_ref: { doc: 'Firm Proofing Standard', location: 'Payment Footer Standard', excerpt: 'Please make cheque payable to [Firm Name].', highlight: 'Please make cheque' },
+              source_b_ref: { doc: 'Apex - DN NAR1 2026.pdf', location: 'Page 1 · Footer · Line 22', excerpt: 'Please made cheque payable to...', highlight: 'Please made cheque' },
               redline_before: 'Please made cheque payable to...',
               redline_after: 'Please make cheque payable to...',
               options: [
@@ -2235,21 +2264,121 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     return 'OTHER';
   }
 
+  // =========================================================================
+  // 5A. EXACT FILE / PAGE / TAB / TABLE / ROW / CELL LOCATION TRACKER
+  // =========================================================================
+  const LOC_MARKER_RX = /^\[(?:Page|Sheet|ExcelRow|Table|WordSection):[^\]]+\]$/;
+
+  function parseDocumentLineMap(rawText) {
+    const rawLines = String(rawText || '').split(/\r?\n/);
+    const entries = [];
+    let currentPage = null;
+    let currentSheet = '';
+    let currentTable = null;
+    let currentWordSec = '';
+    let localLine = 0;
+    let tableRow = 0;
+    let pendingExcelRow = null; // { row: N, cells: 'A2:C2' }
+    let charOffset = 0;
+
+    for (let i = 0; i < rawLines.length; i++) {
+      const line = rawLines[i];
+      const trimmed = line.trim();
+      const lineStart = charOffset;
+      charOffset += line.length + 1;
+
+      const pgM = trimmed.match(/^\[Page:\s*(\d+)\]$/);
+      if (pgM) { currentPage = parseInt(pgM[1], 10); currentTable = null; localLine = 0; continue; }
+      const shM = trimmed.match(/^\[Sheet:\s*(.+?)\]$/);
+      if (shM) { currentSheet = shM[1].trim(); currentPage = null; currentTable = null; localLine = 0; continue; }
+      const wsM = trimmed.match(/^\[WordSection:\s*(.+?)\]$/);
+      if (wsM) { currentWordSec = wsM[1].trim(); currentTable = null; localLine = 0; continue; }
+      const tbM = trimmed.match(/^\[Table:\s*(\d+)\]$/);
+      if (tbM) { currentTable = parseInt(tbM[1], 10); tableRow = 0; continue; }
+      if (trimmed === '[/Table]') { currentTable = null; tableRow = 0; continue; }
+      const erM = trimmed.match(/^\[ExcelRow:\s*(\d+)\s*\|\s*Cells:\s*([^\]]+)\]$/);
+      if (erM) { pendingExcelRow = { row: parseInt(erM[1], 10), cells: erM[2].trim() }; continue; }
+
+      if (!trimmed) continue;
+      localLine++;
+      if (currentTable !== null) tableRow++;
+
+      const excelInfo = pendingExcelRow;
+      pendingExcelRow = null;
+
+      let locEn = '';
+      let locZh = '';
+      if (currentSheet) {
+        const rNum = excelInfo ? excelInfo.row : localLine;
+        const cTxt = excelInfo && excelInfo.cells ? ` (${excelInfo.cells})` : '';
+        locEn = `Tab "${currentSheet}" · Row ${rNum}${cTxt}`;
+        locZh = `分頁「${currentSheet}」· 第 ${rNum} 行${cTxt ? `（${excelInfo.cells}）` : ''}`;
+      } else {
+        const partsEn = [];
+        const partsZh = [];
+        if (currentWordSec && currentWordSec !== 'Body') {
+          partsEn.push(currentWordSec);
+          partsZh.push(currentWordSec.replace('Header', '頁首').replace('Footer', '頁尾'));
+        }
+        if (currentPage !== null) {
+          partsEn.push(`Page ${currentPage}`);
+          partsZh.push(`第 ${currentPage} 頁`);
+        }
+        if (currentTable !== null) {
+          partsEn.push(`Table ${currentTable} · Row ${tableRow}`);
+          partsZh.push(`表格 ${currentTable} · 第 ${tableRow} 行`);
+        } else {
+          partsEn.push(`Line ${localLine}`);
+          partsZh.push(`第 ${localLine} 行`);
+        }
+        locEn = partsEn.join(' · ');
+        locZh = partsZh.join(' · ');
+      }
+
+      entries.push({
+        rawIdx: i,
+        charStart: lineStart,
+        charEnd: lineStart + line.length,
+        text: trimmed,
+        display: trimmed.replace(/\t+/g, '   ').slice(0, 160),
+        sheet: currentSheet,
+        page: currentPage,
+        table: currentTable,
+        row: excelInfo ? excelInfo.row : (currentTable !== null ? tableRow : localLine),
+        cells: excelInfo ? excelInfo.cells : '',
+        loc_en: locEn,
+        loc_zh: locZh
+      });
+    }
+    return entries;
+  }
+
+  function locateMatchInLineMap(lineMap, rxOrNeedle) {
+    if (!lineMap || !lineMap.length) return null;
+    const isRx = !!(rxOrNeedle && typeof rxOrNeedle.exec === 'function');
+    const needleLow = isRx ? '' : String(rxOrNeedle || '').toLowerCase();
+    for (const entry of lineMap) {
+      if (isRx) {
+        rxOrNeedle.lastIndex = 0;
+        const m = rxOrNeedle.exec(entry.text);
+        if (m) return { entry, match: m };
+      } else if (needleLow && entry.text.toLowerCase().includes(needleLow)) {
+        return { entry, match: [rxOrNeedle] };
+      }
+    }
+    return null;
+  }
+
   function extractCanonicalDocProfile(rawText, filename, categoryEn, sheetMapping) {
     const bucket = determineFileBucket(categoryEn, filename);
     const metrics = {};
-    const lines = String(rawText || '').split(/\r?\n/);
-    let currentSheet = '';
+    const lineMap = parseDocumentLineMap(rawText);
 
     // Priority sheets if Excel Tab Mapper is set
     const mappedSheets = new Set(Object.values(sheetMapping || {}).filter(Boolean));
 
-    for (let idx = 0; idx < lines.length; idx++) {
-      const rawLine = lines[idx].trim();
-      if (!rawLine) continue;
-      const shM = rawLine.match(/^\[Sheet:\s*(.+?)\]$/);
-      if (shM) { currentSheet = shM[1].trim(); continue; }
-
+    for (const entry of lineMap) {
+      const rawLine = entry.text;
       // Extract label portion (first cell or leading text)
       const labelCell = (rawLine.includes('\t') ? rawLine.split('\t')[0] : rawLine.split(/\s{2,}|\s*\|\s*|:\s+/)[0]).trim();
       const cleanLabel = labelCell.replace(/^[•\-\d.)\s]+/, '').trim();
@@ -2262,20 +2391,24 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         const nums = extractLineNumbers(rawLine);
         if (nums.length === 0) continue;
 
-        const isMappedSheet = currentSheet && mappedSheets.has(currentSheet);
+        const isMappedSheet = entry.sheet && mappedSheets.has(entry.sheet);
         const existing = metrics[def.code];
         // Prefer mapped sheet over unmapped sheet; otherwise first clean match
         if (!existing || (isMappedSheet && !existing.fromMapped)) {
           let curVal = nums[0];
           const compVal = nums.length >= 2 ? nums[1] : null;
-          // For explicit "Net liabilities" line printed as positive, preserve raw sign so equation check can flag sign inversion!
           metrics[def.code] = {
             code: def.code,
             current: curVal,
             comparative: compVal,
             label: cleanLabel,
-            rawLine: rawLine.replace(/\t+/g, '   ').slice(0, 140),
-            location: currentSheet ? `Sheet ${currentSheet} (Line ${idx + 1})` : `Line ${idx + 1}`,
+            rawLine: entry.display,
+            location: entry.loc_en,
+            location_zh: entry.loc_zh,
+            sheet: entry.sheet || '',
+            page: entry.page,
+            row: entry.row,
+            cells: entry.cells || '',
             fromMapped: !!isMappedSheet
           };
         }
@@ -2283,31 +2416,61 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       }
     }
 
-    // Extract cross-document metadata
-    const brSet = new Set([...String(rawText || '').matchAll(/\b(\d{8}-\d{3})\b/g)].map(m => m[1]));
-    const irdSet = new Set([...String(rawText || '').matchAll(/\b(\d{2}\/\d{6,9})\b/g)].map(m => m[1]));
-    const crSet = new Set([...String(rawText || '').matchAll(/(?:CR\s*(?:No\.?|Number)?|公司註冊編號)\s*[:#：]?\s*(\d{6,8})/gi)].map(m => m[1]));
-    const brUsedAsIrd = /(?:IRD\s*File\s*No\.?|稅務(?:局)?檔案編號)\s*[:#：]?\s*(\d{8}-\d{3})/i.exec(rawText || '');
-
+    // Extract cross-document metadata WITH exact Page / Tab / Line locations
+    const brMap = new Map();
+    const irdMap = new Map();
+    const crSet = new Set();
+    let brUsedAsIrd = null;
     const reportDates = [];
-    for (const line of lines) {
+    let dormantLoc = null;
+    let hasGoingConcernSupport = false;
+    let hasSoleDirector = false;
+
+    for (const entry of lineMap) {
+      const line = entry.text;
+      for (const m of line.matchAll(/\b(\d{8}-\d{3})\b/g)) {
+        if (!brMap.has(m[1])) brMap.set(m[1], { value: m[1], location: entry.loc_en, location_zh: entry.loc_zh, line: entry.display });
+      }
+      for (const m of line.matchAll(/\b(\d{2}\/\d{6,9})\b/g)) {
+        if (!irdMap.has(m[1])) irdMap.set(m[1], { value: m[1], location: entry.loc_en, location_zh: entry.loc_zh, line: entry.display });
+      }
+      for (const m of line.matchAll(/(?:CR\s*(?:No\.?|Number)?|公司註冊編號)\s*[:#：]?\s*(\d{6,8})/gi)) {
+        crSet.add(m[1]);
+      }
+      if (!brUsedAsIrd) {
+        const bu = /(?:IRD\s*File\s*No\.?|稅務(?:局)?檔案編號)\s*[:#：,\t]?\s*(\d{8}-\d{3})/i.exec(line);
+        if (bu) brUsedAsIrd = { value: bu[1], location: entry.loc_en, location_zh: entry.loc_zh, line: entry.display };
+      }
       if (/(?:report\s+date|date\s+of\s+(?:approval|report)|approved\s+on|sign-?off\s+date|signed\s+on|報告日期|簽署日期)/i.test(line)) {
         const dm = line.match(/(\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4})/i);
         if (dm) {
-          reportDates.push({ raw: dm[1], iso: normalizeDateIso(dm[1]), line: line.trim().slice(0, 120) });
+          reportDates.push({ raw: dm[1], iso: normalizeDateIso(dm[1]), line: entry.display, location: entry.loc_en, location_zh: entry.loc_zh });
         }
+      }
+      if (!dormantLoc && /\bdormant\b|不活動/i.test(line)) {
+        dormantLoc = { location: entry.loc_en, location_zh: entry.loc_zh, line: entry.display };
+      }
+      if (/continuing\s+financial\s+support|letter\s+of\s+(?:continuing\s+)?(?:financial\s+)?support|財務支持/i.test(line)) {
+        hasGoingConcernSupport = true;
+      }
+      if (/sole\s+director|唯一董事/i.test(line)) {
+        hasSoleDirector = true;
       }
     }
 
     const metadata = {
-      br_numbers: [...brSet],
-      ird_file_nos: [...irdSet],
+      br_numbers: [...brMap.keys()],
+      br_details: [...brMap.values()],
+      ird_file_nos: [...irdMap.keys()],
+      ird_details: [...irdMap.values()],
       cr_numbers: [...crSet],
-      br_used_as_ird: brUsedAsIrd ? brUsedAsIrd[1] : null,
+      br_used_as_ird: brUsedAsIrd ? brUsedAsIrd.value : null,
+      br_used_as_ird_detail: brUsedAsIrd,
       report_dates: reportDates,
-      claims_dormant: /\bdormant\b|不活動/i.test(rawText || ''),
-      has_going_concern_support: /continuing\s+financial\s+support|letter\s+of\s+(?:continuing\s+)?(?:financial\s+)?support|財務支持/i.test(rawText || ''),
-      has_sole_director: /sole\s+director|唯一董事/i.test(rawText || ''),
+      claims_dormant: !!dormantLoc,
+      dormant_detail: dormantLoc,
+      has_going_concern_support: hasGoingConcernSupport,
+      has_sole_director: hasSoleDirector,
       has_plural_directors: /\bdirectors\s+are\b|board\s+of\s+directors/i.test(rawText || ''),
     };
 
@@ -2699,18 +2862,20 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     }
     const defaultCmap = cmapByObjId.size === 1 ? [...cmapByObjId.values()][0] : null;
 
-    // 2. Extract positioned lines from every page content stream
+    // 2. Extract positioned lines from every page content stream with explicit [Page: N] markers
     const pageTexts = [];
     for (const cs of contentStreams) {
       const pageTxt = extractSpansFromPdfStream(cs, fontNameToCmap, defaultCmap);
-      if (pageTxt.trim()) pageTexts.push(pageTxt);
+      if (pageTxt.trim()) {
+        pageTexts.push(`[Page: ${pageTexts.length + 1}]\n${pageTxt}`);
+      }
     }
     let fullText = pageTexts.join('\n\n');
 
     // 3. Fallback for simple uncompressed PDFs without BT/ET
     if (fullText.trim().length < 80) {
       const parts = [...latin.matchAll(/\(([^()\\]{2,120})\)/g)].map(pm => decodePdfLiteral(pm[1])).filter(s => /[A-Za-z0-9]/.test(s));
-      if (parts.join('\n').length > fullText.length) fullText = parts.join('\n');
+      if (parts.join('\n').length > fullText.length) fullText = '[Page: 1]\n' + parts.join('\n');
     }
 
     return {
@@ -2732,22 +2897,42 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     if (ext === 'docx') {
       const buf = await file.arrayBuffer();
       const entries = await unzipEntries(buf);
-      const xmlKeys = Object.keys(entries).filter(k => /^word\/(document|header\d+|footer\d+)\.xml$/.test(k));
+      const xmlKeys = Object.keys(entries)
+        .filter(k => /^word\/(document|header\d+|footer\d+)\.xml$/.test(k))
+        .sort((a, b) => (a === 'word/document.xml' ? -1 : b === 'word/document.xml' ? 1 : a.localeCompare(b)));
+      let tableSeq = 0;
       for (const k of xmlKeys) {
         let xml = entries[k] || '';
         const oleMatches = xml.match(/EMBED\s+Excel\.Sheet/gi);
         if (oleMatches) oleCount += oleMatches.length;
-        // Preserve table rows (<w:tr>) as tab-delimited single lines for financial tables!
-        xml = xml.replace(/<w:tr\b[^>]*>([\s\S]*?)<\/w:tr>/g, (_, trBody) => {
-          const cells = [...trBody.matchAll(/<w:tc\b[^>]*>([\s\S]*?)<\/w:tc>/g)].map(cm =>
-            decodeXmlEntities(cm[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
-          );
-          return '\n' + cells.join('\t') + '\n';
+        const secLabel = k === 'word/document.xml'
+          ? 'Body'
+          : k.includes('header')
+            ? 'Header ' + (k.match(/\d+/)?.[0] || '1')
+            : 'Footer ' + (k.match(/\d+/)?.[0] || '1');
+        let pageSeq = 1;
+        // Mark explicit & Word-rendered page breaks inside body
+        if (secLabel === 'Body') {
+          xml = xml.replace(/<w:br\b[^>]*w:type="page"[^>]*\/>|<w:lastRenderedPageBreak\s*\/>/g, () => {
+            pageSeq++;
+            return `\n[Page: ${pageSeq}]\n`;
+          });
+        }
+        // Preserve tables (<w:tbl>) & rows (<w:tr>) with exact [Table: N] markers and tab-delimited columns
+        xml = xml.replace(/<w:tbl\b[^>]*>([\s\S]*?)<\/w:tbl>/g, (_, tblBody) => {
+          tableSeq++;
+          const rowsOut = [...tblBody.matchAll(/<w:tr\b[^>]*>([\s\S]*?)<\/w:tr>/g)].map(rm => {
+            const cells = [...rm[1].matchAll(/<w:tc\b[^>]*>([\s\S]*?)<\/w:tc>/g)].map(cm =>
+              decodeXmlEntities(cm[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
+            );
+            return cells.join('\t');
+          }).filter(r => r.replace(/\t/g, '').trim());
+          return `\n[Table: ${tableSeq}]\n${rowsOut.join('\n')}\n[/Table]\n`;
         });
         const clean = decodeXmlEntities(xml.replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, ' '))
           .replace(/[ ]{2,}/g, ' ')
           .replace(/\n{3,}/g, '\n\n');
-        rawText += clean + '\n';
+        rawText += `[WordSection: ${secLabel}]\n${secLabel === 'Body' ? '[Page: 1]\n' : ''}${clean}\n`;
       }
     } else if (ext === 'xlsx') {
       const buf = await file.arrayBuffer();
@@ -2772,21 +2957,37 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           excelErrors.push({ sheet: sName, cell: em[1], code: em[2] });
         }
         const rowLines = [];
-        const rows = [...xml.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)].slice(0, 400);
+        const rows = [...xml.matchAll(/<row\b([^>]*)>([\s\S]*?)<\/row>/g)].slice(0, 400);
+        let fallbackRow = 0;
         for (const rm of rows) {
-          const cells = [...rm[1].matchAll(/<c([^>]*)>([\s\S]*?)<\/c>/g)].map(cm => {
+          fallbackRow++;
+          const rAttr = rm[1].match(/\br="(\d+)"/);
+          const rowNum = rAttr ? parseInt(rAttr[1], 10) : fallbackRow;
+          const cellTexts = [];
+          const cellRefs = [];
+          for (const cm of rm[2].matchAll(/<c([^>]*)>([\s\S]*?)<\/c>/g)) {
             const attrs = cm[1];
             const body = cm[2];
+            const refM = attrs.match(/\br="([A-Z]+\d+)"/);
+            let val = '';
             if (/t="inlineStr"/.test(attrs)) {
               const tm = body.match(/<t[^>]*>([\s\S]*?)<\/t>/);
-              return tm ? decodeXmlEntities(tm[1]).trim() : '';
+              val = tm ? decodeXmlEntities(tm[1]).trim() : '';
+            } else {
+              const vm = body.match(/<v>([^<]+)<\/v>/);
+              if (vm) {
+                val = /t="s"/.test(attrs) ? (sharedStrings[parseInt(vm[1], 10)] || '') : decodeXmlEntities(vm[1]).trim();
+              }
             }
-            const vm = body.match(/<v>([^<]+)<\/v>/);
-            if (!vm) return '';
-            if (/t="s"/.test(attrs)) return sharedStrings[parseInt(vm[1], 10)] || '';
-            return decodeXmlEntities(vm[1]).trim();
-          }).filter(Boolean);
-          if (cells.length) rowLines.push(cells.join('\t'));
+            if (val) {
+              cellTexts.push(val);
+              if (refM) cellRefs.push(refM[1]);
+            }
+          }
+          if (cellTexts.length) {
+            const refSpan = cellRefs.length > 1 ? `${cellRefs[0]}:${cellRefs[cellRefs.length - 1]}` : (cellRefs[0] || `Row ${rowNum}`);
+            rowLines.push(`[ExcelRow: ${rowNum} | Cells: ${refSpan}]\n${cellTexts.join('\t')}`);
+          }
         }
         rawText += `\n[Sheet: ${sName}]\n` + rowLines.join('\n') + '\n';
       });
@@ -2900,24 +3101,28 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     // -----------------------------------------------------------------------
     for (const f of uploaded) {
       const text = f.raw_text || '';
+      const lineMap = parseDocumentLineMap(text);
       const prof = f.doc_profile || { bucket: 'OTHER', metrics: {}, metadata: {} };
       const m = prof.metrics || {};
 
       // A1. Excel Formula Errors (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!)
       if (f.excel_errors && f.excel_errors.length) {
         anyExcelErr = true;
-        const sample = f.excel_errors.slice(0, 6).map(e => `${e.sheet}!${e.cell} (${e.code})`).join(', ');
+        const sample = f.excel_errors.slice(0, 6).map(e => `Tab "${e.sheet}" · Cell ${e.cell} (${e.code})`).join(', ');
+        const firstErr = f.excel_errors[0];
+        const firstRow = (firstErr.cell.match(/\d+/) || [''])[0];
         pushFinding({
           rule_layer: 1, severity: 'CRITICAL', category: 'CASTING',
-          doc_ref_en: `${f.filename} (Excel Formula Audit)`, doc_ref_zh: `${f.filename}（Excel 公式掃描）`,
-          title_en: `Excel Formula Error Detected: ${f.excel_errors.length} broken cell(s) (${f.excel_errors[0].code})`,
-          title_zh: `檢出 Excel 公式錯誤：${f.excel_errors.length} 個損毀儲存格（${f.excel_errors[0].code}）`,
+          doc_ref_en: `${f.filename} → Tab "${firstErr.sheet}" · Row ${firstRow || '?'} · Cell ${firstErr.cell}`,
+          doc_ref_zh: `${f.filename} → 分頁「${firstErr.sheet}」· 第 ${firstRow || '?'} 行 · 儲存格 ${firstErr.cell}`,
+          title_en: `Excel Formula Error Detected: ${f.excel_errors.length} broken cell(s) (${firstErr.code})`,
+          title_zh: `檢出 Excel 公式錯誤：${f.excel_errors.length} 個損毀儲存格（${firstErr.code}）`,
           explanation_en: `Deterministic workbook scan found broken Excel formulas: ${sample}.`,
           explanation_zh: `確定性全簿公式掃描發現損毀儲存格：${sample}。`,
           why_it_matters_en: 'Broken Excel links corrupt lead schedules, financial statements, and tax computations downstream.',
           why_it_matters_zh: '損毀公式會導致工作底稿、財務報表及利得稅計算表連鎖出錯。',
-          source_a_ref: { doc: 'Layer 1 Excel Formula Scanner', location: 'All Worksheets', excerpt: 'Expected: 0 formula errors (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A).', highlight: '0 formula errors' },
-          source_b_ref: { doc: f.filename, location: sample, excerpt: `Detected errors:\n${sample}`, highlight: f.excel_errors[0].code },
+          source_a_ref: { doc: 'Layer 1 Excel Formula Scanner', location: 'All Worksheets (Expected: 0 Formula Errors)', excerpt: 'Expected: 0 formula errors (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A).', highlight: '0 formula errors' },
+          source_b_ref: { doc: f.filename, location: sample, excerpt: `Detected broken formula cells:\n${sample}`, highlight: firstErr.code },
           redline_before: sample,
           redline_after: '[Repair broken formula reference and verify recalculated total]',
           options: [
@@ -2938,18 +3143,19 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           const isSignFlip = Math.abs(expectedNet + reportedNet) <= 1.0 && expectedNet < 0;
           pushFinding({
             rule_layer: 1, severity: 'CRITICAL', category: 'CASTING',
-            doc_ref_en: `${f.filename} (${m.BS_NET_ASSETS.location})`, doc_ref_zh: `${f.filename}（${m.BS_NET_ASSETS.location}）`,
+            doc_ref_en: `${f.filename} → ${m.BS_NET_ASSETS.location}`,
+            doc_ref_zh: `${f.filename} → ${m.BS_NET_ASSETS.location_zh || m.BS_NET_ASSETS.location}`,
             title_en: isSignFlip
               ? `Balance Sheet Sign Inversion in ${f.filename}: Net Liabilities Printed Positive (${fmtNum(reportedNet)})`
               : `Balance Sheet Accounting Equation Failure in ${f.filename}: Variance HK$${fmtNum(diff)}`,
             title_zh: isSignFlip
               ? `資產負債表正負號顛倒（${f.filename}）：淨負債誤以正數呈列（${fmtNum(reportedNet)}）`
               : `資產負債表會計恒等式不平（${f.filename}）：相差 HK$${fmtNum(diff)}`,
-            explanation_en: `Total Assets (${fmtNum(m.BS_TOTAL_ASSETS.current)}) minus Total Liabilities (${fmtNum(Math.abs(m.BS_TOTAL_LIAB.current))}) = ${fmtNum(expectedNet)}, but document reports ${fmtNum(reportedNet)} (variance HK$${fmtNum(diff)}).`,
-            explanation_zh: `總資產（${fmtNum(m.BS_TOTAL_ASSETS.current)}）減總負債（${fmtNum(Math.abs(m.BS_TOTAL_LIAB.current))}）應等於 ${fmtNum(expectedNet)}，但文件列示 ${fmtNum(reportedNet)}（差額 HK$${fmtNum(diff)}）。`,
+            explanation_en: `Total Assets (${fmtNum(m.BS_TOTAL_ASSETS.current)} at ${m.BS_TOTAL_ASSETS.location}) minus Total Liabilities (${fmtNum(Math.abs(m.BS_TOTAL_LIAB.current))} at ${m.BS_TOTAL_LIAB.location}) = ${fmtNum(expectedNet)}, but ${m.BS_NET_ASSETS.location} reports ${fmtNum(reportedNet)} (variance HK$${fmtNum(diff)}).`,
+            explanation_zh: `總資產（${fmtNum(m.BS_TOTAL_ASSETS.current)}，位於 ${m.BS_TOTAL_ASSETS.location_zh || m.BS_TOTAL_ASSETS.location}）減總負債（${fmtNum(Math.abs(m.BS_TOTAL_LIAB.current))}，位於 ${m.BS_TOTAL_LIAB.location_zh || m.BS_TOTAL_LIAB.location}）應等於 ${fmtNum(expectedNet)}，但 ${m.BS_NET_ASSETS.location_zh || m.BS_NET_ASSETS.location} 列示 ${fmtNum(reportedNet)}（差額 HK$${fmtNum(diff)}）。`,
             why_it_matters_en: 'Violates the fundamental accounting equation (Assets − Liabilities = Equity) and SME-FRS Sec. 4.',
             why_it_matters_zh: '直接違反會計基本恒等式（總資產 − 總負債 ＝ 淨資產／總權益），屬嚴重呈列錯誤。',
-            source_a_ref: { doc: 'Layer 1 Deterministic Equation', location: f.filename, excerpt: `Total Assets:      HK$${fmtNum(m.BS_TOTAL_ASSETS.current)}\nLess Liabilities: (HK$${fmtNum(Math.abs(m.BS_TOTAL_LIAB.current))})\n= Expected Net:    HK$${fmtNum(expectedNet)}`, highlight: `HK$${fmtNum(expectedNet)}` },
+            source_a_ref: { doc: f.filename, location: `${m.BS_TOTAL_ASSETS.location} & ${m.BS_TOTAL_LIAB.location}`, excerpt: `Total Assets (${m.BS_TOTAL_ASSETS.location}): HK$${fmtNum(m.BS_TOTAL_ASSETS.current)}\nLess Liabilities (${m.BS_TOTAL_LIAB.location}): (HK$${fmtNum(Math.abs(m.BS_TOTAL_LIAB.current))})\n= Expected Net: HK$${fmtNum(expectedNet)}`, highlight: `HK$${fmtNum(expectedNet)}` },
             source_b_ref: { doc: f.filename, location: m.BS_NET_ASSETS.location, excerpt: m.BS_NET_ASSETS.rawLine, highlight: fmtNum(reportedNet) },
             redline_before: `${m.BS_NET_ASSETS.label}: ${fmtNum(reportedNet)}`,
             redline_after: `${m.BS_NET_ASSETS.label}: ${fmtNum(expectedNet)}`,
@@ -2969,14 +3175,15 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           eqFailed++;
           pushFinding({
             rule_layer: 1, severity: 'HIGH', category: 'CASTING',
-            doc_ref_en: `${f.filename} (${m.PL_GROSS_PROFIT.location})`, doc_ref_zh: `${f.filename}（${m.PL_GROSS_PROFIT.location}）`,
+            doc_ref_en: `${f.filename} → ${m.PL_GROSS_PROFIT.location}`,
+            doc_ref_zh: `${f.filename} → ${m.PL_GROSS_PROFIT.location_zh || m.PL_GROSS_PROFIT.location}`,
             title_en: `P&L Gross Profit Casting Error in ${f.filename}: Variance HK$${fmtNum(diff)}`,
             title_zh: `損益表毛利加總錯誤（${f.filename}）：相差 HK$${fmtNum(diff)}`,
-            explanation_en: `Revenue (${fmtNum(m.PL_REVENUE.current)}) minus Cost of Sales (${fmtNum(Math.abs(m.PL_COS.current))}) = ${fmtNum(expGp)}, but Gross Profit prints ${fmtNum(m.PL_GROSS_PROFIT.current)}.`,
-            explanation_zh: `營業額（${fmtNum(m.PL_REVENUE.current)}）減銷售成本（${fmtNum(Math.abs(m.PL_COS.current))}）應為 ${fmtNum(expGp)}，但報表印出 ${fmtNum(m.PL_GROSS_PROFIT.current)}。`,
+            explanation_en: `Revenue (${fmtNum(m.PL_REVENUE.current)} at ${m.PL_REVENUE.location}) minus Cost of Sales (${fmtNum(Math.abs(m.PL_COS.current))} at ${m.PL_COS.location}) = ${fmtNum(expGp)}, but Gross Profit at ${m.PL_GROSS_PROFIT.location} prints ${fmtNum(m.PL_GROSS_PROFIT.current)}.`,
+            explanation_zh: `營業額（${fmtNum(m.PL_REVENUE.current)}，位於 ${m.PL_REVENUE.location_zh || m.PL_REVENUE.location}）減銷售成本（${fmtNum(Math.abs(m.PL_COS.current))}，位於 ${m.PL_COS.location_zh || m.PL_COS.location}）應為 ${fmtNum(expGp)}，但 ${m.PL_GROSS_PROFIT.location_zh || m.PL_GROSS_PROFIT.location} 印出 ${fmtNum(m.PL_GROSS_PROFIT.current)}。`,
             why_it_matters_en: 'Primary Income Statement arithmetic casting error.',
             why_it_matters_zh: '主表損益表算術加總不平，極易被銀行及客戶發現。',
-            source_a_ref: { doc: 'Layer 1 P&L Casting', location: f.filename, excerpt: `Revenue: ${fmtNum(m.PL_REVENUE.current)}\nLess COS: (${fmtNum(Math.abs(m.PL_COS.current))})\n= Expected GP: ${fmtNum(expGp)}`, highlight: fmtNum(expGp) },
+            source_a_ref: { doc: f.filename, location: `${m.PL_REVENUE.location} & ${m.PL_COS.location}`, excerpt: `Revenue (${m.PL_REVENUE.location}): ${fmtNum(m.PL_REVENUE.current)}\nLess COS (${m.PL_COS.location}): (${fmtNum(Math.abs(m.PL_COS.current))})\n= Expected GP: ${fmtNum(expGp)}`, highlight: fmtNum(expGp) },
             source_b_ref: { doc: f.filename, location: m.PL_GROSS_PROFIT.location, excerpt: m.PL_GROSS_PROFIT.rawLine, highlight: fmtNum(m.PL_GROSS_PROFIT.current) },
             redline_before: `Gross Profit: ${fmtNum(m.PL_GROSS_PROFIT.current)}`,
             redline_after: `Gross Profit: ${fmtNum(expGp)}`,
@@ -2996,14 +3203,15 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           eqFailed++;
           pushFinding({
             rule_layer: 1, severity: 'HIGH', category: 'CASTING',
-            doc_ref_en: `${f.filename} (${m.PL_NET_PROFIT.location})`, doc_ref_zh: `${f.filename}（${m.PL_NET_PROFIT.location}）`,
+            doc_ref_en: `${f.filename} → ${m.PL_NET_PROFIT.location}`,
+            doc_ref_zh: `${f.filename} → ${m.PL_NET_PROFIT.location_zh || m.PL_NET_PROFIT.location}`,
             title_en: `P&L Net Profit Casting Error in ${f.filename}: PBT − Tax ≠ Net Profit (Variance HK$${fmtNum(diff)})`,
             title_zh: `損益表稅後溢利加總不平（${f.filename}）：除稅前溢利 − 利得稅 ≠ 本年度溢利（相差 HK$${fmtNum(diff)}）`,
-            explanation_en: `PBT (${fmtNum(m.PL_PBT.current)}) minus Tax (${fmtNum(Math.abs(m.PL_TAX.current))}) = ${fmtNum(expNp)}, but Net Profit reports ${fmtNum(m.PL_NET_PROFIT.current)}.`,
-            explanation_zh: `除稅前溢利（${fmtNum(m.PL_PBT.current)}）減稅項（${fmtNum(Math.abs(m.PL_TAX.current))}）應等於 ${fmtNum(expNp)}，但文件印出 ${fmtNum(m.PL_NET_PROFIT.current)}。`,
+            explanation_en: `PBT (${fmtNum(m.PL_PBT.current)} at ${m.PL_PBT.location}) minus Tax (${fmtNum(Math.abs(m.PL_TAX.current))} at ${m.PL_TAX.location}) = ${fmtNum(expNp)}, but Net Profit at ${m.PL_NET_PROFIT.location} reports ${fmtNum(m.PL_NET_PROFIT.current)}.`,
+            explanation_zh: `除稅前溢利（${fmtNum(m.PL_PBT.current)}，位於 ${m.PL_PBT.location_zh || m.PL_PBT.location}）減稅項（${fmtNum(Math.abs(m.PL_TAX.current))}，位於 ${m.PL_TAX.location_zh || m.PL_TAX.location}）應等於 ${fmtNum(expNp)}，但 ${m.PL_NET_PROFIT.location_zh || m.PL_NET_PROFIT.location} 印出 ${fmtNum(m.PL_NET_PROFIT.current)}。`,
             why_it_matters_en: 'Breaks bottom-line profit reconciliation to Retained Earnings.',
             why_it_matters_zh: '破壞損益表純利與權益表保留溢利之間的勾稽關係。',
-            source_a_ref: { doc: 'Layer 1 Net Profit Casting', location: f.filename, excerpt: `PBT: ${fmtNum(m.PL_PBT.current)}\nLess Tax: (${fmtNum(Math.abs(m.PL_TAX.current))})\n= Expected Net Profit: ${fmtNum(expNp)}`, highlight: fmtNum(expNp) },
+            source_a_ref: { doc: f.filename, location: `${m.PL_PBT.location} & ${m.PL_TAX.location}`, excerpt: `PBT (${m.PL_PBT.location}): ${fmtNum(m.PL_PBT.current)}\nLess Tax (${m.PL_TAX.location}): (${fmtNum(Math.abs(m.PL_TAX.current))})\n= Expected Net Profit: ${fmtNum(expNp)}`, highlight: fmtNum(expNp) },
             source_b_ref: { doc: f.filename, location: m.PL_NET_PROFIT.location, excerpt: m.PL_NET_PROFIT.rawLine, highlight: fmtNum(m.PL_NET_PROFIT.current) },
             redline_before: `Net Profit: ${fmtNum(m.PL_NET_PROFIT.current)}`,
             redline_after: `Net Profit: ${fmtNum(expNp)}`,
@@ -3023,14 +3231,15 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           eqFailed++;
           pushFinding({
             rule_layer: 1, severity: 'HIGH', category: 'CASTING',
-            doc_ref_en: `${f.filename} (Equity Reconciliation)`, doc_ref_zh: `${f.filename}（權益加總核對）`,
+            doc_ref_en: `${f.filename} → ${m.BS_NET_ASSETS.location}`,
+            doc_ref_zh: `${f.filename} → ${m.BS_NET_ASSETS.location_zh || m.BS_NET_ASSETS.location}`,
             title_en: `Equity Cross-Footing Failure in ${f.filename}: Share Capital + Retained ≠ Total Equity (Variance HK$${fmtNum(diff)})`,
             title_zh: `權益表加總不平（${f.filename}）：股本＋保留溢利 ≠ 總權益（相差 HK$${fmtNum(diff)}）`,
-            explanation_en: `Share Capital (${fmtNum(m.EQ_SHARE_CAP.current)}) + Retained Profits (${fmtNum(m.EQ_RETAINED.current)}) = ${fmtNum(expEq)}, which does not equal Total Equity / Net Assets (${fmtNum(m.BS_NET_ASSETS.current)}).`,
-            explanation_zh: `股本（${fmtNum(m.EQ_SHARE_CAP.current)}）＋ 保留溢利／虧損（${fmtNum(m.EQ_RETAINED.current)}）＝ ${fmtNum(expEq)}，與淨資產／總權益（${fmtNum(m.BS_NET_ASSETS.current)}）相差 HK$${fmtNum(diff)}。`,
+            explanation_en: `Share Capital (${fmtNum(m.EQ_SHARE_CAP.current)} at ${m.EQ_SHARE_CAP.location}) + Retained Profits (${fmtNum(m.EQ_RETAINED.current)} at ${m.EQ_RETAINED.location}) = ${fmtNum(expEq)}, which does not equal Total Equity at ${m.BS_NET_ASSETS.location} (${fmtNum(m.BS_NET_ASSETS.current)}).`,
+            explanation_zh: `股本（${fmtNum(m.EQ_SHARE_CAP.current)}，位於 ${m.EQ_SHARE_CAP.location_zh || m.EQ_SHARE_CAP.location}）＋ 保留溢利／虧損（${fmtNum(m.EQ_RETAINED.current)}，位於 ${m.EQ_RETAINED.location_zh || m.EQ_RETAINED.location}）＝ ${fmtNum(expEq)}，與 ${m.BS_NET_ASSETS.location_zh || m.BS_NET_ASSETS.location} 所列總權益（${fmtNum(m.BS_NET_ASSETS.current)}）相差 HK$${fmtNum(diff)}。`,
             why_it_matters_en: 'Breaks Balance Sheet equity tie-out and Statement of Changes in Equity.',
             why_it_matters_zh: '破壞資產負債表下欄總權益平衡及權益變動表核數。',
-            source_a_ref: { doc: 'Layer 1 Equity Equation', location: f.filename, excerpt: `Share Capital: ${fmtNum(m.EQ_SHARE_CAP.current)}\nRetained: ${fmtNum(m.EQ_RETAINED.current)}\n= Sum: ${fmtNum(expEq)}`, highlight: fmtNum(expEq) },
+            source_a_ref: { doc: f.filename, location: `${m.EQ_SHARE_CAP.location} & ${m.EQ_RETAINED.location}`, excerpt: `Share Capital (${m.EQ_SHARE_CAP.location}): ${fmtNum(m.EQ_SHARE_CAP.current)}\nRetained (${m.EQ_RETAINED.location}): ${fmtNum(m.EQ_RETAINED.current)}\n= Sum: ${fmtNum(expEq)}`, highlight: fmtNum(expEq) },
             source_b_ref: { doc: f.filename, location: m.BS_NET_ASSETS.location, excerpt: m.BS_NET_ASSETS.rawLine, highlight: fmtNum(m.BS_NET_ASSETS.current) },
             redline_before: `Total Equity: ${fmtNum(m.BS_NET_ASSETS.current)}`,
             redline_after: `Total Equity: ${fmtNum(expEq)}`,
@@ -3045,17 +3254,19 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       // A3. BR Number mistakenly placed in IRD File No. field
       if (prof.metadata?.br_used_as_ird) {
         metaChecked++; metaFailed++;
+        const det = prof.metadata.br_used_as_ird_detail || { location: 'Line 1', location_zh: '第 1 行', line: `IRD File No.: ${prof.metadata.br_used_as_ird}` };
         pushFinding({
           rule_layer: 2, severity: 'HIGH', category: 'TIE_OUT',
-          doc_ref_en: `${f.filename} (IRD File No. Header)`, doc_ref_zh: `${f.filename}（稅務檔案編號欄）`,
+          doc_ref_en: `${f.filename} → ${det.location}`,
+          doc_ref_zh: `${f.filename} → ${det.location_zh || det.location}`,
           title_en: `BR Number (${prof.metadata.br_used_as_ird}) Mistakenly Listed as IRD File No. in ${f.filename}`,
           title_zh: `稅務檔案編號欄誤填商業登記證號（${prof.metadata.br_used_as_ird}）`,
-          explanation_en: `${f.filename} prints 8-digit BR number '${prof.metadata.br_used_as_ird}' in the IRD File No. field (IRD File No. uses format XX/XXXXXXXX).`,
-          explanation_zh: `${f.filename} 將 8 位商業登記證號「${prof.metadata.br_used_as_ird}」誤填入稅務局檔案編號欄（正確格式為 XX/XXXXXXXX）。`,
+          explanation_en: `${f.filename} (${det.location}) prints 8-digit BR number '${prof.metadata.br_used_as_ird}' in the IRD File No. field (IRD File No. uses format XX/XXXXXXXX).`,
+          explanation_zh: `${f.filename}（${det.location_zh || det.location}）將 8 位商業登記證號「${prof.metadata.br_used_as_ird}」誤填入稅務局檔案編號欄（正確格式為 XX/XXXXXXXX）。`,
           why_it_matters_en: 'IRD eTAX / BIR51 rejects filings with invalid IRD File Number format.',
           why_it_matters_zh: '稅務局 eTAX／BIR51 會因檔案編號格式錯誤而退件。',
           source_a_ref: { doc: 'IRD File No. Format Rule', location: 'Client Master', excerpt: `Expected Format: XX/XXXXXXXX\nClient Master IRD: ${client.ird_file_no || '(Check IRD Demand Note)'}`, highlight: client.ird_file_no || 'XX/XXXXXXXX' },
-          source_b_ref: { doc: f.filename, location: 'Tax Header', excerpt: `IRD File No.: ${prof.metadata.br_used_as_ird} [BR FORMAT]`, highlight: prof.metadata.br_used_as_ird },
+          source_b_ref: { doc: f.filename, location: det.location, excerpt: det.line, highlight: prof.metadata.br_used_as_ird },
           redline_before: `IRD File No.: ${prof.metadata.br_used_as_ird}`,
           redline_after: `IRD File No.: ${client.ird_file_no || '[Correct IRD File No.]'}`,
           options: [
@@ -3070,17 +3281,18 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         anyScanned = true;
         pushFinding({
           rule_layer: 2, severity: 'MEDIUM', category: 'TIE_OUT',
-          doc_ref_en: `${f.filename} (PDF Text Readability Guardrail)`, doc_ref_zh: `${f.filename}（PDF 文字可讀性檢查）`,
-          title_en: `Compressed / Scanned PDF Detected: ${f.filename} (Needs Local OCR Edition)`,
-          title_zh: `偵測到壓縮或掃描版 PDF：${f.filename}（需使用完整本地 OCR 版）`,
-          explanation_en: 'This standalone browser preview cannot run heavy Tesseract OCR on image-scanned or Flate-compressed PDFs. Drop the native .docx / .xlsx / .csv file here, or run the on-premise Docker/Desktop edition (built-in EN + 繁體中文 OCR).',
-          explanation_zh: '此單頁瀏覽器試用版未內置重型 Tesseract OCR 引擎，故無法直接讀取掃描影像或壓縮 PDF。閣下可直接拖放原生 .docx / .xlsx / .csv 檔案測試，或使用完整本地部署版（內置中英文 OCR）。',
+          doc_ref_en: `${f.filename} → All Pages (Image-Only PDF)`,
+          doc_ref_zh: `${f.filename} → 全文頁面（掃描影像版 PDF）`,
+          title_en: `Scanned Image-Only PDF Detected: ${f.filename} (Needs Local OCR Edition)`,
+          title_zh: `偵測到掃描影像版 PDF：${f.filename}（需使用完整本地 OCR 版）`,
+          explanation_en: 'Digital text PDFs are parsed locally in browser, but this file appears to be an image-scanned PDF (below 120 chars after FlateDecode). Drop the native .docx / .xlsx / digital .pdf here, or run the on-premise Docker/Desktop edition (built-in EN + 繁體中文 OCR).',
+          explanation_zh: '瀏覽器已自動解析原生文字版 PDF，但此檔案為掃描影像版 PDF（解壓後可讀文字少於 120 字元）。閣下可直接拖放原生 .docx / .xlsx / 文字版 PDF，或使用完整本地部署版（內置中英文 OCR）。',
           why_it_matters_en: 'X-Check AI never silently skips unreadable files — every gap is explicitly surfaced.',
           why_it_matters_zh: 'X-Check AI 絕不靜默略過無法讀取的文件，所有缺口均明確警示。',
-          source_a_ref: { doc: 'PDF Readability Guardrail', location: 'Pre-Scan Check', excerpt: 'Status: Requires native .docx/.xlsx or On-Premise Tesseract OCR.', highlight: 'On-Premise Tesseract OCR' },
-          source_b_ref: { doc: f.filename, location: 'Full Document', excerpt: `Extracted plain text: ${text.length} chars (below 120-char readability threshold).`, highlight: `${text.length} chars` },
-          redline_before: `${f.filename} (unreadable stream in browser)`,
-          redline_after: 'Upload native .docx/.xlsx or process with On-Premise OCR Edition',
+          source_a_ref: { doc: 'PDF Readability Guardrail', location: 'Pre-Scan Check', excerpt: 'Status: Requires native digital PDF/.docx/.xlsx or On-Premise Tesseract OCR.', highlight: 'On-Premise Tesseract OCR' },
+          source_b_ref: { doc: f.filename, location: 'All Pages (Image Stream)', excerpt: `Extracted plain text: ${text.length} chars (below 120-char readability threshold).`, highlight: `${text.length} chars` },
+          redline_before: `${f.filename} (image-only PDF stream)`,
+          redline_after: 'Upload digital PDF / native .docx/.xlsx or process with On-Premise OCR Edition',
           options: [
             { id: 'A', recommended: true, label_en: 'Acknowledge — upload native .docx/.xlsx or run On-Premise OCR Edition', label_zh: '知悉 — 改為上載原生 .docx/.xlsx 或以完整本地 OCR 版執行', impact_en: 'Marks file review requirement in Audit Trail.', impact_zh: '於審計追蹤記錄文件處理要求。' }
           ]
@@ -3090,17 +3302,21 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       // A5. Embedded OLE Objects
       if (f.ole_objects > 0) {
         anyOle = true;
+        const oleHit = locateMatchInLineMap(lineMap, /EMBED\s+Excel\.Sheet/i);
+        const oleLocEn = oleHit ? oleHit.entry.loc_en : 'Word Document XML (Embedded Tables)';
+        const oleLocZh = oleHit ? oleHit.entry.loc_zh : 'Word 文件 XML（靜態嵌入表格）';
         pushFinding({
           rule_layer: 2, severity: 'MEDIUM', category: 'TIE_OUT',
-          doc_ref_en: `${f.filename} (Word OLE Audit)`, doc_ref_zh: `${f.filename}（Word 靜態嵌入物件）`,
+          doc_ref_en: `${f.filename} → ${oleLocEn}`,
+          doc_ref_zh: `${f.filename} → ${oleLocZh}`,
           title_en: `Static Embedded Excel Objects Detected (${f.ole_objects}x EMBED Excel.Sheet)`,
           title_zh: `檢出 ${f.ole_objects} 個靜態嵌入 Excel 物件（EMBED Excel.Sheet）`,
-          explanation_en: `Found ${f.ole_objects} static binary Excel OLE object(s) inside ${f.filename}, which block automated tie-outs and IRD iXBRL tagging.`,
-          explanation_zh: `於 ${f.filename} 檢出 ${f.ole_objects} 個舊式靜態嵌入 Excel 物件，導致無法自動對數及破壞稅務局 iXBRL 標記。`,
+          explanation_en: `Found ${f.ole_objects} static binary Excel OLE object(s) inside ${f.filename} (${oleLocEn}), which block automated tie-outs and IRD iXBRL tagging.`,
+          explanation_zh: `於 ${f.filename}（${oleLocZh}）檢出 ${f.ole_objects} 個舊式靜態嵌入 Excel 物件，導致無法自動對數及破壞稅務局 iXBRL 標記。`,
           why_it_matters_en: 'Static OLE tables frequently go stale after late audit adjustments.',
           why_it_matters_zh: '靜態嵌入表格在後期審計調整時極易漏改。',
           source_a_ref: { doc: 'Document Hygiene Standard', location: 'Tables', excerpt: 'Use native structured Word tables linked to APM.', highlight: 'native structured Word tables' },
-          source_b_ref: { doc: f.filename, location: 'Document XML', excerpt: `Detected ${f.ole_objects}x { EMBED Excel.Sheet }`, highlight: 'EMBED Excel.Sheet' },
+          source_b_ref: { doc: f.filename, location: oleLocEn, excerpt: oleHit ? oleHit.entry.display : `Detected ${f.ole_objects}x { EMBED Excel.Sheet }`, highlight: 'EMBED Excel.Sheet' },
           redline_before: `${f.ole_objects}x Static EMBED Excel.Sheet`,
           redline_after: 'Native synchronized Word tables',
           options: [
@@ -3110,62 +3326,67 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         });
       }
 
-      // A6. Ghost Client Entity Firewall
-      const ghostMatches = [...text.matchAll(/\b([A-Z][A-Z0-9&().,' -]{3,55}\s+(?:LIMITED|LTD\.?))\b/g)];
+      // A6. Ghost Client Entity Firewall (Line-by-Line Exact Pinpointing)
       const seenGhosts = new Set();
-      for (const gm of ghostMatches) {
-        const cand = gm[1].replace(/\s+/g, ' ').trim();
-        const up = cand.toUpperCase();
-        if (
-          up.includes('INCORPORATED IN HONG KONG') ||
-          up.includes('WITH LIMITED LIABILITY') ||
-          up.includes('TO THE MEMBERS OF') ||
-          up.includes('GENERAL ACCOUNTING') ||
-          up.includes('CPA LIMITED') ||
-          (clientFirstWord && up.includes(clientFirstWord)) ||
-          whitelisted.has(up) ||
-          seenGhosts.has(up)
-        ) continue;
-        seenGhosts.add(up);
-        anyGhost = true;
-        pushFinding({
-          rule_layer: 4, severity: 'CRITICAL', category: 'GHOST_CLIENT',
-          doc_ref_en: `${f.filename} (Entity Firewall)`, doc_ref_zh: `${f.filename}（實體名稱防火牆）`,
-          title_en: `Ghost Client Contamination: Foreign Entity '${cand}' Found`,
-          title_zh: `嚴重模板串戶：檢出其他公司名稱「${cand}」`,
-          explanation_en: `Detected company name '${cand}' inside ${f.filename}, which does not match active client '${client.name_en}'.`,
-          explanation_zh: `於 ${f.filename} 發現非本項目客戶之公司名稱「${cand}」（本項目實體為「${client.name_en}」）。`,
-          why_it_matters_en: 'High reputational & PDPO (Cap. 486) confidentiality risk if left uncleaned.',
-          why_it_matters_zh: '如屬舊模板殘留，將造成嚴重專業聲譽及私隱條例第486章外洩風險。',
-          source_a_ref: { doc: 'Active Client Master', location: 'Entity Firewall', excerpt: `Expected Entity:\n${client.name_en}`, highlight: client.name_en },
-          source_b_ref: { doc: f.filename, location: 'Extracted Text', excerpt: `Found foreign entity:\n${cand}`, highlight: cand },
-          redline_before: cand,
-          redline_after: client.name_en,
-          options: [
-            { id: 'A', recommended: true, label_en: `Delete/Replace '${cand}' with '${client.name_en}'`, label_zh: `刪除並替換「${cand}」為「${client.name_en}」`, impact_en: 'Cleans ghost client across all outputs.', impact_zh: '於所有輸出清除串戶名稱。' },
-            { id: 'B', recommended: false, label_en: `Legitimate counterparty / related company — Whitelist '${cand}' in Firm Memory`, label_zh: `屬真實交易對手／關連公司 — 將「${cand}」加入事務所白名單`, impact_en: 'Teaches Firm Memory to skip this entity in future scans.', impact_zh: '自動教導事務所學習庫日後不再誤報此名稱。' },
-          ]
-        });
+      for (const entry of lineMap) {
+        const ghostMatches = [...entry.text.matchAll(/\b([A-Z][A-Z0-9&().,' -]{3,55}\s+(?:LIMITED|LTD\.?))\b/g)];
+        for (const gm of ghostMatches) {
+          const cand = gm[1].replace(/\s+/g, ' ').trim();
+          const up = cand.toUpperCase();
+          if (
+            up.includes('INCORPORATED IN HONG KONG') ||
+            up.includes('WITH LIMITED LIABILITY') ||
+            up.includes('TO THE MEMBERS OF') ||
+            up.includes('GENERAL ACCOUNTING') ||
+            up.includes('CPA LIMITED') ||
+            (clientFirstWord && up.includes(clientFirstWord)) ||
+            whitelisted.has(up) ||
+            seenGhosts.has(up)
+          ) continue;
+          seenGhosts.add(up);
+          anyGhost = true;
+          pushFinding({
+            rule_layer: 4, severity: 'CRITICAL', category: 'GHOST_CLIENT',
+            doc_ref_en: `${f.filename} → ${entry.loc_en}`,
+            doc_ref_zh: `${f.filename} → ${entry.loc_zh}`,
+            title_en: `Ghost Client Contamination: Foreign Entity '${cand}' Found`,
+            title_zh: `嚴重模板串戶：檢出其他公司名稱「${cand}」`,
+            explanation_en: `Detected foreign company name '${cand}' at ${f.filename} (${entry.loc_en}), which does not match active client '${client.name_en}'.`,
+            explanation_zh: `於 ${f.filename}（${entry.loc_zh}）發現非本項目客戶之公司名稱「${cand}」（本項目實體為「${client.name_en}」）。`,
+            why_it_matters_en: 'High reputational & PDPO (Cap. 486) confidentiality risk if left uncleaned.',
+            why_it_matters_zh: '如屬舊模板殘留，將造成嚴重專業聲譽及私隱條例第486章外洩風險。',
+            source_a_ref: { doc: 'Active Client Master', location: 'Entity Firewall', excerpt: `Expected Entity:\n${client.name_en}`, highlight: client.name_en },
+            source_b_ref: { doc: f.filename, location: entry.loc_en, excerpt: entry.display, highlight: cand },
+            redline_before: cand,
+            redline_after: client.name_en,
+            options: [
+              { id: 'A', recommended: true, label_en: `Delete/Replace '${cand}' with '${client.name_en}'`, label_zh: `刪除並替換「${cand}」為「${client.name_en}」`, impact_en: 'Cleans ghost client across all outputs.', impact_zh: '於所有輸出清除串戶名稱。' },
+              { id: 'B', recommended: false, label_en: `Legitimate counterparty / related company — Whitelist '${cand}' in Firm Memory`, label_zh: `屬真實交易對手／關連公司 — 將「${cand}」加入事務所白名單`, impact_en: 'Teaches Firm Memory to skip this entity in future scans.', impact_zh: '自動教導事務所學習庫日後不再誤報此名稱。' },
+            ]
+          });
+          if (seenGhosts.size >= 2) break;
+        }
         if (seenGhosts.size >= 2) break;
       }
 
       // A7. HKD 3-Decimal Separator Trap (e.g., 41.983 or 1.132,368)
-      const sepMatch = text.match(/\b(\d{1,3}\.\d{3},\d{3}|\d{1,3}\.\d{3})(?=\s|$|[^0-9.,])/);
-      if (sepMatch) {
+      const sepHit = locateMatchInLineMap(lineMap, /\b(\d{1,3}\.\d{3},\d{3}|\d{1,3}\.\d{3})(?=\s|$|[^0-9.,])/);
+      if (sepHit) {
         anyDecTrap = true;
-        const badNum = sepMatch[1];
+        const badNum = sepHit.match[1];
         const goodNum = badNum.replace('.', ',');
         pushFinding({
           rule_layer: 6, severity: 'HIGH', category: 'GRAMMAR',
-          doc_ref_en: `${f.filename} (HKD Number Formatting)`, doc_ref_zh: `${f.filename}（港元千分位格式檢查）`,
+          doc_ref_en: `${f.filename} → ${sepHit.entry.loc_en}`,
+          doc_ref_zh: `${f.filename} → ${sepHit.entry.loc_zh}`,
           title_en: `HKD Decimal Separator Typo Detected: '${badNum}' (Should be '${goodNum}')`,
           title_zh: `港元千分位錯植為小數點：「${badNum}」（應為「${goodNum}」）`,
-          explanation_en: `Found '${badNum}' using a period instead of a thousands comma — understates HKD figures by 1,000x and fails IRD iXBRL validation.`,
-          explanation_zh: `於 ${f.filename} 發現「${badNum}」誤用小數點代替千分位逗號，會令金額縮小一千倍並導致 iXBRL 驗證失敗。`,
+          explanation_en: `Found '${badNum}' at ${f.filename} (${sepHit.entry.loc_en}) using a period instead of a thousands comma — understates HKD figures by 1,000x and fails IRD iXBRL validation.`,
+          explanation_zh: `於 ${f.filename}（${sepHit.entry.loc_zh}）發現「${badNum}」誤用小數點代替千分位逗號，會令金額縮小一千倍並導致 iXBRL 驗證失敗。`,
           why_it_matters_en: 'Severe presentation & IRD eTAX / iXBRL ingestion failure.',
           why_it_matters_zh: '嚴重影響報表專業度及稅務局 iXBRL 系統讀取。',
           source_a_ref: { doc: 'HKD Standard Formatting', location: 'Layer 6 Proofing', excerpt: `Standard HKD Format: ${goodNum}`, highlight: goodNum },
-          source_b_ref: { doc: f.filename, location: 'Extracted Text', excerpt: `Detected typo number: ${badNum}`, highlight: badNum },
+          source_b_ref: { doc: f.filename, location: sepHit.entry.loc_en, excerpt: sepHit.entry.display, highlight: badNum },
           redline_before: badNum,
           redline_after: goodNum,
           options: [
@@ -3176,21 +3397,23 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       }
 
       // A8. Cap. 32 Par Value & SME-FRS Cash Flow Statement Hygiene
-      const parMatch = text.match(/ordinary\s+shares?\s+of\s+(?:HK)?\$?\s*1(?:\.00)?\s+each|authorised\s+share\s+capital/i);
-      if (parMatch) {
+      const parHit = locateMatchInLineMap(lineMap, /ordinary\s+shares?\s+of\s+(?:HK)?\$?\s*1(?:\.00)?\s+each|authorised\s+share\s+capital/i);
+      if (parHit) {
         anyCompliance = true;
+        const matchedStr = parHit.match[0];
         pushFinding({
           rule_layer: 4, severity: 'HIGH', category: 'COMPLIANCE',
-          doc_ref_en: `${f.filename} (Cap. 622 s.135 Check)`, doc_ref_zh: `${f.filename}（第622章第135條檢查）`,
-          title_en: `Outdated Cap. 32 Par-Value Wording Detected: '${parMatch[0]}'`,
-          title_zh: `檢出過時舊公司條例（第32章）面值字眼：「${parMatch[0]}」`,
-          explanation_en: `Found '${parMatch[0]}' in ${f.filename}. Par value and authorised share capital were abolished in Hong Kong under Cap. 622 s.135.`,
-          explanation_zh: `於 ${f.filename} 檢出「${parMatch[0]}」。香港《公司條例》（第622章）第135條早於 2014 年廢除股份面值及法定股本。`,
+          doc_ref_en: `${f.filename} → ${parHit.entry.loc_en}`,
+          doc_ref_zh: `${f.filename} → ${parHit.entry.loc_zh}`,
+          title_en: `Outdated Cap. 32 Par-Value Wording Detected: '${matchedStr}'`,
+          title_zh: `檢出過時舊公司條例（第32章）面值字眼：「${matchedStr}」`,
+          explanation_en: `Found '${matchedStr}' at ${f.filename} (${parHit.entry.loc_en}). Par value and authorised share capital were abolished in Hong Kong under Cap. 622 s.135.`,
+          explanation_zh: `於 ${f.filename}（${parHit.entry.loc_zh}）檢出「${matchedStr}」。香港《公司條例》（第622章）第135條早於 2014 年廢除股份面值及法定股本。`,
           why_it_matters_en: 'Frequently cited statutory non-compliance in HKICPA / AFRD practice reviews.',
           why_it_matters_zh: '屬香港會計師公會及會財局執業審核高頻違規項目。',
           source_a_ref: { doc: 'Companies Ordinance (Cap. 622) s.135', location: 'Mandatory No-Par Regime', excerpt: 'Issued and fully paid ordinary shares (no par value).', highlight: 'no par value' },
-          source_b_ref: { doc: f.filename, location: 'Share Capital Note', excerpt: parMatch[0], highlight: parMatch[0] },
-          redline_before: parMatch[0],
+          source_b_ref: { doc: f.filename, location: parHit.entry.loc_en, excerpt: parHit.entry.display, highlight: matchedStr },
+          redline_before: matchedStr,
           redline_after: 'ordinary share(s) (no par value under Cap. 622)',
           options: [
             { id: 'A', recommended: true, label_en: 'Remove outdated Cap. 32 par-value wording', label_zh: '刪除過時第32章面值字眼並改為第622章無面值寫法', impact_en: 'Ensures full Cap. 622 s.135 compliance.', impact_zh: '完全符合第622章第135條法例要求。' },
@@ -3199,20 +3422,22 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         });
       }
 
-      if (client.accounting_framework === 'SME-FRS' && /cash\s+flow\s+statement/i.test(text)) {
+      const cfHit = client.accounting_framework === 'SME-FRS' ? locateMatchInLineMap(lineMap, /cash\s+flow\s+statement/i) : null;
+      if (cfHit) {
         anyCompliance = true;
         pushFinding({
           rule_layer: 4, severity: 'MEDIUM', category: 'COMPLIANCE',
-          doc_ref_en: `${f.filename} (SME-FRS Hygiene)`, doc_ref_zh: `${f.filename}（SME-FRS 準則一致檢查）`,
+          doc_ref_en: `${f.filename} → ${cfHit.entry.loc_en}`,
+          doc_ref_zh: `${f.filename} → ${cfHit.entry.loc_zh}`,
           title_en: "SME-FRS Template Artifact: References 'Cash Flow Statement'",
           title_zh: 'SME-FRS 模板殘留：內文誤提「現金流量表 (Cash Flow Statement)」',
-          explanation_en: `${f.filename} references a 'Cash Flow Statement', which is omitted under SME-FRS.`,
-          explanation_zh: `${f.filename} 內文提及「現金流量表」，惟 SME-FRS 財務報表並不編製現金流量表。`,
+          explanation_en: `${f.filename} (${cfHit.entry.loc_en}) references a 'Cash Flow Statement', which is omitted under SME-FRS.`,
+          explanation_zh: `${f.filename}（${cfHit.entry.loc_zh}）內文提及「現金流量表」，惟 SME-FRS 財務報表並不編製現金流量表。`,
           why_it_matters_en: 'Indicates uncleaned copy-paste from a full HKFRS template.',
           why_it_matters_zh: '顯示從全套 HKFRS 模板複製時未清理乾淨。',
           source_a_ref: { doc: 'SME-FRS Section 1', location: 'Required Statements', excerpt: 'SME-FRS omits Cash Flow Statement.', highlight: 'omits Cash Flow Statement' },
-          source_b_ref: { doc: f.filename, location: 'Accounting Policies', excerpt: '...for the purpose of the cash flow statement...', highlight: 'cash flow statement' },
-          redline_before: 'for the purpose of the cash flow statement',
+          source_b_ref: { doc: f.filename, location: cfHit.entry.loc_en, excerpt: cfHit.entry.display, highlight: cfHit.match[0] },
+          redline_before: cfHit.match[0],
           redline_after: '[Delete cash flow statement reference]',
           options: [
             { id: 'A', recommended: true, label_en: 'Remove Cash Flow Statement reference from SME-FRS policy note', label_zh: '刪除 SME-FRS 會計政策中之現金流量表殘留字眼', impact_en: 'Aligns notes with SME-FRS.', impact_zh: '附註完全對齊 SME-FRS。' },
@@ -3232,24 +3457,26 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         { rx: /\baccured\b/i, bad: 'accured', good: 'accrued' },
       ];
       for (const tr of typoRules) {
-        const tm = text.match(tr.rx);
-        if (tm) {
+        const tmHit = locateMatchInLineMap(lineMap, tr.rx);
+        if (tmHit) {
           anyTypo = true;
+          const badWord = tmHit.match[0];
           pushFinding({
             rule_layer: 6, severity: 'MEDIUM', category: 'GRAMMAR',
-            doc_ref_en: `${f.filename} (Layer 6 Proofing)`, doc_ref_zh: `${f.filename}（第6層專業語法校對）`,
-            title_en: `Professional Proofing Typo: '${tm[0]}' → '${tr.good}'`,
-            title_zh: `專業英文錯字：「${tm[0]}」應改為「${tr.good}」`,
-            explanation_en: `Detected clerical spelling/grammar typo '${tm[0]}' in ${f.filename}.`,
-            explanation_zh: `於 ${f.filename} 檢出常見執業英文錯字「${tm[0]}」（正確寫法：「${tr.good}」）。`,
+            doc_ref_en: `${f.filename} → ${tmHit.entry.loc_en}`,
+            doc_ref_zh: `${f.filename} → ${tmHit.entry.loc_zh}`,
+            title_en: `Professional Proofing Typo: '${badWord}' → '${tr.good}'`,
+            title_zh: `專業英文錯字：「${badWord}」應改為「${tr.good}」`,
+            explanation_en: `Detected clerical spelling/grammar typo '${badWord}' at ${f.filename} (${tmHit.entry.loc_en}).`,
+            explanation_zh: `於 ${f.filename}（${tmHit.entry.loc_zh}）檢出常見執業英文錯字「${badWord}」（正確寫法：「${tr.good}」）。`,
             why_it_matters_en: 'Eliminates embarrassing clerical typos before client & bank delivery.',
             why_it_matters_zh: '在交付客戶及銀行前消除低級拼寫錯誤，維護事務所專業形象。',
             source_a_ref: { doc: 'HK CPA Proofing Dictionary', location: 'Layer 6', excerpt: `Correct: ${tr.good}`, highlight: tr.good },
-            source_b_ref: { doc: f.filename, location: 'Document Text', excerpt: `Found: ${tm[0]}`, highlight: tm[0] },
-            redline_before: tm[0],
+            source_b_ref: { doc: f.filename, location: tmHit.entry.loc_en, excerpt: tmHit.entry.display, highlight: badWord },
+            redline_before: badWord,
             redline_after: tr.good,
             options: [
-              { id: 'A', recommended: true, label_en: `Auto-correct '${tm[0]}' to '${tr.good}'`, label_zh: `自動更正「${tm[0]}」為「${tr.good}」`, impact_en: 'Polishes Red-Line & Clean Final output.', impact_zh: '自動修正紅線及潔淨定稿。' },
+              { id: 'A', recommended: true, label_en: `Auto-correct '${badWord}' to '${tr.good}'`, label_zh: `自動更正「${badWord}」為「${tr.good}」`, impact_en: 'Polishes Red-Line & Clean Final output.', impact_zh: '自動修正紅線及潔淨定稿。' },
               { id: 'B', recommended: false, label_en: 'Ignore', label_zh: '略過', impact_en: 'Marks reviewed.', impact_zh: '標記已覆核。' },
             ]
           });
@@ -3267,6 +3494,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     const matrixBalances = [];
     for (const def of CANONICAL_DEFS) {
       let apmVal = null, fsCurr = null, fsComp = null, taxVal = null;
+      let fsCompFile = '', fsCompLoc = '', fsCompLocZh = '', fsCompLine = '';
       const occurrences = [];
       for (const f of cyDocs) {
         const hit = f.doc_profile?.metrics?.[def.code];
@@ -3274,10 +3502,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         const bkt = f.doc_profile.bucket;
         occurrences.push({ file: f, bucket: bkt, hit });
         if (bkt === 'APM' && apmVal === null) apmVal = hit.current;
-        else if (bkt === 'FS' && fsCurr === null) { fsCurr = hit.current; if (hit.comparative !== null) fsComp = hit.comparative; }
+        else if (bkt === 'FS' && fsCurr === null) {
+          fsCurr = hit.current;
+          if (hit.comparative !== null) { fsComp = hit.comparative; fsCompFile = f.filename; fsCompLoc = hit.location; fsCompLocZh = hit.location_zh || hit.location; fsCompLine = hit.rawLine; }
+        }
         else if (bkt === 'TAX' && taxVal === null) taxVal = hit.current;
         else if (bkt === 'COSEC' && def.code === 'EQ_SHARE_CAP' && apmVal === null) apmVal = hit.current;
-        else if (fsCurr === null) { fsCurr = hit.current; if (hit.comparative !== null) fsComp = hit.comparative; }
+        else if (fsCurr === null) {
+          fsCurr = hit.current;
+          if (hit.comparative !== null) { fsComp = hit.comparative; fsCompFile = f.filename; fsCompLoc = hit.location; fsCompLocZh = hit.location_zh || hit.location; fsCompLine = hit.rawLine; }
+        }
       }
       if (apmVal !== null || fsCurr !== null || taxVal !== null) {
         matrixBalances.push({
@@ -3289,7 +3523,11 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
           apm_amount: apmVal,
           fs_current_amount: fsCurr,
           fs_comparative_amount: fsComp,
-          tax_comp_amount: taxVal
+          tax_comp_amount: taxVal,
+          fs_comp_file: fsCompFile,
+          fs_comp_loc: fsCompLoc,
+          fs_comp_loc_zh: fsCompLocZh,
+          fs_comp_line: fsCompLine
         });
       }
 
@@ -3306,29 +3544,33 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
             xdocVariances++;
             const isRounding = diff <= 1.0;
             const sev = isRounding ? 'LOW' : (diff >= 1000 || (vA * vB < 0) ? 'CRITICAL' : 'HIGH');
+            const locAEn = base.hit.location || 'Line 1';
+            const locAZh = base.hit.location_zh || locAEn;
+            const locBEn = other.hit.location || 'Line 1';
+            const locBZh = other.hit.location_zh || locBEn;
             pushFinding({
               rule_layer: 2,
               severity: sev,
               category: 'TIE_OUT',
-              doc_ref_en: `${base.file.filename} vs. ${other.file.filename}`,
-              doc_ref_zh: `${base.file.filename} 對 ${other.file.filename}`,
+              doc_ref_en: `${other.file.filename} → ${locBEn}  vs.  ${base.file.filename} → ${locAEn}`,
+              doc_ref_zh: `${other.file.filename} → ${locBZh}  對  ${base.file.filename} → ${locAZh}`,
               title_en: isRounding
                 ? `Cross-Document Rounding Difference (${def.label_en}): HK$${fmtNum(diff)}`
                 : `Cross-Document Number Mismatch (${def.label_en}): ${fmtNum(vA)} vs. ${fmtNum(vB)} (Variance HK$${fmtNum(diff)})`,
               title_zh: isRounding
                 ? `跨文件四捨五入尾差（${def.label_zh}）：相差 HK$${fmtNum(diff)}`
                 : `跨文件金額不符（${def.label_zh}）：${fmtNum(vA)} 對 ${fmtNum(vB)}（相差 HK$${fmtNum(diff)}）`,
-              explanation_en: `${def.label_en} does not tie across uploaded engagement files: ${base.file.filename} (${base.hit.location}) reports HK$${fmtNum(base.hit.current)}, whereas ${other.file.filename} (${other.hit.location}) reports HK$${fmtNum(other.hit.current)} — an unexplained variance of HK$${fmtNum(diff)}.`,
-              explanation_zh: `上載的不同文件在「${def.label_zh}」金額未能對數：${base.file.filename}（${base.hit.location}）列示 HK$${fmtNum(base.hit.current)}，但 ${other.file.filename}（${other.hit.location}）列示 HK$${fmtNum(other.hit.current)}，相差 HK$${fmtNum(diff)}。`,
+              explanation_en: `${def.label_en} does not tie across uploaded engagement files: ${base.file.filename} (${locAEn}) reports HK$${fmtNum(base.hit.current)}, whereas ${other.file.filename} (${locBEn}) reports HK$${fmtNum(other.hit.current)} — an unexplained variance of HK$${fmtNum(diff)}.`,
+              explanation_zh: `上載的不同文件在「${def.label_zh}」金額未能對數：${base.file.filename}（${locAZh}）列示 HK$${fmtNum(base.hit.current)}，但 ${other.file.filename}（${locBZh}）列示 HK$${fmtNum(other.hit.current)}，相差 HK$${fmtNum(diff)}。`,
               why_it_matters_en: 'APM workpapers, Audited Financial Statements, Profits Tax Computation, and Co-Sec filings must agree 100% before Partner sign-off.',
               why_it_matters_zh: '審計工作底稿、已審計財務報表、利得稅計算表及公司秘書文件必須 100% 勾稽一致，否則會引發稅局查詢或執業審核問題。',
-              source_a_ref: { doc: `${base.file.filename} (${base.bucket})`, location: base.hit.location, excerpt: base.hit.rawLine, highlight: fmtNum(base.hit.current) },
-              source_b_ref: { doc: `${other.file.filename} (${other.bucket})`, location: other.hit.location, excerpt: other.hit.rawLine, highlight: fmtNum(other.hit.current) },
-              redline_before: `${other.file.filename} ${def.label_en}: HK$${fmtNum(other.hit.current)}`,
+              source_a_ref: { doc: `${base.file.filename} (${base.bucket})`, location: locAEn, excerpt: base.hit.rawLine, highlight: fmtNum(base.hit.current) },
+              source_b_ref: { doc: `${other.file.filename} (${other.bucket})`, location: locBEn, excerpt: other.hit.rawLine, highlight: fmtNum(other.hit.current) },
+              redline_before: `${other.file.filename} [${locBEn}] ${def.label_en}: HK$${fmtNum(other.hit.current)}`,
               redline_after: `Synchronize ${def.label_en} across all files to HK$${fmtNum(base.hit.current)}`,
               options: [
-                { id: 'A', recommended: true, label_en: `Align ${other.file.filename} to ${base.file.filename} figure: HK$${fmtNum(base.hit.current)}`, label_zh: `以 ${base.file.filename} 為準，將 ${other.file.filename} 同步修正為 HK$${fmtNum(base.hit.current)}`, impact_en: `Eliminates HK$${fmtNum(diff)} cross-document variance.`, impact_zh: `消除 HK$${fmtNum(diff)} 跨文件對數差異。` },
-                { id: 'B', recommended: false, label_en: `Align ${base.file.filename} to ${other.file.filename} figure: HK$${fmtNum(other.hit.current)}`, label_zh: `改以 ${other.file.filename} 為準，將 ${base.file.filename} 修正為 HK$${fmtNum(other.hit.current)}`, impact_en: 'Updates primary schedule to match alternate document.', impact_zh: '改按另一份文件金額同步。' },
+                { id: 'A', recommended: true, label_en: `Align ${other.file.filename} (${locBEn}) to ${base.file.filename} figure: HK$${fmtNum(base.hit.current)}`, label_zh: `以 ${base.file.filename} 為準，將 ${other.file.filename}（${locBZh}）同步修正為 HK$${fmtNum(base.hit.current)}`, impact_en: `Eliminates HK$${fmtNum(diff)} cross-document variance.`, impact_zh: `消除 HK$${fmtNum(diff)} 跨文件對數差異。` },
+                { id: 'B', recommended: false, label_en: `Align ${base.file.filename} (${locAEn}) to ${other.file.filename} figure: HK$${fmtNum(other.hit.current)}`, label_zh: `改以 ${other.file.filename} 為準，將 ${base.file.filename}（${locAZh}）修正為 HK$${fmtNum(other.hit.current)}`, impact_en: 'Updates primary schedule to match alternate document.', impact_zh: '改按另一份文件金額同步。' },
                 { id: 'C', recommended: false, label_en: 'Custom Override / Assign Audit Senior to Reconcile', label_zh: '自訂金額／指派審計主任核實差異原因', impact_en: 'Logs partner instruction in AFRD Audit Trail.', impact_zh: '記錄合夥人覆核指示。' },
               ]
             });
@@ -3348,9 +3590,15 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       const brOwners = [], irdOwners = [], dateOwners = [];
       for (const f of cyDocs) {
         const md = f.doc_profile?.metadata || {};
-        for (const br of (md.br_numbers || [])) brOwners.push({ file: f.filename, val: br });
-        for (const ird of (md.ird_file_nos || [])) irdOwners.push({ file: f.filename, val: ird });
-        for (const d of (md.report_dates || [])) dateOwners.push({ file: f.filename, iso: d.iso, raw: d.raw, line: d.line });
+        for (const bd of (md.br_details || (md.br_numbers || []).map(v => ({ value: v, location: 'Document Header', location_zh: '文件標題', line: `BR No.: ${v}` })))) {
+          brOwners.push({ file: f.filename, val: bd.value, location: bd.location, location_zh: bd.location_zh || bd.location, line: bd.line });
+        }
+        for (const idd of (md.ird_details || (md.ird_file_nos || []).map(v => ({ value: v, location: 'Document Header', location_zh: '文件標題', line: `IRD File No.: ${v}` })))) {
+          irdOwners.push({ file: f.filename, val: idd.value, location: idd.location, location_zh: idd.location_zh || idd.location, line: idd.line });
+        }
+        for (const d of (md.report_dates || [])) {
+          dateOwners.push({ file: f.filename, iso: d.iso, raw: d.raw, line: d.line, location: d.location || 'Approval / Report Date', location_zh: d.location_zh || d.location || '報告日期欄' });
+        }
       }
       const uniqueBrs = [...new Set(brOwners.map(x => x.val))];
       if (uniqueBrs.length > 1) {
@@ -3359,15 +3607,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         const b = brOwners.find(x => x.val === uniqueBrs[1]);
         pushFinding({
           rule_layer: 2, severity: 'HIGH', category: 'TIE_OUT',
-          doc_ref_en: `${a.file} vs. ${b.file} (BR No.)`, doc_ref_zh: `${a.file} 對 ${b.file}（商業登記證號）`,
+          doc_ref_en: `${b.file} → ${b.location}  vs.  ${a.file} → ${a.location}`,
+          doc_ref_zh: `${b.file} → ${b.location_zh}  對  ${a.file} → ${a.location_zh}`,
           title_en: `Cross-Document BR Number Conflict: '${a.val}' vs. '${b.val}'`,
           title_zh: `跨文件商業登記證號不一致：「${a.val}」對「${b.val}」`,
-          explanation_en: `${a.file} states BR No. '${a.val}' while ${b.file} states '${b.val}'.`,
-          explanation_zh: `${a.file} 印有商業登記證號「${a.val}」，但 ${b.file} 卻寫「${b.val}」。`,
+          explanation_en: `${a.file} (${a.location}) states BR No. '${a.val}' while ${b.file} (${b.location}) states '${b.val}'.`,
+          explanation_zh: `${a.file}（${a.location_zh}）印有商業登記證號「${a.val}」，但 ${b.file}（${b.location_zh}）卻寫「${b.val}」。`,
           why_it_matters_en: 'Conflicting BR numbers indicate copy-paste contamination or wrong client entity.',
           why_it_matters_zh: '商業登記證號跨文件不符，極可能屬串戶或打字錯誤，會導致稅局／公司註冊處退件。',
-          source_a_ref: { doc: a.file, location: 'BR No.', excerpt: `BR Number: ${a.val}`, highlight: a.val },
-          source_b_ref: { doc: b.file, location: 'BR No.', excerpt: `BR Number: ${b.val}`, highlight: b.val },
+          source_a_ref: { doc: a.file, location: a.location, excerpt: a.line, highlight: a.val },
+          source_b_ref: { doc: b.file, location: b.location, excerpt: b.line, highlight: b.val },
           redline_before: `BR No.: ${b.val}`,
           redline_after: `BR No.: ${a.val}`,
           options: [
@@ -3384,15 +3633,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         const b = irdOwners.find(x => x.val === uniqueIrds[1]);
         pushFinding({
           rule_layer: 2, severity: 'HIGH', category: 'TIE_OUT',
-          doc_ref_en: `${a.file} vs. ${b.file} (IRD File No.)`, doc_ref_zh: `${a.file} 對 ${b.file}（稅務檔案編號）`,
+          doc_ref_en: `${b.file} → ${b.location}  vs.  ${a.file} → ${a.location}`,
+          doc_ref_zh: `${b.file} → ${b.location_zh}  對  ${a.file} → ${a.location_zh}`,
           title_en: `Cross-Document IRD File No. Conflict: '${a.val}' vs. '${b.val}'`,
           title_zh: `跨文件稅務檔案編號不一致：「${a.val}」對「${b.val}」`,
-          explanation_en: `${a.file} lists IRD File No. '${a.val}' while ${b.file} lists '${b.val}'.`,
-          explanation_zh: `${a.file} 列示稅務檔案編號「${a.val}」，但 ${b.file} 列示「${b.val}」。`,
+          explanation_en: `${a.file} (${a.location}) lists IRD File No. '${a.val}' while ${b.file} (${b.location}) lists '${b.val}'.`,
+          explanation_zh: `${a.file}（${a.location_zh}）列示稅務檔案編號「${a.val}」，但 ${b.file}（${b.location_zh}）列示「${b.val}」。`,
           why_it_matters_en: 'Mismatched IRD File Numbers cause eTAX / BIR51 filing failure.',
           why_it_matters_zh: '稅務檔案編號不符將導致利得稅申報退件。',
-          source_a_ref: { doc: a.file, location: 'IRD File No.', excerpt: `IRD File No.: ${a.val}`, highlight: a.val },
-          source_b_ref: { doc: b.file, location: 'IRD File No.', excerpt: `IRD File No.: ${b.val}`, highlight: b.val },
+          source_a_ref: { doc: a.file, location: a.location, excerpt: a.line, highlight: a.val },
+          source_b_ref: { doc: b.file, location: b.location, excerpt: b.line, highlight: b.val },
           redline_before: `IRD File No.: ${b.val}`,
           redline_after: `IRD File No.: ${a.val}`,
           options: [
@@ -3410,16 +3660,17 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         const b = dateOwners.find(x => x.iso === uniqueDates[1]);
         pushFinding({
           rule_layer: 2, severity: 'HIGH', category: 'TIE_OUT',
-          doc_ref_en: `${a.file} vs. ${b.file} (Report / Sign-Off Date)`, doc_ref_zh: `${a.file} 對 ${b.file}（報告及簽署日期）`,
+          doc_ref_en: `${b.file} → ${b.location}  vs.  ${a.file} → ${a.location}`,
+          doc_ref_zh: `${b.file} → ${b.location_zh}  對  ${a.file} → ${a.location_zh}`,
           title_en: `Cross-Document Report Date Mismatch: '${a.iso}' vs. '${b.iso}'`,
           title_zh: `跨文件報告／簽署日期不一致：「${a.iso}」對「${b.iso}」`,
-          explanation_en: `${a.file} records approval/report date '${a.raw}' (${a.iso}), whereas ${b.file} states '${b.raw}' (${b.iso}).`,
-          explanation_zh: `${a.file} 記錄報告／簽署日期為「${a.raw}」（${a.iso}），但 ${b.file} 卻為「${b.raw}」（${b.iso}）。`,
+          explanation_en: `${a.file} (${a.location}) records approval/report date '${a.raw}' (${a.iso}), whereas ${b.file} (${b.location}) states '${b.raw}' (${b.iso}).`,
+          explanation_zh: `${a.file}（${a.location_zh}）記錄報告／簽署日期為「${a.raw}」（${a.iso}），但 ${b.file}（${b.location_zh}）卻為「${b.raw}」（${b.iso}）。`,
           why_it_matters_en: 'Under HKSA 700, Directors\' Report, Balance Sheet approval, Management Rep Letter, and Auditor\'s Report dates must synchronize.',
           why_it_matters_zh: '根據 HKSA 700，董事報告、資產負債表批准日、管理層聲明書及核數師報告日期必須嚴格同步。',
-          source_a_ref: { doc: a.file, location: 'Approval / Report Date', excerpt: a.line, highlight: a.raw },
-          source_b_ref: { doc: b.file, location: 'Approval / Report Date', excerpt: b.line, highlight: b.raw },
-          redline_before: `${b.file} Date: ${b.raw}`,
+          source_a_ref: { doc: a.file, location: a.location, excerpt: a.line, highlight: a.raw },
+          source_b_ref: { doc: b.file, location: b.location, excerpt: b.line, highlight: b.raw },
+          redline_before: `${b.file} [${b.location}] Date: ${b.raw}`,
           redline_after: `Synchronize all report/approval dates to ${a.raw}`,
           options: [
             { id: 'A', recommended: true, label_en: `Synchronize all dates to ${a.iso}`, label_zh: `全套文件日期統一同步為 ${a.iso}`, impact_en: 'Achieves HKSA 700 date synchronization.', impact_zh: '達成 HKSA 700 簽署日期一致。' },
@@ -3434,28 +3685,30 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         || cyDocs.find(f => (f.doc_profile?.metrics?.PL_REVENUE?.current || 0) > 0);
       if (dormantFile && revFile) {
         metaChecked++; metaFailed++;
-        const revAmt = revFile.doc_profile.metrics.PL_REVENUE.current;
+        const revHit = revFile.doc_profile.metrics.PL_REVENUE;
+        const revAmt = revHit.current;
+        const dormDet = dormantFile.doc_profile?.metadata?.dormant_detail || { location: 'Principal Activity', location_zh: '主要業務描述', line: 'Status described as: dormant / 不活動' };
         const isSameFile = dormantFile === revFile;
         pushFinding({
           rule_layer: 4, severity: 'HIGH', category: 'NARRATIVE_MISMATCH',
-          doc_ref_en: isSameFile ? `${dormantFile.filename} (Internal Contradiction)` : `${dormantFile.filename} vs. ${revFile.filename}`,
-          doc_ref_zh: isSameFile ? `${dormantFile.filename}（內部敘述矛盾）` : `${dormantFile.filename} 對 ${revFile.filename}`,
+          doc_ref_en: `${dormantFile.filename} → ${dormDet.location}  vs.  ${revFile.filename} → ${revHit.location}`,
+          doc_ref_zh: `${dormantFile.filename} → ${dormDet.location_zh || dormDet.location}  對  ${revFile.filename} → ${revHit.location_zh || revHit.location}`,
           title_en: isSameFile
             ? `Internal Contradiction: '${dormantFile.filename}' Claims Dormant Despite Revenue HK$${fmtNum(revAmt)}`
             : `Cross-Document Contradiction: '${dormantFile.filename}' Claims Dormant vs. Revenue HK$${fmtNum(revAmt)} in '${revFile.filename}'`,
           title_zh: isSameFile
             ? `業務性質內部矛盾：${dormantFile.filename} 稱公司「不活動」，但同時錄得營業額 HK$${fmtNum(revAmt)}`
             : `跨文件業務性質矛盾：${dormantFile.filename} 稱公司「不活動」，但 ${revFile.filename} 錄得營業額 HK$${fmtNum(revAmt)}`,
-          explanation_en: `${dormantFile.filename} describes the company as dormant, directly contradicting audited revenue of HK$${fmtNum(revAmt)} in ${revFile.filename}.`,
-          explanation_zh: `${dormantFile.filename} 仍殘留「不活動 (dormant)」描述，與 ${revFile.filename} 實際錄得 HK$${fmtNum(revAmt)} 營業額嚴重矛盾。`,
+          explanation_en: `${dormantFile.filename} (${dormDet.location}) describes the company as dormant, directly contradicting audited revenue of HK$${fmtNum(revAmt)} in ${revFile.filename} (${revHit.location}).`,
+          explanation_zh: `${dormantFile.filename}（${dormDet.location_zh || dormDet.location}）仍殘留「不活動 (dormant)」描述，與 ${revFile.filename}（${revHit.location_zh || revHit.location}）實際錄得 HK$${fmtNum(revAmt)} 營業額嚴重矛盾。`,
           why_it_matters_en: 'Violates HKSA 720 consistency and invites IRD source-of-profits queries.',
           why_it_matters_zh: '違反 HKSA 720 一致性準則並容易招致稅務局查詢。',
-          source_a_ref: { doc: revFile.filename, location: revFile.doc_profile.metrics.PL_REVENUE.location, excerpt: revFile.doc_profile.metrics.PL_REVENUE.rawLine, highlight: fmtNum(revAmt) },
-          source_b_ref: { doc: dormantFile.filename, location: 'Principal Activity / Planning Memo', excerpt: 'Status described as: dormant / 不活動', highlight: 'dormant' },
-          redline_before: 'Principal activity: dormant',
+          source_a_ref: { doc: revFile.filename, location: revHit.location, excerpt: revHit.rawLine, highlight: fmtNum(revAmt) },
+          source_b_ref: { doc: dormantFile.filename, location: dormDet.location, excerpt: dormDet.line, highlight: 'dormant' },
+          redline_before: dormDet.line,
           redline_after: `Update principal activity to reflect active revenue (HK$${fmtNum(revAmt)})`,
           options: [
-            { id: 'A', recommended: true, label_en: `Remove 'dormant' in ${dormantFile.filename} and align principal activity with active trading`, label_zh: `刪除 ${dormantFile.filename} 中的「不活動」字眼並對齊實際業務描述`, impact_en: 'Resolves HKSA 720 contradiction.', impact_zh: '消除跨文件敘述矛盾。' },
+            { id: 'A', recommended: true, label_en: `Remove 'dormant' in ${dormantFile.filename} (${dormDet.location}) and align principal activity with active trading`, label_zh: `刪除 ${dormantFile.filename}（${dormDet.location_zh || dormDet.location}）中的「不活動」字眼並對齊實際業務描述`, impact_en: 'Resolves HKSA 720 contradiction.', impact_zh: '消除跨文件敘述矛盾。' },
             { id: 'B', recommended: false, label_en: 'Verify if revenue belongs to another entity', label_zh: '核查營業額是否誤植自其他公司', impact_en: 'Flags entity check.', impact_zh: '交團隊核實實體歸屬。' },
           ]
         });
@@ -3467,18 +3720,20 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     const anySupport = cyDocs.some(f => f.doc_profile?.metadata?.has_going_concern_support);
     if (negNetDoc && !anySupport) {
       anyCompliance = true;
-      const nlVal = negNetDoc.doc_profile.metrics.BS_NET_ASSETS.current;
+      const nlHit = negNetDoc.doc_profile.metrics.BS_NET_ASSETS;
+      const nlVal = nlHit.current;
       pushFinding({
         rule_layer: 5, severity: 'CRITICAL', category: 'COMPLIANCE',
-        doc_ref_en: `${negNetDoc.filename} & Draft FS Notes (HKSA 570)`, doc_ref_zh: `${negNetDoc.filename} 及草擬報表附註（HKSA 570）`,
+        doc_ref_en: `${negNetDoc.filename} → ${nlHit.location} (HKSA 570 Going Concern)`,
+        doc_ref_zh: `${negNetDoc.filename} → ${nlHit.location_zh || nlHit.location}（HKSA 570 持續經營）`,
         title_en: `HKSA 570 Going Concern Gap: Net Liabilities HK$${fmtNum(nlVal)} Without Director Support Disclosure`,
         title_zh: `HKSA 570 持續經營披露缺失：錄得淨負債 HK$${fmtNum(nlVal)} 但未見董事財務支持披露`,
-        explanation_en: `${negNetDoc.filename} reports Net Liabilities of HK$${fmtNum(nlVal)}, yet no uploaded Draft FS file contains continuing financial support disclosure.`,
-        explanation_zh: `${negNetDoc.filename} 顯示淨負債 HK$${fmtNum(nlVal)}，但全套上載文件中均未檢出股東／董事持續財務支持承諾披露。`,
+        explanation_en: `${negNetDoc.filename} (${nlHit.location}) reports Net Liabilities of HK$${fmtNum(nlVal)}, yet no uploaded Draft FS file contains continuing financial support disclosure.`,
+        explanation_zh: `${negNetDoc.filename}（${nlHit.location_zh || nlHit.location}）顯示淨負債 HK$${fmtNum(nlVal)}，但全套上載文件中均未檢出股東／董事持續財務支持承諾披露。`,
         why_it_matters_en: 'Mandatory HKSA 570 (Revised) & AFRD Practice Review critical inspection item.',
         why_it_matters_zh: '屬 HKSA 570 強制要求及會財局執業審核重點檢查項目。',
         source_a_ref: { doc: 'HKSA 570 Going Concern Trigger', location: 'Net Equity < 0', excerpt: `Net Liabilities: HK$${fmtNum(nlVal)} < 0\nRequired: Director Letter of Financial Support + Note disclosure.`, highlight: `HK$${fmtNum(nlVal)}` },
-        source_b_ref: { doc: negNetDoc.filename, location: negNetDoc.doc_profile.metrics.BS_NET_ASSETS.location, excerpt: negNetDoc.doc_profile.metrics.BS_NET_ASSETS.rawLine, highlight: fmtNum(nlVal) },
+        source_b_ref: { doc: negNetDoc.filename, location: nlHit.location, excerpt: nlHit.rawLine, highlight: fmtNum(nlVal) },
         redline_before: 'Going concern basis (no Director Support disclosure)',
         redline_after: `Notwithstanding net liabilities of HK$${fmtNum(Math.abs(nlVal))}, directors/shareholders have confirmed continuing financial support in writing.`,
         options: [
@@ -3495,34 +3750,43 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     const pyMap = {};
     if (pyVault) {
       for (const b of (pyVault.balances || [])) {
-        if (b.fs_current_amount != null) pyMap[b.canonical_code] = { val: b.fs_current_amount, src: `Locked ${pyVault.fy_label_en}` };
+        if (b.fs_current_amount != null) {
+          pyMap[b.canonical_code] = { val: b.fs_current_amount, src: `Locked ${pyVault.fy_label_en}`, loc: `${b.statement_type} · ${b.label_en}`, loc_zh: `${b.statement_type} · ${b.label_zh}`, line: `${b.label_en}: HK$${fmtNum(b.fs_current_amount)}` };
+        }
       }
     }
     for (const pf of pyDocs) {
       for (const [code, hit] of Object.entries(pf.doc_profile?.metrics || {})) {
-        if (!pyMap[code]) pyMap[code] = { val: hit.current, src: pf.filename };
+        if (!pyMap[code]) {
+          pyMap[code] = { val: hit.current, src: pf.filename, loc: hit.location || 'Line 1', loc_zh: hit.location_zh || hit.location || '第 1 行', line: hit.rawLine };
+        }
       }
     }
     if (Object.keys(pyMap).length > 0) {
       for (const b of matrixBalances) {
         if (b.fs_comparative_amount != null && pyMap[b.canonical_code]) {
           rollChecked++;
-          const expectedPy = pyMap[b.canonical_code].val;
+          const pyInfo = pyMap[b.canonical_code];
+          const expectedPy = pyInfo.val;
           const diff = Math.abs(b.fs_comparative_amount - expectedPy);
           if (diff > 1.0) {
             rollFailed++;
+            const cyFile = b.fs_comp_file || 'Current Year Draft FS';
+            const cyLoc = b.fs_comp_loc ? `${b.fs_comp_loc} (Comparative Col)` : `${b.label_en} (Comparative Col)`;
+            const cyLocZh = b.fs_comp_loc_zh ? `${b.fs_comp_loc_zh}（比較欄）` : `${b.label_zh}（比較欄）`;
             pushFinding({
               rule_layer: 3, severity: 'CRITICAL', category: 'ROLL_FORWARD',
-              doc_ref_en: `CY Comparative vs. ${pyMap[b.canonical_code].src}`, doc_ref_zh: `本年度比較欄 對 ${pyMap[b.canonical_code].src}`,
+              doc_ref_en: `${cyFile} → ${cyLoc}  vs.  ${pyInfo.src} → ${pyInfo.loc}`,
+              doc_ref_zh: `${cyFile} → ${cyLocZh}  對  ${pyInfo.src} → ${pyInfo.loc_zh}`,
               title_en: `Layer 3 Roll-Forward Mismatch (${b.label_en}): CY Comp ${fmtNum(b.fs_comparative_amount)} vs. PY Signed ${fmtNum(expectedPy)}`,
               title_zh: `第 3 層承前比較數字不符（${b.label_zh}）：本年比較欄 ${fmtNum(b.fs_comparative_amount)} 對 上年定稿 ${fmtNum(expectedPy)}`,
-              explanation_en: `Current year comparative column for ${b.label_en} prints HK$${fmtNum(b.fs_comparative_amount)}, which fails to match prior-year signed figure HK$${fmtNum(expectedPy)} (variance HK$${fmtNum(diff)}).`,
-              explanation_zh: `本年度報表比較欄「${b.label_zh}」列示 HK$${fmtNum(b.fs_comparative_amount)}，與上年度已簽署定稿 HK$${fmtNum(expectedPy)} 相差 HK$${fmtNum(diff)}。`,
+              explanation_en: `${cyFile} (${cyLoc}) prints comparative ${b.label_en} as HK$${fmtNum(b.fs_comparative_amount)}, which fails to match prior-year signed figure HK$${fmtNum(expectedPy)} in ${pyInfo.src} (${pyInfo.loc}) — variance HK$${fmtNum(diff)}.`,
+              explanation_zh: `${cyFile}（${cyLocZh}）列示「${b.label_zh}」比較金額 HK$${fmtNum(b.fs_comparative_amount)}，與 ${pyInfo.src}（${pyInfo.loc_zh}）已簽署定稿 HK$${fmtNum(expectedPy)} 相差 HK$${fmtNum(diff)}。`,
               why_it_matters_en: 'Prior-year comparative figures must agree 100% with last year\'s signed statutory accounts unless a formal restatement note is disclosed.',
               why_it_matters_zh: '比較欄數字必須與上年度已簽署報表 100% 吻合（除非正式披露重列附註）。',
-              source_a_ref: { doc: pyMap[b.canonical_code].src, location: b.label_en, excerpt: `Signed Prior-Year Closing: HK$${fmtNum(expectedPy)}`, highlight: fmtNum(expectedPy) },
-              source_b_ref: { doc: 'Current Year Draft FS Comparative Column', location: b.label_en, excerpt: `CY Comparative Printed: HK$${fmtNum(b.fs_comparative_amount)}`, highlight: fmtNum(b.fs_comparative_amount) },
-              redline_before: `Comparative ${b.label_en}: HK$${fmtNum(b.fs_comparative_amount)}`,
+              source_a_ref: { doc: pyInfo.src, location: pyInfo.loc, excerpt: pyInfo.line || `Signed Prior-Year Closing: HK$${fmtNum(expectedPy)}`, highlight: fmtNum(expectedPy) },
+              source_b_ref: { doc: cyFile, location: cyLoc, excerpt: b.fs_comp_line || `CY Comparative Printed: HK$${fmtNum(b.fs_comparative_amount)}`, highlight: fmtNum(b.fs_comparative_amount) },
+              redline_before: `${cyFile} [${cyLoc}] ${b.label_en}: HK$${fmtNum(b.fs_comparative_amount)}`,
               redline_after: `Comparative ${b.label_en}: HK$${fmtNum(expectedPy)}`,
               options: [
                 { id: 'A', recommended: true, label_en: `Roll forward exact PY signed figure HK$${fmtNum(expectedPy)}`, label_zh: `按上年度已簽署數字更正比較欄為 HK$${fmtNum(expectedPy)}`, impact_en: 'Achieves 100% Layer 3 comparative tie-out.', impact_zh: '恢復跨年度 100% 承前對數。' },
@@ -3859,6 +4123,22 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   // =========================================================================
   // 7. REAL CLIENT-SIDE SYNCHRONIZED OUTPUT GENERATORS (.doc, .zip, Audit Trail)
   // =========================================================================
+  function highlightPrintExcerpt(text, needle) {
+    const safe = esc(String(text || '').trim());
+    if (!needle) return safe;
+    const safeNeedle = esc(String(needle));
+    if (!safeNeedle || !safe.includes(safeNeedle)) return safe;
+    return safe.split(safeNeedle).join(`<span class="pr-mark">${safeNeedle}</span>`);
+  }
+
+  function hasDistinctRefSource(f) {
+    const aDoc = String(f?.source_a_ref?.doc || '').trim();
+    const bDoc = String(f?.source_b_ref?.doc || '').trim();
+    if (!aDoc) return false;
+    if (/^(?:Active Client Master|HKD Standard Formatting|HK CPA Proofing Dictionary|Firm Proofing Standard|PDF Readability Guardrail|Document Hygiene Standard|IRD File No\. Format Rule|Layer 1 Excel Formula Scanner)$/i.test(aDoc)) return false;
+    return aDoc !== bDoc || (f?.source_a_ref?.location && f.source_a_ref.location !== f?.source_b_ref?.location);
+  }
+
   function buildRedlineDocHtml(eng, client, outLang) {
     const isZh = outLang === 'zh';
     const isBi = outLang === 'bi';
@@ -3867,17 +4147,33 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     const rows = eng.findings.map(f => {
       const titleTxt = isZh ? f.title_zh : isBi ? `${f.title_en}<br/><span style="color:#475569">${f.title_zh}</span>` : f.title_en;
       const afterTxt = f.selected_option_id === 'C' && f.custom_value ? f.custom_value : f.redline_after;
+      const recOpt = (f.options || []).find(o => o.id === (f.selected_option_id || 'A')) || (f.options || [])[0];
       const st = f.selected_option_id ? `Approved (Option ${f.selected_option_id})` : 'Queued / Pending';
+      const targetDoc = f.source_b_ref?.doc || (isZh ? f.doc_ref_zh : f.doc_ref_en);
+      const targetLoc = f.source_b_ref?.location || '';
+      const targetEx = f.source_b_ref?.excerpt || '';
+      const showRef = hasDistinctRefSource(f);
       return `<tr>
-        <td style="padding:6px;border:1px solid #cbd5e1;font-family:monospace;font-weight:bold;">${esc(f.code)}<br/>${esc(f.severity)}</td>
-        <td style="padding:6px;border:1px solid #cbd5e1;">${titleTxt}<br/><small style="color:#64748b">${esc(isZh ? f.doc_ref_zh : f.doc_ref_en)}</small></td>
-        <td style="padding:6px;border:1px solid #cbd5e1;">
-          <span style="background:#ffe4e6;color:#be123c;text-decoration:line-through;padding:1px 4px;">${esc(f.redline_before)}</span>
-          &nbsp;→&nbsp;
-          <span style="background:#d1fae5;color:#065f46;font-weight:bold;padding:1px 4px;">${esc(afterTxt)}</span>
-          ${f.partner_note ? `<div style="margin-top:4px;font-size:11px;color:#334155;">Partner Note: ${esc(f.partner_note)}</div>` : ''}
+        <td style="padding:6px;border:1px solid #cbd5e1;font-family:monospace;font-weight:bold;vertical-align:top;">${esc(f.code)}<br/>${esc(f.severity)}<br/><span style="font-weight:normal;color:#64748b;font-size:8.5pt;">L${f.rule_layer}</span></td>
+        <td style="padding:6px;border:1px solid #cbd5e1;vertical-align:top;">
+          <strong>${titleTxt}</strong>
+          <div style="margin-top:5px;background:#fffbeb;border:1px solid #fcd34d;border-left:3px solid #d97706;padding:4px 6px;font-size:9pt;">
+            <div><strong style="color:#92400e;">📍 ${isZh ? '錯誤位置' : 'Error Location'}:</strong> <strong>${esc(targetDoc)}</strong> ${targetLoc ? `→ <span style="background:#0f2537;color:#fff;padding:1px 5px;font-family:monospace;">${esc(targetLoc)}</span>` : ''}</div>
+            ${targetEx ? `<div style="margin-top:2px;font-family:monospace;color:#334155;">${esc(targetEx)}</div>` : ''}
+          </div>
+          ${showRef ? `
+            <div style="margin-top:3px;background:#f0f9ff;border:1px solid #bae6fd;border-left:3px solid #0284c7;padding:4px 6px;font-size:9pt;">
+              <div><strong style="color:#075985;">📌 ${isZh ? '對照基準' : 'Reference Source'}:</strong> <strong>${esc(f.source_a_ref.doc)}</strong> ${f.source_a_ref.location ? `→ <span style="background:#075985;color:#fff;padding:1px 5px;font-family:monospace;">${esc(f.source_a_ref.location)}</span>` : ''}</div>
+              ${f.source_a_ref.excerpt ? `<div style="margin-top:2px;font-family:monospace;color:#334155;">${esc(f.source_a_ref.excerpt)}</div>` : ''}
+            </div>` : ''}
         </td>
-        <td style="padding:6px;border:1px solid #cbd5e1;font-weight:bold;color:${f.selected_option_id ? '#0f766e' : '#b45309'}">${esc(st)}</td>
+        <td style="padding:6px;border:1px solid #cbd5e1;vertical-align:top;">
+          <div><span style="background:#ffe4e6;color:#be123c;text-decoration:line-through;padding:1px 4px;">${esc(f.redline_before)}</span></div>
+          <div style="margin-top:3px;">→ <span style="background:#d1fae5;color:#065f46;font-weight:bold;padding:1px 4px;">${esc(afterTxt)}</span></div>
+          ${recOpt ? `<div style="margin-top:4px;font-size:9pt;color:#0f2537;"><strong>💡 ${isZh ? '建議修正' : 'Suggestion'}:</strong> ${esc(isZh ? recOpt.label_zh : recOpt.label_en)}</div>` : ''}
+          ${f.partner_note ? `<div style="margin-top:3px;font-size:9pt;color:#334155;font-style:italic;">Partner Note: ${esc(f.partner_note)}</div>` : ''}
+        </td>
+        <td style="padding:6px;border:1px solid #cbd5e1;font-weight:bold;vertical-align:top;color:${f.selected_option_id ? '#0f766e' : '#b45309'}">${esc(st)}${f.assigned_to ? `<div style="margin-top:3px;font-weight:normal;color:#0369a1;font-size:9pt;">👤 ${esc(f.assigned_to)}</div>` : ''}</td>
       </tr>`;
     }).join('');
 
@@ -3892,9 +4188,9 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   <table style="width:100%;border-collapse:collapse;font-size:10pt;">
     <thead>
       <tr style="background:#0f2537;color:#ffffff;">
-        <th style="padding:7px;border:1px solid #0f2537;text-align:left;">ID</th>
-        <th style="padding:7px;border:1px solid #0f2537;text-align:left;">Discrepancy / 差異事項</th>
-        <th style="padding:7px;border:1px solid #0f2537;text-align:left;">Red-Line Revision / 紅線修訂對比</th>
+        <th style="padding:7px;border:1px solid #0f2537;text-align:left;width:68px;">ID</th>
+        <th style="padding:7px;border:1px solid #0f2537;text-align:left;width:44%;">Discrepancy & Exact Location (File · Page/Tab · Line) / 差異及精準定位</th>
+        <th style="padding:7px;border:1px solid #0f2537;text-align:left;width:36%;">Red-Line & Suggestion / 紅線修訂及建議</th>
         <th style="padding:7px;border:1px solid #0f2537;text-align:left;">Status / 狀態</th>
       </tr>
     </thead>
@@ -3943,9 +4239,12 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     const digest = sha256Hex(payloadStr);
     const rows = eng.findings.map(f => {
       const opt = (f.options || []).find(o => o.id === f.selected_option_id);
+      const locB = f.source_b_ref ? `${f.source_b_ref.doc}${f.source_b_ref.location ? ' → ' + f.source_b_ref.location : ''}` : (outLang === 'zh' ? f.doc_ref_zh : f.doc_ref_en);
+      const locA = hasDistinctRefSource(f) ? `<br/><small style="color:#0369a1;">Ref: ${esc(f.source_a_ref.doc)}${f.source_a_ref.location ? ' → ' + esc(f.source_a_ref.location) : ''}</small>` : '';
       return `<tr>
         <td><strong>${esc(f.code)}</strong><br/>L${f.rule_layer} · ${esc(f.severity)}</td>
         <td>${esc(outLang === 'zh' ? f.title_zh : f.title_en)}${outLang === 'bi' ? `<br/><small>${esc(f.title_zh)}</small>` : ''}</td>
+        <td style="font-size:11px;font-family:monospace;"><strong>${esc(locB)}</strong>${locA}</td>
         <td>${f.selected_option_id ? `<strong>Option ${esc(f.selected_option_id)}</strong>: ${esc(opt ? (outLang === 'zh' ? opt.label_zh : opt.label_en) : '')}` : '<span style="color:#be123c">PENDING</span>'}</td>
         <td>${esc(f.partner_note || '—')}${f.assigned_to ? `<br/><small>Assigned: ${esc(f.assigned_to)}</small>` : ''}</td>
         <td style="font-size:11px;">${esc(f.resolved_at ? f.resolved_at.slice(0, 19).replace('T', ' ') : '—')}</td>
@@ -3983,7 +4282,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
     <div><strong>Signing Partner / 簽署合夥人</strong><br/>${esc(eng.signing_partner_name)}<br/>PC No.: ${esc(eng.signing_partner_pc)} | Date: ${esc(eng.report_date)}</div>
   </div>
   <table>
-    <thead><tr><th>ID / Layer</th><th>Discrepancy / 差異項目</th><th>Partner Resolution / 批核選項</th><th>Justification / 備註</th><th>Timestamp (UTC)</th></tr></thead>
+    <thead><tr><th>ID / Layer</th><th>Discrepancy / 差異項目</th><th>Exact Location (File · Page/Tab · Line) / 精準位置</th><th>Partner Resolution / 批核選項</th><th>Justification / 備註</th><th>Timestamp (UTC)</th></tr></thead>
     <tbody>${rows}</tbody>
   </table>
   <div class="sig">
@@ -4087,24 +4386,50 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
     const findingRows = list.map(f => {
       const opt = (f.options || []).find(o => o.id === f.selected_option_id);
+      const recOpt = opt || (f.options || []).find(o => o.recommended) || (f.options || [])[0];
       const afterTxt = f.selected_option_id === 'C' && f.custom_value ? f.custom_value : f.redline_after;
       const doneBox = f.selected_option_id ? '☑' : '☐';
+      const targetDoc = f.source_b_ref?.doc || (zh ? f.doc_ref_zh : f.doc_ref_en);
+      const targetLoc = f.source_b_ref?.location || '';
+      const targetExcerpt = f.source_b_ref?.excerpt ? highlightPrintExcerpt(f.source_b_ref.excerpt, f.source_b_ref.highlight) : '';
+      const showRef = hasDistinctRefSource(f);
+      const refDoc = showRef ? f.source_a_ref.doc : '';
+      const refLoc = showRef ? (f.source_a_ref.location || '') : '';
+      const refExcerpt = showRef && f.source_a_ref.excerpt ? highlightPrintExcerpt(f.source_a_ref.excerpt, f.source_a_ref.highlight) : '';
+
       return `<tr>
         ${mode === 'team' ? `<td style="text-align:center;font-size:14px;width:28px;">${doneBox}</td>` : ''}
         <td style="white-space:nowrap;"><strong>${esc(f.code)}</strong><br/>${sevPill(f.severity)}<br/><span style="color:#64748b;font-size:9.5px;">Layer ${f.rule_layer}</span></td>
         <td>
           <strong>${esc(zh ? f.title_zh : f.title_en)}</strong>
-          <div style="color:#475569;font-size:10px;margin-top:2px;">📄 ${esc(zh ? f.doc_ref_zh : f.doc_ref_en)}</div>
-          ${mode !== 'matrix' ? `<div style="margin-top:3px;color:#334155;">${esc(zh ? f.explanation_zh : f.explanation_en)}</div>` : ''}
+          ${mode !== 'matrix' ? `<div style="margin-top:2px;color:#334155;font-size:10px;">${esc(zh ? f.explanation_zh : f.explanation_en)}</div>` : ''}
+          <div class="pr-loc-box">
+            <div class="pr-loc-hdr">
+              <span class="pr-loc-tag">📍 ${zh ? '錯誤位置' : 'ERROR LOCATION'}</span>
+              <span class="pr-loc-file">${esc(targetDoc)}</span>
+              ${targetLoc ? `<span class="pr-loc-coord">${esc(targetLoc)}</span>` : ''}
+            </div>
+            ${targetExcerpt ? `<div class="pr-excerpt-line">${targetExcerpt}</div>` : ''}
+          </div>
+          ${showRef ? `
+            <div class="pr-loc-box ref">
+              <div class="pr-loc-hdr">
+                <span class="pr-loc-tag">📌 ${zh ? '對照基準' : 'REF SOURCE A'}</span>
+                <span class="pr-loc-file">${esc(refDoc)}</span>
+                ${refLoc ? `<span class="pr-loc-coord" style="background:#075985;">${esc(refLoc)}</span>` : ''}
+              </div>
+              ${refExcerpt ? `<div class="pr-excerpt-line">${refExcerpt}</div>` : ''}
+            </div>` : ''}
         </td>
         <td>
           <div><del class="pr-del">${esc(f.redline_before || '—')}</del></div>
-          <div style="margin-top:2px;">→ <ins class="pr-ins">${esc(afterTxt || '—')}</ins></div>
+          <div style="margin-top:3px;">→ <ins class="pr-ins">${esc(afterTxt || '—')}</ins></div>
+          ${recOpt ? `<div style="margin-top:4px;font-size:9.8px;color:#0f2537;background:#f0fdfa;border:1px solid #99f6e4;border-radius:4px;padding:3px 5px;"><strong>💡 ${zh ? '建議修正：' : 'Suggestion: '}</strong>${esc(zh ? recOpt.label_zh : recOpt.label_en)}</div>` : ''}
         </td>
         <td>
           <div><strong>${esc(f.assigned_to || (zh ? '未分派' : 'Unassigned'))}</strong></div>
           <div style="margin-top:2px;">${f.selected_option_id
-            ? `<span class="pr-pill ok">✓ Option ${esc(f.selected_option_id)}</span><div style="font-size:9.8px;color:#334155;margin-top:2px;">${esc(opt ? (zh ? opt.label_zh : opt.label_en) : '')}</div>`
+            ? `<span class="pr-pill ok">✓ Option ${esc(f.selected_option_id)}</span>`
             : `<span class="pr-pill open">${zh ? '待處理 / Open' : 'Open / Pending'}</span>`}</div>
           ${f.partner_note ? `<div style="margin-top:3px;font-style:italic;color:#0f2537;font-size:10px;">Note: ${esc(f.partner_note)}</div>` : ''}
         </td>
@@ -4154,16 +4479,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         </table>` : ''}
 
       <div class="pr-sec-title">${mode === 'team'
-        ? (zh ? `團隊跟進修正清單（共 ${list.length} 項）` : `Team Follow-Up Action Items (${list.length} items)`)
-        : (zh ? `二、差異核對及紅線修訂紀錄（共 ${list.length} 項）` : `2. Discrepancy Register & Red-Line Fixes (${list.length} items)`)}</div>
+        ? (zh ? `團隊跟進修正清單（共 ${list.length} 項 · 含檔案／頁碼／分頁／行號定位）` : `Team Follow-Up Action Items (${list.length} items · Exact File/Page/Tab/Line)`)
+        : (zh ? `二、差異精準定位及紅線修訂建議（共 ${list.length} 項）` : `2. Discrepancy Exact Locations & Red-Line Suggestions (${list.length} items)`)}</div>
       ${list.length ? `
         <table class="pr-table">
           <thead><tr>
             ${mode === 'team' ? '<th style="width:28px;text-align:center;">✓</th>' : ''}
-            <th style="width:76px;">ID / Sev</th>
-            <th>${zh ? '差異詳情及來源文件' : 'Discrepancy & Source Reference'}</th>
-            <th style="width:30%;">${zh ? '紅線修正指示（舊 → 新）' : 'Red-Line Action (Before → After)'}</th>
-            <th style="width:20%;">${zh ? '負責同事及批核狀態' : 'Assignee & Status'}</th>
+            <th style="width:68px;">ID / Sev</th>
+            <th style="width:45%;">${zh ? '差異詳情及精準位置（檔案 · 頁碼／分頁 · 行號）' : 'Discrepancy & Exact Location (File · Page/Tab · Line)'}</th>
+            <th style="width:31%;">${zh ? '紅線修訂及建議修正（舊 → 新）' : 'Red-Line & Suggested Fix (Before → After)'}</th>
+            <th style="width:16%;">${zh ? '負責同事及狀態' : 'Assignee & Status'}</th>
           </tr></thead>
           <tbody>${findingRows}</tbody>
         </table>` : `<div style="padding:12px;border:1px dashed #cbd5e1;border-radius:6px;color:#475569;">${zh ? '此篩選條件下無待跟進項目。' : 'No matching items for the selected filter.'}</div>`}
@@ -4229,6 +4554,15 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   .pr-pill.open { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
   .pr-del { background: #ffe4e6; color: #9f1239; text-decoration: line-through; padding: 0 3px; border-radius: 2px; }
   .pr-ins { background: #dcfce7; color: #166534; text-decoration: none; font-weight: 700; padding: 0 3px; border-radius: 2px; }
+  .pr-loc-box { margin-top: 5px; background: #fffbeb; border: 1px solid #fcd34d; border-left: 3.5px solid #d97706; border-radius: 5px; padding: 4px 6px; font-size: 9.8px; line-height: 1.4; }
+  .pr-loc-box.ref { background: #f0f9ff; border-color: #bae6fd; border-left-color: #0284c7; margin-top: 3px; }
+  .pr-loc-hdr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 2px; }
+  .pr-loc-tag { display: inline-block; font-size: 8.8px; font-weight: 800; text-transform: uppercase; padding: 0.5px 5px; border-radius: 3px; background: #fef3c7; color: #92400e; }
+  .pr-loc-box.ref .pr-loc-tag { background: #e0f2fe; color: #075985; }
+  .pr-loc-file { font-weight: 800; color: #0f2537; }
+  .pr-loc-coord { display: inline-block; font-family: monospace; font-size: 9.2px; font-weight: 700; background: #0f2537; color: #fff; padding: 0.5px 5px; border-radius: 3px; }
+  .pr-excerpt-line { font-family: monospace; font-size: 9.2px; color: #334155; background: rgba(255,255,255,.75); padding: 2px 4px; border-radius: 3px; white-space: pre-wrap; word-break: break-word; margin-top: 2px; }
+  .pr-mark { background: #fde047; color: #0f172a; font-weight: 800; padding: 0 2px; border-radius: 2px; }
   .pr-sig { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; break-inside: avoid; }
   .pr-sig-box { border-top: 1.5px solid #0f2537; padding-top: 7px; font-size: 10.8px; }
   .pr-footer { margin-top: 12px; padding-top: 7px; border-top: 1px dashed #cbd5e1; font-size: 9.8px; color: #64748b; display: flex; justify-content: space-between; }
@@ -4266,7 +4600,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       byOwner.get(owner).push(f);
     }
     const lines = [
-      zh ? `【X-Check AI 跟進清單】${client.name_zh || client.name_en} (${client.name_en})` : `[X-Check AI Follow-Up] ${client.name_en}`,
+      zh ? `【X-Check AI 精準定位跟進清單】${client.name_zh || client.name_en} (${client.name_en})` : `[X-Check AI Pinpointed Follow-Up] ${client.name_en}`,
       zh ? `年度：${eng.fy_label_zh}｜項目數：${list.length} 項｜日期：${new Date().toISOString().slice(0, 10)}` : `FY: ${eng.fy_label_en} | Items: ${list.length} | Date: ${new Date().toISOString().slice(0, 10)}`,
       '----------------------------------------'
     ];
@@ -4274,10 +4608,17 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
       lines.push(`\n👤 ${owner} (${items.length})`);
       for (const f of items) {
         const afterTxt = f.selected_option_id === 'C' && f.custom_value ? f.custom_value : f.redline_after;
+        const recOpt = (f.options || []).find(o => o.id === (f.selected_option_id || 'A')) || (f.options || [])[0];
         const st = f.selected_option_id ? `✓ Opt ${f.selected_option_id}` : '☐ OPEN';
+        const targetDoc = f.source_b_ref?.doc || (zh ? f.doc_ref_zh : f.doc_ref_en);
+        const targetLoc = f.source_b_ref?.location ? ` → ${f.source_b_ref.location}` : '';
         lines.push(`• [${f.code}][${f.severity}][${st}] ${zh ? f.title_zh : f.title_en}`);
-        lines.push(`  📄 ${zh ? f.doc_ref_zh : f.doc_ref_en}`);
+        lines.push(`  📍 ${zh ? '錯誤位置' : 'Error Location'}: ${targetDoc}${targetLoc}`);
+        if (hasDistinctRefSource(f)) {
+          lines.push(`  📌 ${zh ? '對照基準' : 'Ref Source A'}: ${f.source_a_ref.doc}${f.source_a_ref.location ? ' → ' + f.source_a_ref.location : ''}`);
+        }
         lines.push(`  ✏️ ${f.redline_before}  →  ${afterTxt}`);
+        if (recOpt) lines.push(`  💡 ${zh ? '建議修正' : 'Suggestion'}: ${zh ? recOpt.label_zh : recOpt.label_en}`);
         if (f.partner_note) lines.push(`  💬 Note: ${f.partner_note}`);
       }
     }
@@ -5015,6 +5356,19 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
         </div>
         <h4 class="card-title">${esc(zh ? f.title_zh : f.title_en)}</h4>
         <p class="card-desc">${esc(zh ? f.explanation_zh : f.explanation_en)}</p>
+        <div class="ui-loc-strip">
+          <div class="ui-loc-row">
+            <span class="ui-loc-lbl">📍 ${zh ? '錯誤位置' : 'ERROR LOCATION'}</span>
+            <span class="ui-loc-file">${esc(f.source_b_ref?.doc || (zh ? f.doc_ref_zh : f.doc_ref_en))}</span>
+            ${f.source_b_ref?.location ? `<span class="ui-loc-coord">${esc(f.source_b_ref.location)}</span>` : ''}
+          </div>
+          ${hasDistinctRefSource(f) ? `
+            <div class="ui-loc-row">
+              <span class="ui-loc-lbl ref">📌 ${zh ? '對照基準' : 'REF SOURCE A'}</span>
+              <span class="ui-loc-file">${esc(f.source_a_ref.doc)}</span>
+              ${f.source_a_ref.location ? `<span class="ui-loc-coord" style="background:#075985;">${esc(f.source_a_ref.location)}</span>` : ''}
+            </div>` : ''}
+        </div>
         <div class="why-box">
           <span>⚠️</span>
           <div><strong>${esc(t('whyMatters'))}</strong> ${esc(zh ? f.why_it_matters_zh : f.why_it_matters_en)}</div>
@@ -5179,10 +5533,13 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
     const redlineItems = findings.map(f => {
       const afterTxt = f.selected_option_id === 'C' && f.custom_value ? f.custom_value : f.redline_after;
+      const targetDoc = f.source_b_ref?.doc || (zh ? f.doc_ref_zh : f.doc_ref_en);
+      const targetLoc = f.source_b_ref?.location || '';
       return `<div class="redline-item">
         <div class="redline-meta">
           <span class="code-badge">${esc(f.code)}</span>
-          <strong>${esc(zh ? f.doc_ref_zh : f.doc_ref_en)}</strong>
+          <strong>📍 ${esc(targetDoc)}</strong>
+          ${targetLoc ? `<span class="ui-loc-coord">${esc(targetLoc)}</span>` : ''}
           ${f.assigned_to ? `<span class="layer-badge" style="background:#e0f2fe;color:#0369a1;">👤 ${esc(f.assigned_to)}</span>` : ''}
           <span class="mini-pill ${f.selected_option_id ? 'ok' : 'open'}">${f.selected_option_id ? `✓ ${esc(t('approvedBadge'))} (${esc(f.selected_option_id)})` : esc(t('queued'))}</span>
         </div>
